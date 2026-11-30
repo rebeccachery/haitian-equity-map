@@ -9,12 +9,12 @@ A program director has funding for a few new tutoring sites and needs to choose 
 
 "Ask the map" adds that. A staff member types a question in plain English and gets a short answer, the ZIPs highlighted on the map, and the sources behind every figure.
 
-![The ask box with an answer and the matching ZIPs highlighted](images/02-flagship-answer.png)
+![The ask box with an answer and the matching ZIPs highlighted](images/miami-ask-answer.png)
 
-> **Which Miami ZIPs have high need and no library within a mile?**
-> Ten ZIPs. Eight are in Palm Beach County and two in Miami-Dade; none are in Broward. The nearest library is between 1.1 and 4.3 miles away.
+> **Top 5 Broward ZIPs by educational need**
+> The five Broward ZIPs with the highest educational need score are, in order: 33311 (score 88), 33060 (score 83), 33313 (score 81.9), 33023 (score 75.5), and 33441 (score 73.8). All five are in the high-need tier (score 60.5 or above). Broward has 51 ZIPs in total with enough data to rank.
 
-That answer is a site-selection lead: Palm Beach has 19 libraries for 92,278 residents of Haitian ancestry, against 50 in Miami-Dade and 44 in Broward, and it holds eight of the ten high-need ZIPs with no library nearby.
+A ranked list is a starting shortlist; follow-up questions narrow it. Asking which high-need ZIPs have no library within a mile turns up a site-selection lead: Palm Beach has 19 libraries for 92,278 residents of Haitian ancestry, against 50 in Miami-Dade and 44 in Broward, and it holds eight of the ten high-need ZIPs with no library nearby.
 
 ## How it works
 

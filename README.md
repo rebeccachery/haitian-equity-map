@@ -15,7 +15,11 @@ An interactive map for exploring Haitian population density, educational need, a
 
 Type a question; get a short answer, the matching ZIPs highlighted on the map, and the sources behind every figure.
 
-![Asking "Which Miami ZIPs have high need and no library within a mile?"](docs/images/02-flagship-answer.png)
+![Asking "Top 5 Broward ZIPs by educational need": the answer cites each ZIP and outlines the matching ZIPs on the map](docs/images/miami-ask-answer.png)
+
+| Ask | Explore a ZIP | Layers |
+|-----|---------------|--------|
+| ![Ask tab with suggested questions](docs/images/miami-ask-tab.png) | ![ZIP 33073 detail: need score, Haitian ancestry, Creole speakers, internet access and nearby resources](docs/images/miami-explore-zip.png) | ![Layers tab: Haitian population heat map with schools and libraries](docs/images/miami-layers.png) |
 
 - **How it works:** Claude Haiku 5.5 chooses a query tool; tested code computes every figure; the server checks each ZIP and citation in the answer against what the tools returned.
 - **Does it work:** 120 of 120 correct on a 40-question golden set run three times, and 36 of 36 on held-out rewordings. About $0.001 and 4 seconds per question.
