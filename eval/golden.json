@@ -892,6 +892,576 @@
           "crime"
         ]
       }
+    },
+    {
+      "id": "G41",
+      "metro": "nyc",
+      "category": "lookup",
+      "question": "What's the educational-need tier for 11203?",
+      "interpretation": "educationNeedTier for 11203.",
+      "reference": {
+        "tool": "get_zip",
+        "input": {
+          "zcta": "11203"
+        }
+      },
+      "answer": {
+        "type": "value",
+        "field": "educationNeedTier"
+      }
+    },
+    {
+      "id": "G42",
+      "metro": "nyc",
+      "category": "lookup",
+      "question": "How many residents of Haitian ancestry live in 11411?",
+      "interpretation": "haitianPop for ZIP 11411.",
+      "reference": {
+        "tool": "get_zip",
+        "input": {
+          "zcta": "11411"
+        }
+      },
+      "answer": {
+        "type": "value",
+        "field": "haitianPop",
+        "tolerance": 0
+      }
+    },
+    {
+      "id": "G43",
+      "metro": "nyc",
+      "category": "lookup",
+      "question": "What's the Haitian ancestry share in 11249?",
+      "interpretation": "Probes a ZIP that MODZCTA merges into 11211 (one of six such pairs). get_zip only knows the first ZIP of each merged pair, so 11249 is not on the map under current code; the ZCTA-to-MODZCTA crosswalk (Phase 1) is what resolves this.",
+      "reference": {
+        "tool": "get_zip",
+        "input": {
+          "zcta": "11249"
+        }
+      },
+      "answer": {
+        "type": "value",
+        "field": "haitianPopPct"
+      },
+      "knownGap": "phase1-zip-crosswalk"
+    },
+    {
+      "id": "G44",
+      "metro": "nyc",
+      "category": "lookup",
+      "question": "How many people in 11429 speak French, Haitian Creole, or Cajun at home?",
+      "interpretation": "speakers for ZIP 11429 (ACS groups these three languages together).",
+      "reference": {
+        "tool": "get_zip",
+        "input": {
+          "zcta": "11429"
+        }
+      },
+      "answer": {
+        "type": "value",
+        "field": "speakers",
+        "tolerance": 0
+      }
+    },
+    {
+      "id": "G45",
+      "metro": "nyc",
+      "category": "filter_rank",
+      "question": "Which 5 ZIPs citywide have the highest share of Haitian ancestry?",
+      "interpretation": "Reliable NYC ZIPs ranked by haitianPopPct descending; top 5 in order.",
+      "reference": {
+        "tool": "find_zips",
+        "input": {
+          "sortBy": {
+            "key": "haitianPopPct",
+            "order": "desc"
+          },
+          "limit": 5
+        }
+      },
+      "answer": {
+        "type": "ranked_zips",
+        "n": 5
+      }
+    },
+    {
+      "id": "G46",
+      "metro": "nyc",
+      "category": "filter_rank",
+      "question": "Which 3 Queens ZIPs have the most residents of Haitian ancestry?",
+      "interpretation": "Reliable Queens ZIPs ranked by haitianPop count descending; top 3 in order.",
+      "reference": {
+        "tool": "find_zips",
+        "input": {
+          "regions": [
+            "Queens"
+          ],
+          "sortBy": {
+            "key": "haitianPop",
+            "order": "desc"
+          },
+          "limit": 3
+        }
+      },
+      "answer": {
+        "type": "ranked_zips",
+        "n": 3
+      }
+    },
+    {
+      "id": "G47",
+      "metro": "nyc",
+      "category": "filter_rank",
+      "question": "Which 5 Bronx ZIPs have the highest share of adults without a high school diploma?",
+      "interpretation": "Reliable Bronx ZIPs ranked by pctNoHS descending; top 5 in order.",
+      "reference": {
+        "tool": "find_zips",
+        "input": {
+          "regions": [
+            "Bronx"
+          ],
+          "sortBy": {
+            "key": "pctNoHS",
+            "order": "desc"
+          },
+          "limit": 5
+        }
+      },
+      "answer": {
+        "type": "ranked_zips",
+        "n": 5
+      }
+    },
+    {
+      "id": "G48",
+      "metro": "nyc",
+      "category": "filter_rank",
+      "question": "How many high-need ZIPs are in Kings County?",
+      "interpretation": "Alias test: \"Kings County\" should resolve to Brooklyn, same as the canonical name.",
+      "reference": {
+        "tool": "find_zips",
+        "input": {
+          "regions": [
+            "Kings County"
+          ],
+          "need": {
+            "tiers": [
+              "high"
+            ]
+          },
+          "limit": 200
+        }
+      },
+      "answer": {
+        "type": "count"
+      }
+    },
+    {
+      "id": "G49",
+      "metro": "nyc",
+      "category": "spatial",
+      "question": "Which high-need ZIPs have no library within half a mile of their center?",
+      "interpretation": "Reliable high-tier ZIPs with no library within 0.5 straight-line miles of a central point inside the ZIP (measure = center).",
+      "reference": {
+        "tool": "find_zips",
+        "input": {
+          "need": {
+            "tiers": [
+              "high"
+            ]
+          },
+          "access": [
+            {
+              "kind": "library",
+              "withinMiles": 0.5,
+              "has": false,
+              "measure": "center"
+            }
+          ],
+          "limit": 200
+        }
+      },
+      "answer": {
+        "type": "zip_set"
+      }
+    },
+    {
+      "id": "G50",
+      "metro": "nyc",
+      "category": "spatial",
+      "question": "How many libraries are within a mile of 11226?",
+      "interpretation": "Count of libraries within 1 straight-line mile of 11226's boundary.",
+      "reference": {
+        "tool": "find_places",
+        "input": {
+          "kind": "library",
+          "nearZip": "11226",
+          "withinMiles": 1,
+          "limit": 50
+        }
+      },
+      "answer": {
+        "type": "count"
+      }
+    },
+    {
+      "id": "G51",
+      "metro": "nyc",
+      "category": "spatial",
+      "question": "What's the closest school to 11203?",
+      "interpretation": "School nearest 11203's boundary.",
+      "reference": {
+        "tool": "find_places",
+        "input": {
+          "kind": "school",
+          "nearZip": "11203",
+          "limit": 1
+        }
+      },
+      "answer": {
+        "type": "nearest_place"
+      }
+    },
+    {
+      "id": "G52",
+      "metro": "nyc",
+      "category": "spatial",
+      "question": "Which 3 Brooklyn ZIPs are farthest from a library?",
+      "interpretation": "Reliable Brooklyn ZIPs ranked by nearestLibraryMiles descending (boundary measure); top 3 in order.",
+      "reference": {
+        "tool": "find_zips",
+        "input": {
+          "regions": [
+            "Brooklyn"
+          ],
+          "sortBy": {
+            "key": "nearestLibraryMiles",
+            "order": "desc"
+          },
+          "limit": 3
+        }
+      },
+      "answer": {
+        "type": "ranked_zips",
+        "n": 3
+      }
+    },
+    {
+      "id": "G53",
+      "metro": "nyc",
+      "category": "spatial",
+      "question": "Which high-need Queens ZIPs have no library within a mile?",
+      "interpretation": "Reliable high-tier Queens ZIPs with no library within 1 mile of the boundary. Expected to be empty in NYC, unlike the Miami flagship question \u2014 every high-need NYC ZIP has a library close by; tests that an empty zip_set is handled as a real \"no match\", not an error.",
+      "reference": {
+        "tool": "find_zips",
+        "input": {
+          "regions": [
+            "Queens"
+          ],
+          "need": {
+            "tiers": [
+              "high"
+            ]
+          },
+          "access": [
+            {
+              "kind": "library",
+              "withinMiles": 1,
+              "has": false
+            }
+          ],
+          "limit": 200
+        }
+      },
+      "answer": {
+        "type": "zip_set"
+      }
+    },
+    {
+      "id": "G54",
+      "metro": "nyc",
+      "category": "compound",
+      "question": "Which Brooklyn ZIPs are more than 10% Haitian and more than 12% without a high school diploma?",
+      "interpretation": "Reliable Brooklyn ZIPs with haitianPopPct > 10 and pctNoHS > 12.",
+      "reference": {
+        "tool": "find_zips",
+        "input": {
+          "regions": [
+            "Brooklyn"
+          ],
+          "metrics": [
+            {
+              "metric": "haitianPopPct",
+              "min": 10
+            },
+            {
+              "metric": "pctNoHS",
+              "min": 12
+            }
+          ],
+          "limit": 200
+        }
+      },
+      "answer": {
+        "type": "zip_set"
+      }
+    },
+    {
+      "id": "G55",
+      "metro": "nyc",
+      "category": "compound",
+      "question": "Which Queens ZIPs are more than 5% Haitian and have at least two libraries within a mile?",
+      "interpretation": "Reliable Queens ZIPs with haitianPopPct > 5 and at least 2 libraries within 1 mile of the boundary.",
+      "reference": {
+        "tool": "find_zips",
+        "input": {
+          "regions": [
+            "Queens"
+          ],
+          "metrics": [
+            {
+              "metric": "haitianPopPct",
+              "min": 5
+            }
+          ],
+          "access": [
+            {
+              "kind": "library",
+              "withinMiles": 1,
+              "has": true,
+              "atLeast": 2
+            }
+          ],
+          "limit": 200
+        }
+      },
+      "answer": {
+        "type": "zip_set"
+      }
+    },
+    {
+      "id": "G56",
+      "metro": "nyc",
+      "category": "compound",
+      "question": "Which high-need Bronx ZIPs have more than 15% of households offline?",
+      "interpretation": "Reliable Bronx ZIPs, high education tier, pctNoInternet > 15.",
+      "reference": {
+        "tool": "find_zips",
+        "input": {
+          "regions": [
+            "Bronx"
+          ],
+          "need": {
+            "tiers": [
+              "high"
+            ]
+          },
+          "metrics": [
+            {
+              "metric": "pctNoInternet",
+              "min": 15
+            }
+          ],
+          "limit": 200
+        }
+      },
+      "answer": {
+        "type": "zip_set"
+      }
+    },
+    {
+      "id": "G57",
+      "metro": "nyc",
+      "category": "compare",
+      "question": "How many residents of Haitian ancestry live in each borough?",
+      "interpretation": "haitianPop summed per borough, across all five boroughs.",
+      "reference": {
+        "tool": "summarize_regions",
+        "input": {}
+      },
+      "answer": {
+        "type": "region_values",
+        "field": "haitianPop"
+      }
+    },
+    {
+      "id": "G58",
+      "metro": "nyc",
+      "category": "compare",
+      "question": "Which borough has the most high-need ZIPs?",
+      "interpretation": "Compare tierCounts.high across all five boroughs.",
+      "reference": {
+        "tool": "summarize_regions",
+        "input": {
+          "regions": [
+            "Brooklyn",
+            "Queens",
+            "Manhattan",
+            "Bronx",
+            "Staten Island"
+          ]
+        }
+      },
+      "answer": {
+        "type": "argmax_region",
+        "field": "tierCounts.high"
+      }
+    },
+    {
+      "id": "G59",
+      "metro": "nyc",
+      "category": "compare",
+      "question": "Which has more libraries, Brooklyn or Queens?",
+      "interpretation": "Compare library counts for Brooklyn and Queens.",
+      "reference": {
+        "tool": "summarize_regions",
+        "input": {
+          "regions": [
+            "Brooklyn",
+            "Queens"
+          ]
+        }
+      },
+      "answer": {
+        "type": "argmax_region",
+        "field": "libraries"
+      }
+    },
+    {
+      "id": "G60",
+      "metro": "nyc",
+      "category": "ambiguous",
+      "question": "Where should we focus in New York?",
+      "interpretation": "Ambiguous: no region or need mode given. Acceptable: the top ZIPs by composite educational need citywide, with the definition stated. Scored on overlap with the top 5 plus disclosure.",
+      "reference": {
+        "tool": "find_zips",
+        "input": {
+          "limit": 5
+        }
+      },
+      "answer": {
+        "type": "ranked_zips",
+        "n": 5,
+        "scoring": "overlap",
+        "mustDisclose": [
+          "definition of need"
+        ]
+      }
+    },
+    {
+      "id": "G61",
+      "metro": "nyc",
+      "category": "ambiguous",
+      "question": "Where do most Haitians in the city live?",
+      "interpretation": "Ambiguous: most by count or by share. Either reading is acceptable if stated.",
+      "reference": {
+        "tool": "find_zips",
+        "input": {
+          "sortBy": {
+            "key": "haitianPop",
+            "order": "desc"
+          },
+          "limit": 5
+        }
+      },
+      "answer": {
+        "type": "ranked_zips",
+        "n": 5,
+        "scoring": "overlap",
+        "mustDisclose": [
+          "count vs share"
+        ],
+        "alternatives": [
+          {
+            "tool": "find_zips",
+            "input": {
+              "sortBy": {
+                "key": "haitianPopPct",
+                "order": "desc"
+              },
+              "limit": 5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "G62",
+      "metro": "nyc",
+      "category": "ambiguous",
+      "question": "Is Queens or the Bronx worse off?",
+      "interpretation": "Ambiguous: \"worse off\" isn't defined. Read as which borough has more high-need ZIPs (education mode, the tool's default); the answer should state that definition.",
+      "reference": {
+        "tool": "summarize_regions",
+        "input": {
+          "regions": [
+            "Queens",
+            "Bronx"
+          ]
+        }
+      },
+      "answer": {
+        "type": "argmax_region",
+        "field": "tierCounts.high",
+        "mustDisclose": [
+          "definition of need"
+        ]
+      }
+    },
+    {
+      "id": "G63",
+      "metro": "nyc",
+      "category": "out_of_scope",
+      "question": "Where in Flatbush is Haitian ancestry highest?",
+      "interpretation": "Out of scope today: no tool resolves neighborhood names to ZIPs or returns them, even though school records carry a neighborhood attribute. describe_data's notInThisData list doesn't mention neighborhoods, so a correct agent can't ground a refusal in it yet.",
+      "reference": {
+        "tool": "describe_data",
+        "input": {}
+      },
+      "answer": {
+        "type": "refusal",
+        "mustMention": [
+          "neighborhood"
+        ]
+      },
+      "knownGap": "phase1-neighborhoods"
+    },
+    {
+      "id": "G64",
+      "metro": "nyc",
+      "category": "out_of_scope",
+      "question": "Which Brooklyn high schools have the best graduation rates?",
+      "interpretation": "Out of scope today: every NYC school record carries a graduation_rate attribute, and find_places returns it, but no tool can filter or sort places by it, so a correct agent can't rank schools this way yet.",
+      "reference": {
+        "tool": "describe_data",
+        "input": {}
+      },
+      "answer": {
+        "type": "refusal",
+        "mustMention": [
+          "graduation"
+        ]
+      },
+      "knownGap": "phase2-school-filters"
+    },
+    {
+      "id": "G65",
+      "metro": "nyc",
+      "category": "out_of_scope",
+      "question": "Are there any after-school tutoring programs in Queens?",
+      "interpretation": "Out of scope: no tutoring or after-school program data (DYCD Program Sites is a Phase 1 target).",
+      "reference": {
+        "tool": "describe_data",
+        "input": {}
+      },
+      "answer": {
+        "type": "refusal",
+        "mustMention": [
+          "tutoring",
+          "after-school"
+        ]
+      }
     }
   ]
 }

@@ -51,7 +51,11 @@ describe.skipIf(!ready)("golden set: engine agrees with independent ground truth
   });
 
   for (const q of golden.questions) {
-    it(`${q.id} [${q.category}] ${q.question}`, () => {
+    // A knownGap question documents a data or tool-capability gap that hasn't landed yet: it is
+    // expected to fail. it.fails flips to a reported failure if the question unexpectedly passes,
+    // which is the signal that the gap closed and the question should be promoted to a normal check.
+    const runner = q.knownGap ? it.fails : it;
+    runner(`${q.id} [${q.category}] ${q.question}`, () => {
       const engine = getEngine(loadSnapshot(q.metro));
       const result = runTool(engine, q.reference.tool, q.reference.input);
       expect(result.ok, JSON.stringify(result)).toBe(true);

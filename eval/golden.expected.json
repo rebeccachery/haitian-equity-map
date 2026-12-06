@@ -213,6 +213,160 @@
       "33441"
     ],
     "G39": null,
-    "G40": null
+    "G40": null,
+    "G41": "high",
+    "G42": 1931,
+    "G43": {
+      "error": "KeyError: '11249'"
+    },
+    "G44": 2650,
+    "G45": [
+      "11236",
+      "11226",
+      "11422",
+      "11210",
+      "11429"
+    ],
+    "G46": [
+      "11422",
+      "11434",
+      "11429"
+    ],
+    "G47": [
+      "10454",
+      "10456",
+      "10453",
+      "10455",
+      "10472"
+    ],
+    "G48": 18,
+    "G49": [
+      "10035",
+      "10304",
+      "10451",
+      "10454",
+      "10459",
+      "10474",
+      "11205",
+      "11207",
+      "11212",
+      "11219",
+      "11232",
+      "11233",
+      "11355",
+      "11368",
+      "11434",
+      "11691"
+    ],
+    "G50": 8,
+    "G51": {
+      "ids": [
+        "sch:nyc:3956ad61",
+        "sch:nyc:52b54ea2",
+        "sch:nyc:63ffb6dc",
+        "sch:nyc:a13ed8cd",
+        "sch:nyc:c22336f8",
+        "sch:nyc:c9f9ee6b"
+      ],
+      "names": [
+        "Kurt Hahn Expeditionary Learning School",
+        "Brooklyn Institute for Liberal Arts (BILA)",
+        "The School for Human Rights",
+        "It Takes a Village Academy",
+        "Cultural Academy for the Arts and Sciences",
+        "High School for Public Service: Heroes of Tomorrow"
+      ],
+      "miles": 0.0
+    },
+    "G52": [
+      "11232",
+      "11239",
+      "11201"
+    ],
+    "G53": [],
+    "G54": [
+      "11203",
+      "11226"
+    ],
+    "G55": [
+      "11411",
+      "11412",
+      "11413",
+      "11422",
+      "11423",
+      "11428",
+      "11429",
+      "11434"
+    ],
+    "G56": [
+      "10451",
+      "10452",
+      "10454",
+      "10455",
+      "10456",
+      "10457",
+      "10460",
+      "10472",
+      "10474"
+    ],
+    "G57": {
+      "Manhattan": 6695,
+      "Staten Island": 1188,
+      "Bronx": 5549,
+      "Queens": 34216,
+      "Brooklyn": 70920
+    },
+    "G58": {
+      "winner": "Brooklyn",
+      "values": {
+        "Manhattan": 6,
+        "Staten Island": 2,
+        "Bronx": 12,
+        "Queens": 11,
+        "Brooklyn": 18
+      }
+    },
+    "G59": {
+      "winner": "Queens",
+      "values": {
+        "Queens": 65,
+        "Brooklyn": 59
+      }
+    },
+    "G60": [
+      "11212",
+      "11206",
+      "10032",
+      "10035",
+      "10455"
+    ],
+    "G61": {
+      "anyOf": [
+        [
+          "11236",
+          "11226",
+          "11203",
+          "11210",
+          "11234"
+        ],
+        [
+          "11236",
+          "11226",
+          "11422",
+          "11210",
+          "11429"
+        ]
+      ]
+    },
+    "G62": {
+      "winner": "Bronx",
+      "values": {
+        "Bronx": 12,
+        "Queens": 11
+      }
+    },
+    "G63": null,
+    "G64": null,
+    "G65": null
   }
 }

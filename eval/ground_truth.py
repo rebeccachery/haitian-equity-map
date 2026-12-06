@@ -33,6 +33,43 @@ CRS = {"miami": "EPSG:3086", "nyc": "EPSG:32618"}
 GEOD = Geod(ellps="WGS84")
 NON_ACCESS_LIBRARY = re.compile(r"\bkiosk\b|\blaw library\b", re.I)  # documented rule, see engine.ts
 
+# County/borough aliases a user might type, mirroring the canonical names in lib/query/regions.ts.
+# Only the mapping matters here (not the whole-metro-word handling), so a golden question can use an
+# alias like "Kings County" and still match the real region name on the raw snapshot.
+REGION_ALIASES = {
+    "miami": {
+        "miamidade": "Miami-Dade",
+        "dade": "Miami-Dade",
+        "miamidadecounty": "Miami-Dade",
+        "dadecounty": "Miami-Dade",
+        "broward": "Broward",
+        "browardcounty": "Broward",
+        "palmbeach": "Palm Beach",
+        "palmbeachcounty": "Palm Beach",
+        "pbc": "Palm Beach",
+    },
+    "nyc": {
+        "brooklyn": "Brooklyn",
+        "kings": "Brooklyn",
+        "kingscounty": "Brooklyn",
+        "queens": "Queens",
+        "queenscounty": "Queens",
+        "manhattan": "Manhattan",
+        "newyorkcounty": "Manhattan",
+        "bronx": "Bronx",
+        "thebronx": "Bronx",
+        "bronxcounty": "Bronx",
+        "statenisland": "Staten Island",
+        "richmond": "Staten Island",
+        "richmondcounty": "Staten Island",
+    },
+}
+
+
+def resolve_region(metro: str, name: str) -> str:
+    key = re.sub(r"[^a-z]", "", name.lower())
+    return REGION_ALIASES[metro].get(key, name)
+
 
 class Metro:
     def __init__(self, metro: str):
@@ -116,9 +153,10 @@ class Metro:
     # --- reference semantics, reimplemented ---
     def find_zips(self, inp: dict) -> list[dict]:
         mode = (inp.get("need") or {}).get("mode", "education")
+        regions = [resolve_region(self.metro, r) for r in inp["regions"]] if inp.get("regions") else None
         out = []
         for z, p in self.zips.items():
-            if inp.get("regions") and p["region"] not in inp["regions"]:
+            if regions and p["region"] not in regions:
                 continue
             if not p["reliable"] and not inp.get("includeUnreliable"):
                 continue
@@ -139,7 +177,16 @@ class Metro:
                 out.append(p)
         key = (inp.get("sortBy") or {}).get("key") or ("haitianPopPct" if mode == "population" else "educationNeedScore")
         desc = (inp.get("sortBy") or {}).get("order", "desc") == "desc"
-        out.sort(key=lambda p: (-p[key] if desc else p[key], p["zcta"]))
+        if key in ("nearestLibraryMiles", "nearestSchoolMiles"):
+            kind = "library" if key == "nearestLibraryMiles" else "school"
+
+            def nearest(p):
+                rows = self.nearby(p["zcta"], kind)
+                return rows[0][0] if rows else float("inf")
+
+            out.sort(key=lambda p: (-nearest(p) if desc else nearest(p), p["zcta"]))
+        else:
+            out.sort(key=lambda p: (-p[key] if desc else p[key], p["zcta"]))
         return out[: inp.get("limit", 25)]
 
     def nearby(self, zcta, kind, within=None, measure="boundary") -> list[tuple[float, dict]]:
@@ -219,7 +266,14 @@ def main() -> int:
     expected = {}
     for q in golden["questions"]:
         m = metros.setdefault(q["metro"], Metro(q["metro"]))
-        expected[q["id"]] = expected_for(q, m)
+        try:
+            expected[q["id"]] = expected_for(q, m)
+        except KeyError as e:
+            # A knownGap question can reference something the current snapshot doesn't have
+            # (e.g. a ZIP merged away by MODZCTA); that's the gap being measured, not a script bug.
+            if not q.get("knownGap"):
+                raise
+            expected[q["id"]] = {"error": f"KeyError: {e}"}
 
     problems = [f"[{k}] {p}" for k, m in metros.items() for p in m.check_scores()]
     for k, m in metros.items():

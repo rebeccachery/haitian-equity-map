@@ -41,7 +41,9 @@ describe.skipIf(!ready)("tool-level scorer", () => {
   };
 
   it("gives full marks to an agent that makes the reference call", async () => {
-    for (const q of golden.questions) {
+    // knownGap questions document a gap on current code, so even the reference call isn't expected
+    // to score correctly yet (see golden.crosscheck.test.ts, which runs them as expected failures).
+    for (const q of golden.questions.filter((q) => !q.knownGap)) {
       const s = await score(q, new OneCallModel(q.reference, q.answer.type === "refusal" ? "out_of_scope" : "answered"));
       expect(s.correct, `${q.id}: ${s.reason}`).toBe(true);
     }

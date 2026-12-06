@@ -24,6 +24,13 @@ export type GoldenQuestion = {
     mustMention?: string[];
     alternatives?: ToolCall[];
   };
+  /**
+   * Set when the question is expected to fail on current code (a data or tool-capability gap, not a
+   * scoring bug). Names the sprint/phase that should close it, e.g. "phase1-neighborhoods". The engine
+   * cross-check runs these as expected failures: it flags unexpected success, which means the gap closed
+   * and the question should be promoted to a normal golden check.
+   */
+  knownGap?: string;
 };
 
 export type GoldenFile = { version: number; questions: GoldenQuestion[] };
@@ -77,8 +84,10 @@ export function extractAnswer(q: GoldenQuestion, data: Data): unknown {
     case "argmax_region": {
       const rows = data.regions as Data[] | undefined;
       if (!rows?.length) return null;
-      const values = Object.fromEntries(rows.map((r) => [r.region, r[a.field!]]));
-      const winner = rows.reduce((best, r) => ((r[a.field!] as number) > (best[a.field!] as number) ? r : best));
+      const [obj, key] = a.field!.split(".");
+      const valueOf = (r: Data) => (key ? (r[obj] as Record<string, number>)[key] : (r[obj] as number));
+      const values = Object.fromEntries(rows.map((r) => [r.region, valueOf(r)]));
+      const winner = rows.reduce((best, r) => (valueOf(r) > valueOf(best) ? r : best));
       return { winner: winner.region, values };
     }
     case "region_values": {
