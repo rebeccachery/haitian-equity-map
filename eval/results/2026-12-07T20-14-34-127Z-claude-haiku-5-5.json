@@ -1,0 +1,834 @@
+{
+  "model": "claude-haiku-5-5",
+  "runs": 3,
+  "total": 6,
+  "costUsd": 0.008168,
+  "rows": [
+    {
+      "run": 1,
+      "question": {
+        "id": "G52",
+        "metro": "nyc",
+        "category": "spatial",
+        "question": "Which 2 Brooklyn ZIPs are farthest from a library?",
+        "interpretation": "Reliable Brooklyn ZIPs ranked by nearestLibraryMiles descending (boundary measure); top 2 in order. Capped at 2, not 3: only two Brooklyn ZIPs don't have a library inside them, so a third pick would be an arbitrary tie-break among dozens of zero-distance ZIPs.",
+        "reference": {
+          "tool": "find_zips",
+          "input": {
+            "regions": [
+              "Brooklyn"
+            ],
+            "sortBy": {
+              "key": "nearestLibraryMiles",
+              "order": "desc"
+            },
+            "limit": 2
+          }
+        },
+        "answer": {
+          "type": "ranked_zips",
+          "n": 2
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Which 2 Brooklyn ZIPs are farthest from a library?",
+        "metro": "nyc",
+        "answer": "The Brooklyn ZIP farthest from a library is 11232, about 0.3 miles from the nearest one. The second is 11239, which is under a tenth of a mile from a library. Every other Brooklyn ZIP has a library inside its own boundary. Distances are measured from the nearest edge of each ZIP.",
+        "interpretation": "Read \"farthest from a library\" as the largest distance from a ZIP's nearest edge to a library, across all 37 Brooklyn ZIPs.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [
+          {
+            "id": "zip:11232",
+            "label": "ZIP 11232 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          },
+          {
+            "id": "zip:11239",
+            "label": "ZIP 11239 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          }
+        ],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), Haitian Creole speakers (C16001), internet (B28002), educational attainment (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          }
+        ],
+        "map": {
+          "highlightZips": [
+            "11232",
+            "11239",
+            "11201",
+            "11203",
+            "11204",
+            "11205",
+            "11206",
+            "11207",
+            "11208",
+            "11209",
+            "11210",
+            "11211",
+            "11212",
+            "11213",
+            "11214",
+            "11215",
+            "11216",
+            "11217",
+            "11218",
+            "11219",
+            "11220",
+            "11221",
+            "11222",
+            "11223",
+            "11224",
+            "11225",
+            "11226",
+            "11228",
+            "11229",
+            "11230",
+            "11231",
+            "11233",
+            "11234",
+            "11235",
+            "11236",
+            "11237",
+            "11238"
+          ],
+          "needMode": "education",
+          "regions": [
+            "Brooklyn"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": false
+          }
+        },
+        "focusPlaces": [],
+        "followUps": [
+          "Which ZIPs in Brooklyn are high need and have no library within 1 mile?",
+          "Which libraries are closest to ZIP 11232?",
+          "How many schools are within 1 mile of ZIP 11232?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_zips",
+            "toolUseId": "toolu_0169M2aFXYRETuzhGkUHZkha",
+            "input": {
+              "regions": [
+                "Brooklyn"
+              ],
+              "sortBy": {
+                "key": "nearestLibraryMiles",
+                "order": "desc"
+              },
+              "limit": 2
+            },
+            "ok": true,
+            "matchCount": 37,
+            "ms": 1
+          },
+          {
+            "tool": "find_zips",
+            "toolUseId": "toolu_01Vacmj6mVvtns5ug8X2GKsS",
+            "input": {
+              "regions": [
+                "Brooklyn"
+              ],
+              "sortBy": {
+                "key": "nearestLibraryMiles",
+                "order": "desc"
+              },
+              "limit": 40
+            },
+            "ok": true,
+            "matchCount": 37,
+            "ms": 1
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 14970,
+          "outputTokens": 1404,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 9546
+        },
+        "costUsd": 0.002294,
+        "latencyMs": 9632,
+        "modelTurns": 3
+      },
+      "score": {
+        "id": "G52",
+        "category": "spatial",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_zips; right ZIPs in order)"
+      }
+    },
+    {
+      "run": 1,
+      "question": {
+        "id": "G58",
+        "metro": "nyc",
+        "category": "compare",
+        "question": "Which borough has the most high-need ZIPs?",
+        "interpretation": "Compare tierCounts.high across all five boroughs.",
+        "reference": {
+          "tool": "summarize_regions",
+          "input": {
+            "regions": [
+              "Brooklyn",
+              "Queens",
+              "Manhattan",
+              "Bronx",
+              "Staten Island"
+            ]
+          }
+        },
+        "answer": {
+          "type": "argmax_region",
+          "field": "tierCounts.high"
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Which borough has the most high-need ZIPs?",
+        "metro": "nyc",
+        "answer": "Brooklyn has the most high-need ZIPs, with 18 of its 37 ZIPs in the top third for educational need. The Bronx is next with 12, followed by Queens with 11, Manhattan with 6, and Staten Island with 2. High need means a composite score (based on the share of residents of Haitian ancestry, households without internet, and adults without a high school diploma) in the top third of reliable ZIPs across the city.",
+        "interpretation": "Read \"borough\" as the five NYC boroughs and \"high-need\" as the default education-need tier.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Totals add up the ZIPs assigned to each borough; a ZIP crossing a borough line counts fully toward the one holding most of its land, so totals differ slightly from official borough figures.",
+          "Median internet and diploma rates are medians across reliable ZIPs, not population-weighted averages.",
+          "highNeedZipsWithoutLibraryWithin1Mile measures from each ZIP's nearest edge, in straight-line miles.",
+          "Libraries are public library locations from county and city GIS data (NYC Open Data); tutoring centers and school libraries are not included.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), Haitian Creole speakers (C16001), internet (B28002), educational attainment (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          },
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          },
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          }
+        ],
+        "map": null,
+        "focusPlaces": [],
+        "followUps": [
+          "Which ZIPs in Brooklyn are high need?",
+          "Which high-need ZIPs have the highest share of adults without a high school diploma?",
+          "How does the Bronx compare to Brooklyn on households without internet?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "summarize_regions",
+            "toolUseId": "toolu_018AtXrFRDFSqwaEpJkQWV8F",
+            "input": {},
+            "ok": true,
+            "ms": 2
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 6008,
+          "outputTokens": 490,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 6364
+        },
+        "costUsd": 0.000909,
+        "latencyMs": 5331,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G58",
+        "category": "compare",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via summarize_regions; names the winner)"
+      }
+    },
+    {
+      "run": 2,
+      "question": {
+        "id": "G52",
+        "metro": "nyc",
+        "category": "spatial",
+        "question": "Which 2 Brooklyn ZIPs are farthest from a library?",
+        "interpretation": "Reliable Brooklyn ZIPs ranked by nearestLibraryMiles descending (boundary measure); top 2 in order. Capped at 2, not 3: only two Brooklyn ZIPs don't have a library inside them, so a third pick would be an arbitrary tie-break among dozens of zero-distance ZIPs.",
+        "reference": {
+          "tool": "find_zips",
+          "input": {
+            "regions": [
+              "Brooklyn"
+            ],
+            "sortBy": {
+              "key": "nearestLibraryMiles",
+              "order": "desc"
+            },
+            "limit": 2
+          }
+        },
+        "answer": {
+          "type": "ranked_zips",
+          "n": 2
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Which 2 Brooklyn ZIPs are farthest from a library?",
+        "metro": "nyc",
+        "answer": "The two Brooklyn ZIP codes farthest from a library are 11232 (0.3 miles to the nearest library) and 11239 (0.0 miles, since a library sits inside that ZIP). Measured from each ZIP's nearest edge, these are the only two Brooklyn ZIPs listed, and they are both close to a library. Both are high educational need: 11232 has a score of 63.6 and 11239 has 75.8. Distances are straight-line, measured from the ZIP's edge.",
+        "interpretation": "Read \"farthest from a library\" as the largest distance from the ZIP's nearest edge to any library, ranked among reliable Brooklyn ZIPs.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [
+          {
+            "id": "zip:11232",
+            "label": "ZIP 11232 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          },
+          {
+            "id": "zip:11239",
+            "label": "ZIP 11239 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          }
+        ],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), Haitian Creole speakers (C16001), internet (B28002), educational attainment (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          }
+        ],
+        "map": {
+          "highlightZips": [
+            "11232",
+            "11239",
+            "11201",
+            "11203",
+            "11204",
+            "11205",
+            "11206",
+            "11207",
+            "11208",
+            "11209",
+            "11210",
+            "11211",
+            "11212",
+            "11213",
+            "11214",
+            "11215",
+            "11216",
+            "11217",
+            "11218",
+            "11219",
+            "11220",
+            "11221",
+            "11222",
+            "11223",
+            "11224",
+            "11225",
+            "11226",
+            "11228",
+            "11229",
+            "11230",
+            "11231",
+            "11233",
+            "11234",
+            "11235",
+            "11236",
+            "11237",
+            "11238"
+          ],
+          "needMode": "education",
+          "regions": [
+            "Brooklyn"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": false
+          }
+        },
+        "focusPlaces": [],
+        "followUps": [
+          "Which Brooklyn ZIPs have no library within 1 mile?",
+          "Which high-need ZIPs in Brooklyn have no school within 1 mile?",
+          "What is the nearest library to ZIP 11232?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_zips",
+            "toolUseId": "toolu_01HkK6vxGEobsf1DcP9HGVg6",
+            "input": {
+              "regions": [
+                "Brooklyn"
+              ],
+              "sortBy": {
+                "key": "nearestLibraryMiles",
+                "order": "desc"
+              },
+              "limit": 2
+            },
+            "ok": true,
+            "matchCount": 37,
+            "ms": 4
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 4691,
+          "outputTokens": 680,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 6364
+        },
+        "costUsd": 0.000873,
+        "latencyMs": 8112,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G52",
+        "category": "spatial",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_zips; right ZIPs in order)"
+      }
+    },
+    {
+      "run": 2,
+      "question": {
+        "id": "G58",
+        "metro": "nyc",
+        "category": "compare",
+        "question": "Which borough has the most high-need ZIPs?",
+        "interpretation": "Compare tierCounts.high across all five boroughs.",
+        "reference": {
+          "tool": "summarize_regions",
+          "input": {
+            "regions": [
+              "Brooklyn",
+              "Queens",
+              "Manhattan",
+              "Bronx",
+              "Staten Island"
+            ]
+          }
+        },
+        "answer": {
+          "type": "argmax_region",
+          "field": "tierCounts.high"
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Which borough has the most high-need ZIPs?",
+        "metro": "nyc",
+        "answer": "Brooklyn has the most high-need ZIPs, with 18 of its 37 reliable ZIPs in the high-need tier. The Bronx is next with 12, followed by Queens with 11, Manhattan with 6, and Staten Island with 2. \"High need\" here means the top third of reliable ZIPs citywide on a combined score of Haitian-ancestry share, households without internet, and adults without a high school diploma.",
+        "interpretation": "Read \"high-need\" as the education-need tier (the default), and counted ZIPs per borough.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Totals add up the ZIPs assigned to each borough; a ZIP crossing a borough line counts fully toward the one holding most of its land, so totals differ slightly from official borough figures.",
+          "Median internet and diploma rates are medians across reliable ZIPs, not population-weighted averages.",
+          "highNeedZipsWithoutLibraryWithin1Mile measures from each ZIP's nearest edge, in straight-line miles.",
+          "Libraries are public library locations from county and city GIS data (NYC Open Data); tutoring centers and school libraries are not included.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), Haitian Creole speakers (C16001), internet (B28002), educational attainment (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          },
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          },
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          }
+        ],
+        "map": null,
+        "focusPlaces": [],
+        "followUps": [
+          "Which ZIPs in Brooklyn are high need?",
+          "Which borough has the highest share of adults without a high school diploma?",
+          "Which Bronx ZIPs are high need?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "summarize_regions",
+            "toolUseId": "toolu_011Wy9iXb8kpbhSg92PMoYmV",
+            "input": {},
+            "ok": true,
+            "ms": 365
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 6006,
+          "outputTokens": 472,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 6364
+        },
+        "costUsd": 0.0009,
+        "latencyMs": 4667,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G58",
+        "category": "compare",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via summarize_regions; names the winner)"
+      }
+    },
+    {
+      "run": 3,
+      "question": {
+        "id": "G52",
+        "metro": "nyc",
+        "category": "spatial",
+        "question": "Which 2 Brooklyn ZIPs are farthest from a library?",
+        "interpretation": "Reliable Brooklyn ZIPs ranked by nearestLibraryMiles descending (boundary measure); top 2 in order. Capped at 2, not 3: only two Brooklyn ZIPs don't have a library inside them, so a third pick would be an arbitrary tie-break among dozens of zero-distance ZIPs.",
+        "reference": {
+          "tool": "find_zips",
+          "input": {
+            "regions": [
+              "Brooklyn"
+            ],
+            "sortBy": {
+              "key": "nearestLibraryMiles",
+              "order": "desc"
+            },
+            "limit": 2
+          }
+        },
+        "answer": {
+          "type": "ranked_zips",
+          "n": 2
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Which 2 Brooklyn ZIPs are farthest from a library?",
+        "metro": "nyc",
+        "answer": "The two Brooklyn ZIPs farthest from a library are 11232 (0.3 miles from the nearest library) and 11239 (less than 0.1 miles, about 0.02 miles). Every other Brooklyn ZIP has a library inside its boundary, so distance is 0 miles. Distances are measured from the nearest edge of the ZIP.",
+        "interpretation": "Read \"farthest from a library\" as the largest distance from the ZIP's nearest edge to a library, across the 37 reliable Brooklyn ZIPs.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [
+          {
+            "id": "zip:11232",
+            "label": "ZIP 11232 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          },
+          {
+            "id": "zip:11239",
+            "label": "ZIP 11239 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          }
+        ],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), Haitian Creole speakers (C16001), internet (B28002), educational attainment (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          }
+        ],
+        "map": {
+          "highlightZips": [
+            "11232",
+            "11239",
+            "11201",
+            "11203",
+            "11204",
+            "11205",
+            "11206",
+            "11207",
+            "11208",
+            "11209",
+            "11210",
+            "11211",
+            "11212",
+            "11213",
+            "11214",
+            "11215",
+            "11216",
+            "11217",
+            "11218",
+            "11219",
+            "11220",
+            "11221",
+            "11222",
+            "11223",
+            "11224",
+            "11225",
+            "11226",
+            "11228",
+            "11229",
+            "11230",
+            "11231",
+            "11233",
+            "11234",
+            "11235",
+            "11236",
+            "11237",
+            "11238"
+          ],
+          "needMode": "education",
+          "regions": [
+            "Brooklyn"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": false
+          }
+        },
+        "focusPlaces": [],
+        "followUps": [
+          "Which Brooklyn ZIPs have no school within 1 mile?",
+          "Which high-need ZIPs in Brooklyn have the most adults without a high school diploma?",
+          "How many libraries are inside ZIP 11232?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_zips",
+            "toolUseId": "toolu_01KrsjMQWTP1gtc3CjSDTYAC",
+            "input": {
+              "regions": [
+                "Brooklyn"
+              ],
+              "sortBy": {
+                "key": "nearestLibraryMiles",
+                "order": "desc"
+              },
+              "limit": 2
+            },
+            "ok": true,
+            "matchCount": 37,
+            "ms": 1
+          },
+          {
+            "tool": "find_zips",
+            "toolUseId": "toolu_01NsbhgESePKE64ANhyeyuHK",
+            "input": {
+              "regions": [
+                "Brooklyn"
+              ],
+              "sortBy": {
+                "key": "nearestLibraryMiles",
+                "order": "desc"
+              },
+              "limit": 40
+            },
+            "ok": true,
+            "matchCount": 37,
+            "ms": 1
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 14879,
+          "outputTokens": 1392,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 9546
+        },
+        "costUsd": 0.002279,
+        "latencyMs": 9015,
+        "modelTurns": 3
+      },
+      "score": {
+        "id": "G52",
+        "category": "spatial",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_zips; right ZIPs in order)"
+      }
+    },
+    {
+      "run": 3,
+      "question": {
+        "id": "G58",
+        "metro": "nyc",
+        "category": "compare",
+        "question": "Which borough has the most high-need ZIPs?",
+        "interpretation": "Compare tierCounts.high across all five boroughs.",
+        "reference": {
+          "tool": "summarize_regions",
+          "input": {
+            "regions": [
+              "Brooklyn",
+              "Queens",
+              "Manhattan",
+              "Bronx",
+              "Staten Island"
+            ]
+          }
+        },
+        "answer": {
+          "type": "argmax_region",
+          "field": "tierCounts.high"
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Which borough has the most high-need ZIPs?",
+        "metro": "nyc",
+        "answer": "Brooklyn has the most high-need ZIP codes, with 18 of its 37 reliable ZIPs in the high tier. The Bronx follows with 12, then Queens with 11, Manhattan with 6, and Staten Island with 2. High need here means the top third of reliable ZIPs citywide on a combined score of Haitian-ancestry share, households without internet, and adults without a high school diploma.",
+        "interpretation": "Read \"high-need\" as the education-need tier (top third of reliable ZIPs citywide), counted by borough.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Totals add up the ZIPs assigned to each borough; a ZIP crossing a borough line counts fully toward the one holding most of its land, so totals differ slightly from official borough figures.",
+          "Median internet and diploma rates are medians across reliable ZIPs, not population-weighted averages.",
+          "highNeedZipsWithoutLibraryWithin1Mile measures from each ZIP's nearest edge, in straight-line miles.",
+          "Libraries are public library locations from county and city GIS data (NYC Open Data); tutoring centers and school libraries are not included.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), Haitian Creole speakers (C16001), internet (B28002), educational attainment (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          },
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          },
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          }
+        ],
+        "map": null,
+        "focusPlaces": [],
+        "followUps": [
+          "Which ZIPs in Brooklyn are high need?",
+          "Which borough has the highest share of adults without a high school diploma?",
+          "Which ZIPs in the Bronx are high need and have the most adults without a diploma?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "summarize_regions",
+            "toolUseId": "toolu_018XhVKHQ74ofGHs8XizUDd1",
+            "input": {},
+            "ok": true,
+            "ms": 1
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 6015,
+          "outputTokens": 495,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 6364
+        },
+        "costUsd": 0.000913,
+        "latencyMs": 2757,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G58",
+        "category": "compare",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via summarize_regions; names the winner)"
+      }
+    }
+  ]
+}
