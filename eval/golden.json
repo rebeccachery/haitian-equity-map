@@ -1127,8 +1127,8 @@
       "id": "G52",
       "metro": "nyc",
       "category": "spatial",
-      "question": "Which 3 Brooklyn ZIPs are farthest from a library?",
-      "interpretation": "Reliable Brooklyn ZIPs ranked by nearestLibraryMiles descending (boundary measure); top 3 in order.",
+      "question": "Which 2 Brooklyn ZIPs are farthest from a library?",
+      "interpretation": "Reliable Brooklyn ZIPs ranked by nearestLibraryMiles descending (boundary measure); top 2 in order. Capped at 2, not 3: only two Brooklyn ZIPs don't have a library inside them, so a third pick would be an arbitrary tie-break among dozens of zero-distance ZIPs.",
       "reference": {
         "tool": "find_zips",
         "input": {
@@ -1139,12 +1139,12 @@
             "key": "nearestLibraryMiles",
             "order": "desc"
           },
-          "limit": 3
+          "limit": 2
         }
       },
       "answer": {
         "type": "ranked_zips",
-        "n": 3
+        "n": 2
       }
     },
     {

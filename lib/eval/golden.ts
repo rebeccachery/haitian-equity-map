@@ -82,7 +82,7 @@ export function extractAnswer(q: GoldenQuestion, data: Data): unknown {
       return undefined;
     }
     case "argmax_region": {
-      const rows = data.regions as Data[] | undefined;
+      const rows = (data.regions as Data[] | undefined)?.filter((r) => !String(r.region).startsWith("All of"));
       if (!rows?.length) return null;
       const [obj, key] = a.field!.split(".");
       const valueOf = (r: Data) => (key ? (r[obj] as Record<string, number>)[key] : (r[obj] as number));
