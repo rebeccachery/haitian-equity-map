@@ -57,6 +57,8 @@ export type AccessCondition = {
 
 export type ZipQuery = {
   regions?: string[];
+  /** Case-insensitive substring match against a ZIP's NTA name (NYC only), e.g. "flatbush". */
+  neighborhood?: string;
   zips?: string[];
   need?: { mode?: NeedMode; tiers: Exclude<NeedTier, "insufficient_data">[] };
   metrics?: { metric: ZipMetric; min?: number; max?: number }[];
@@ -71,6 +73,7 @@ export type ZipRow = {
   zcta: string;
   region: string | null;
   label: string | null;
+  neighborhood: string | null;
   reliable: boolean;
   educationNeedTier: NeedTier;
   populationNeedTier: NeedTier;
@@ -103,6 +106,8 @@ export type RegionSummary = {
   medianPctNoHS: number | null;
   libraries: number;
   schools: number;
+  /** NYC only; always 0 for Miami. */
+  programs: number;
   highNeedZipsWithoutLibraryWithin1Mile: string[];
 };
 
@@ -142,9 +147,9 @@ export class QueryEngine {
       const { primary, aliases } = parseModzctaLabel(f.properties.label ?? undefined);
       for (const alias of aliases) this.zipAliases.set(alias, primary);
     }
-    this.placesByKind = { library: snapshot.libraries, school: snapshot.schools };
+    this.placesByKind = { library: snapshot.libraries, school: snapshot.schools, program: snapshot.programs };
     this.placeById = new Map(
-      [...snapshot.libraries, ...snapshot.schools].map((p) => [p.id, p] as const)
+      [...snapshot.libraries, ...snapshot.schools, ...snapshot.programs].map((p) => [p.id, p] as const)
     );
   }
 
@@ -175,8 +180,8 @@ export class QueryEngine {
     const cache = new Map<string, ZipAccess>();
     for (const zip of this.zips) {
       const box: BBox = geometryBBox(zip.geometry);
-      const entry: ZipAccess = { library: [], school: [] };
-      for (const kind of ["library", "school"] as const) {
+      const entry: ZipAccess = { library: [], school: [], program: [] };
+      for (const kind of ["library", "school", "program"] as const) {
         for (const place of this.placesByKind[kind]) {
           if (!countsAsLibraryAccess(place)) continue;
           const pt: [number, number] = [place.lon, place.lat];
@@ -198,7 +203,7 @@ export class QueryEngine {
   }
 
   accessFor(zcta: string): ZipAccess {
-    return this.access().get(zcta) ?? { library: [], school: [] };
+    return this.access().get(zcta) ?? { library: [], school: [], program: [] };
   }
 
   countWithin(zcta: string, kind: PlaceKind, miles: number, measure: DistanceMeasure = "boundary"): number {
@@ -237,6 +242,7 @@ export class QueryEngine {
       zcta: p.zcta,
       region: p.region,
       label: p.label,
+      neighborhood: p.neighborhood,
       reliable: p.reliable,
       educationNeedTier: p.educationNeedTier,
       populationNeedTier: p.populationNeedTier,
@@ -265,6 +271,7 @@ export class QueryEngine {
     for (const f of this.zips) {
       const p = f.properties;
       if (regionSet && (!p.region || !regionSet.has(p.region))) continue;
+      if (q.neighborhood && !p.neighborhood?.toLowerCase().includes(q.neighborhood.toLowerCase())) continue;
       if (zipSet && !zipSet.has(p.zcta)) continue;
       if (!p.reliable && !q.includeUnreliable) {
         excludedUnreliable++;
@@ -348,6 +355,7 @@ export class QueryEngine {
       medianPctNoHS: med(reliable.map((f) => f.properties.pctNoHS)),
       libraries: this.placesByKind.library.filter(inRegion).length,
       schools: this.placesByKind.school.filter(inRegion).length,
+      programs: this.placesByKind.program.filter(inRegion).length,
       highNeedZipsWithoutLibraryWithin1Mile: highNoLib,
     };
   }

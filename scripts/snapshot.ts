@@ -17,7 +17,8 @@ async function main() {
   // Imported after env is loaded so modules see CENSUS_API_KEY.
   const { buildHaitianZcta } = await import("@/lib/haitianZctaBuild");
   const { fetchMiamiLibraries, fetchMiamiSchools } = await import("@/lib/miamiOverlays");
-  const { fetchNycLibraries, fetchNycSchools } = await import("@/lib/nycOverlays");
+  const { fetchNycLibraries, fetchNycSchools, fetchNycNeighborhoods, fetchNycPrograms, fetchNycSchoolQuality } =
+    await import("@/lib/nycOverlays");
   const { buildSnapshot } = await import("@/lib/snapshot/build");
   const { defaultSnapshotRoot, snapshotDir, SNAPSHOT_FILES, loadSnapshot } = await import(
     "@/lib/snapshot/load"
@@ -46,10 +47,13 @@ async function main() {
     const started = Date.now();
     console.log(`\n[${metro}] fetching ZIP data, libraries, schools…`);
     try {
-      const [zcta, libraries, schools] = await Promise.all([
+      const [zcta, libraries, schools, neighborhoods, programs, schoolQuality] = await Promise.all([
         buildHaitianZcta(metro),
         metro === "miami" ? fetchMiamiLibraries() : fetchNycLibraries(),
         metro === "miami" ? fetchMiamiSchools() : fetchNycSchools(),
+        metro === "nyc" ? fetchNycNeighborhoods() : Promise.resolve(undefined),
+        metro === "nyc" ? fetchNycPrograms() : Promise.resolve(undefined),
+        metro === "nyc" ? fetchNycSchoolQuality() : Promise.resolve(undefined),
       ]);
 
       const snapshot = buildSnapshot({
@@ -57,6 +61,9 @@ async function main() {
         zcta,
         libraries,
         schools,
+        neighborhoods,
+        programs,
+        schoolQuality,
         createdAt: new Date().toISOString(),
       });
 
@@ -74,6 +81,7 @@ async function main() {
       write(SNAPSHOT_FILES.zips, snapshot.zips);
       write(SNAPSHOT_FILES.libraries, snapshot.libraries);
       write(SNAPSHOT_FILES.schools, snapshot.schools);
+      write(SNAPSHOT_FILES.programs, snapshot.programs);
       rmSync(finalDir, { recursive: true, force: true });
       renameSync(tmpDir, finalDir);
 
@@ -82,7 +90,7 @@ async function main() {
       const { counts, warnings } = snapshot.manifest;
       console.log(
         `[${metro}] wrote ${finalDir} in ${((Date.now() - started) / 1000).toFixed(1)}s: ` +
-          `${counts.zips} ZIPs (${counts.reliableZips} reliable), ${counts.libraries} libraries, ${counts.schools} schools`
+          `${counts.zips} ZIPs (${counts.reliableZips} reliable), ${counts.libraries} libraries, ${counts.schools} schools, ${counts.programs} programs`
       );
       for (const w of warnings) console.log(`[${metro}]   note: ${w}`);
     } catch (error) {

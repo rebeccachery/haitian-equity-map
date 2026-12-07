@@ -14,6 +14,7 @@ export const SNAPSHOT_FILES = {
   zips: "zips.geojson",
   libraries: "libraries.json",
   schools: "schools.json",
+  programs: "programs.json",
 } as const;
 
 export function defaultSnapshotRoot(): string {
@@ -66,11 +67,14 @@ export function loadSnapshot(metro: MetroId, root?: string): Snapshot {
     throw new Error(`Snapshot at ${dir} is for "${manifest.metro}", not "${metro}".`);
   }
 
+  const programsFile = snapshotFile(metro, SNAPSHOT_FILES.programs, root);
   const snapshot: Snapshot = {
     manifest,
     zips: readJson<ZipCollection>(snapshotFile(metro, SNAPSHOT_FILES.zips, root)),
     libraries: readJson<PlaceRecord[]>(snapshotFile(metro, SNAPSHOT_FILES.libraries, root)),
     schools: readJson<PlaceRecord[]>(snapshotFile(metro, SNAPSHOT_FILES.schools, root)),
+    // Older snapshots (before program sites were added) have no programs.json; treat as empty.
+    programs: existsSync(programsFile) ? readJson<PlaceRecord[]>(programsFile) : [],
   };
 
   const problems = validateSnapshot(snapshot);
@@ -85,7 +89,7 @@ export function loadSnapshot(metro: MetroId, root?: string): Snapshot {
 /** Returns a list of problems; empty means the snapshot is usable. */
 export function validateSnapshot(snapshot: Snapshot): string[] {
   const problems: string[] = [];
-  const { manifest, zips, libraries, schools } = snapshot;
+  const { manifest, zips, libraries, schools, programs } = snapshot;
 
   if (zips.features.length !== manifest.counts.zips) {
     problems.push(`manifest says ${manifest.counts.zips} ZIPs, file has ${zips.features.length}`);
@@ -95,6 +99,10 @@ export function validateSnapshot(snapshot: Snapshot): string[] {
   }
   if (schools.length !== manifest.counts.schools) {
     problems.push(`manifest says ${manifest.counts.schools} schools, file has ${schools.length}`);
+  }
+  // Older manifests (before program sites were added) have no counts.programs; skip the check then.
+  if (manifest.counts.programs !== undefined && programs.length !== manifest.counts.programs) {
+    problems.push(`manifest says ${manifest.counts.programs} programs, file has ${programs.length}`);
   }
 
   const sourceIds = new Set(manifest.sources.map((s) => s.id));
@@ -108,7 +116,7 @@ export function validateSnapshot(snapshot: Snapshot): string[] {
     zipCodes.add(p.zcta);
     for (const s of p.sourceIds) if (!sourceIds.has(s)) problems.push(`${p.id} cites unknown source ${s}`);
   }
-  for (const r of [...libraries, ...schools]) {
+  for (const r of [...libraries, ...schools, ...programs]) {
     if (ids.has(r.id)) problems.push(`duplicate id ${r.id}`);
     ids.add(r.id);
     if (!sourceIds.has(r.sourceId)) problems.push(`${r.id} cites unknown source ${r.sourceId}`);

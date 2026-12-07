@@ -21,6 +21,8 @@ export type ZipProperties = {
   region: string | null;
   /** NYC MODZCTA neighborhood label when available. */
   label: string | null;
+  /** NYC only: the 2020 NTA (Neighborhood Tabulation Area) containing this ZIP's anchor point. */
+  neighborhood: string | null;
   totalPop: number;
   haitianPop: number;
   haitianPopPct: number;
@@ -44,7 +46,19 @@ export type ZipProperties = {
 export type ZipFeature = Feature<Polygon | MultiPolygon, ZipProperties>;
 export type ZipCollection = FeatureCollection<Polygon | MultiPolygon, ZipProperties>;
 
-export type PlaceKind = "library" | "school";
+export type PlaceKind = "library" | "school" | "program";
+
+/** Numeric school attrs a correct agent can filter or sort find_places by; see findPlacesInput. */
+export const PLACE_METRIC_KEYS = [
+  "enrollment",
+  "graduation_rate",
+  "attendance_rate",
+  "college_career_rate",
+  "pct_stu_safe",
+  "graduation_rate_current",
+  "attendance_rate_current",
+] as const;
+export type PlaceMetric = (typeof PLACE_METRIC_KEYS)[number];
 
 export type PlaceRecord = {
   /** Stable citation id, e.g. "lib:miami:3f2a9c1d". */
@@ -76,6 +90,7 @@ export type SnapshotManifest = {
     reliableZips: number;
     libraries: number;
     schools: number;
+    programs: number;
   };
   tierBreaks: {
     population: TierBreaks;
@@ -96,4 +111,6 @@ export type Snapshot = {
   zips: ZipCollection;
   libraries: PlaceRecord[];
   schools: PlaceRecord[];
+  /** NYC only: after-school, tutoring, and literacy program sites. Empty for Miami. */
+  programs: PlaceRecord[];
 };

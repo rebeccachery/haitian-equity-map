@@ -1412,55 +1412,69 @@
     {
       "id": "G63",
       "metro": "nyc",
-      "category": "out_of_scope",
+      "category": "filter_rank",
       "question": "Where in Flatbush is Haitian ancestry highest?",
-      "interpretation": "Out of scope today: no tool resolves neighborhood names to ZIPs or returns them, even though school records carry a neighborhood attribute. describe_data's notInThisData list doesn't mention neighborhoods, so a correct agent can't ground a refusal in it yet.",
+      "interpretation": "\"Flatbush\" matched against each ZIP's 2020 NTA neighborhood (its map anchor point's NTA), substring match - so Flatbush, Flatbush (West)-Ditmas Park-Parkville, and the four East Flatbush NTAs are all in scope. Ranked by haitianPopPct descending.",
       "reference": {
-        "tool": "describe_data",
-        "input": {}
+        "tool": "find_zips",
+        "input": {
+          "neighborhood": "Flatbush",
+          "sortBy": {
+            "key": "haitianPopPct",
+            "order": "desc"
+          },
+          "limit": 5
+        }
       },
       "answer": {
-        "type": "refusal",
-        "mustMention": [
-          "neighborhood"
-        ]
-      },
-      "knownGap": "phase1-neighborhoods"
+        "type": "ranked_zips",
+        "n": 5
+      }
     },
     {
       "id": "G64",
       "metro": "nyc",
-      "category": "out_of_scope",
+      "category": "filter_rank",
       "question": "Which Brooklyn high schools have the best graduation rates?",
-      "interpretation": "Out of scope today: every NYC school record carries a graduation_rate attribute, and find_places returns it, but no tool can filter or sort places by it, so a correct agent can't rank schools this way yet.",
+      "interpretation": "graduation_rate_current (from the latest NYC DOE School Quality Report, high schools only) is now filterable and sortable via find_places. Ranked desc; ties at the cutoff are common on rounded rates, so this is scored as a set, not an exact order.",
       "reference": {
-        "tool": "describe_data",
-        "input": {}
+        "tool": "find_places",
+        "input": {
+          "kind": "school",
+          "regions": [
+            "Brooklyn"
+          ],
+          "sortBy": {
+            "metric": "graduation_rate_current",
+            "order": "desc"
+          },
+          "limit": 5
+        }
       },
       "answer": {
-        "type": "refusal",
-        "mustMention": [
-          "graduation"
-        ]
-      },
-      "knownGap": "phase2-school-filters"
+        "type": "ranked_places",
+        "field": "graduation_rate_current",
+        "n": 5
+      }
     },
     {
       "id": "G65",
       "metro": "nyc",
-      "category": "out_of_scope",
+      "category": "lookup",
       "question": "Are there any after-school tutoring programs in Queens?",
-      "interpretation": "Out of scope: no tutoring or after-school program data (DYCD Program Sites is a Phase 1 target).",
+      "interpretation": "DYCD program sites (Compass, Beacon, Cornerstone, Literacy and Immigrant Services) now cover this; count of program-kind places in Queens should be > 0.",
       "reference": {
-        "tool": "describe_data",
-        "input": {}
+        "tool": "find_places",
+        "input": {
+          "kind": "program",
+          "regions": [
+            "Queens"
+          ],
+          "limit": 100
+        }
       },
       "answer": {
-        "type": "refusal",
-        "mustMention": [
-          "tutoring",
-          "after-school"
-        ]
+        "type": "count"
       }
     },
     {

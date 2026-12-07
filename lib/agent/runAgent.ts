@@ -28,7 +28,7 @@ export type AskStatus = AnswerStatus | "refused" | "error";
 export type Citation = { id: string; label: string; sourceId: string | null };
 
 /** A library or school the map should ring, with coordinates so the client needs no lookup. */
-export type FocusPlace = { id: string; name: string; kind: "library" | "school"; lat: number; lon: number };
+export type FocusPlace = { id: string; name: string; kind: "library" | "school" | "program"; lat: number; lon: number };
 
 export type TraceStep = {
   tool: string;

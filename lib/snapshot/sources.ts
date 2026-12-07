@@ -30,6 +30,18 @@ export const SOURCES_BY_METRO: Record<MetroId, SourceRef[]> = {
       url: "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
       usedFor: "School locations and performance (graduation, attendance, ELL programs)",
     },
+    {
+      id: "nyc-dycd-programs",
+      name: "NYC Open Data, DYCD Program Sites",
+      url: "https://data.cityofnewyork.us/Social-Services/DYCD-Program-Sites/ebkm-iyma",
+      usedFor: "After-school, tutoring, and literacy program locations (Compass, Beacon, Cornerstone, and Literacy and Immigrant Services program areas only)",
+    },
+    {
+      id: "nyc-ntas",
+      name: "NYC Department of City Planning, 2020 Neighborhood Tabulation Areas (NTA)",
+      url: "https://data.cityofnewyork.us/City-Government/2020-Neighborhood-Tabulation-Areas-NTAs-/9nt8-h7nd",
+      usedFor: "Neighborhood name for each ZIP's anchor point",
+    },
   ],
   miami: [
     CENSUS_SOURCE,
@@ -84,12 +96,13 @@ const MIAMI_COUNTY_PREFIX: Record<string, string> = {
   "Palm Beach": "pbc",
 };
 
-/** Which source a normalized library/school feature came from. */
+/** Which source a normalized library/school/program feature came from. */
 export function placeSourceId(
   metro: MetroId,
-  kind: "library" | "school",
+  kind: "library" | "school" | "program",
   props: Record<string, unknown>
 ): string {
+  if (kind === "program") return "nyc-dycd-programs"; // NYC only; Miami has no program records.
   const suffix = kind === "library" ? "libraries" : "schools";
   if (metro === "nyc") return `nyc-${suffix}`;
   const prefix = MIAMI_COUNTY_PREFIX[String(props.county ?? "")];

@@ -64,6 +64,8 @@ export function extractAnswer(q: GoldenQuestion, data: Data): unknown {
       return data.returned === data.matchCount ? zctas(data.zips).sort() : { incomplete: true };
     case "ranked_zips":
       return zctas(data.zips).slice(0, a.n);
+    case "ranked_places":
+      return ((data.places as { id: string }[] | undefined) ?? []).map((p) => p.id).slice(0, a.n);
     case "nearest_place": {
       const p = (data.places as { id: string; name: string; distanceMiles: number }[] | undefined)?.[0];
       if (p) return { id: p.id, name: p.name, miles: p.distanceMiles };
@@ -124,6 +126,13 @@ function matchesOne(q: GoldenQuestion, got: unknown, want: unknown): boolean {
   if (a.type === "ranked_zips" && a.scoring === "overlap") {
     const g = new Set(got as string[]);
     return (want as string[]).filter((z) => g.has(z)).length >= Math.ceil((a.n ?? 5) * 0.6);
+  }
+  if (a.type === "ranked_places") {
+    // Rounded rates tie often (three schools at "98%"), so this is a set, not an exact order.
+    const w = want as string[];
+    if (w.length === 0) return (got as string[]).length === 0;
+    const g = new Set(got as string[]);
+    return w.filter((id) => g.has(id)).length >= Math.ceil((a.n ?? 5) * 0.6);
   }
   if (a.type === "argmax_region") {
     return (got as { winner?: string } | null)?.winner === (want as { winner: string }).winner;

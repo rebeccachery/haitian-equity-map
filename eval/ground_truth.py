@@ -94,9 +94,12 @@ class Metro:
                 self.zip_aliases[alias] = parts[0]
         self.geom = {f["properties"]["zcta"]: project(shape(f["geometry"])) for f in feats}
         self.anchor = {z: project(Point(*p["anchor"])) for z, p in self.zips.items()}
+        programs_file = d / "programs.json"
         self.places = {
             "library": json.loads((d / "libraries.json").read_text()),
             "school": json.loads((d / "schools.json").read_text()),
+            # Older snapshots (before program sites were added) have no programs.json.
+            "program": json.loads(programs_file.read_text()) if programs_file.exists() else [],
         }
         self.pt = {
             p["id"]: project(Point(p["lon"], p["lat"]))
@@ -165,8 +168,11 @@ class Metro:
         mode = (inp.get("need") or {}).get("mode", "education")
         regions = [resolve_region(self.metro, r) for r in inp["regions"]] if inp.get("regions") else None
         out = []
+        neighborhood = (inp.get("neighborhood") or "").lower() or None
         for z, p in self.zips.items():
             if regions and p["region"] not in regions:
+                continue
+            if neighborhood and neighborhood not in (p.get("neighborhood") or "").lower():
                 continue
             if not p["reliable"] and not inp.get("includeUnreliable"):
                 continue
@@ -260,7 +266,24 @@ def expected_one(ref: dict, ans: dict, m: Metro):
         i = ref["input"]
         if ref["tool"] == "find_zips":
             return len(m.find_zips({**i, "limit": 10_000}))
-        return len(m.nearby(i["nearZip"], i["kind"], i.get("withinMiles")))
+        if i.get("nearZip"):
+            return len(m.nearby(i["nearZip"], i["kind"], i.get("withinMiles")))
+        # find_places filtered by region/kind only, no distance involved.
+        regions = [resolve_region(m.metro, r) for r in i["regions"]] if i.get("regions") else None
+        return sum(1 for p in m.places[i["kind"]] if not regions or p.get("region") in regions)
+    if t == "ranked_places":
+        # Ties are common on rounded rates, so this is compared as a set (see matchesOne/overlap),
+        # not an exact order.
+        i = ref["input"]
+        regions = [resolve_region(m.metro, r) for r in i["regions"]] if i.get("regions") else None
+        metric = ans["field"]
+        rows = [
+            p
+            for p in m.places[i["kind"]]
+            if (not regions or p.get("region") in regions) and isinstance(p.get("attrs", {}).get(metric), (int, float))
+        ]
+        rows.sort(key=lambda p: (-p["attrs"][metric], p["id"]))
+        return [p["id"] for p in rows[: ans["n"]]]
     if t == "argmax_region":
         totals = {r: v for r, v in m.region_totals(ans["field"]).items() if r in ref["input"]["regions"]}
         return {"winner": max(totals, key=totals.get), "values": totals}

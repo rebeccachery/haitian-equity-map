@@ -12,7 +12,7 @@ import {
   type ZipQuery,
 } from "@/lib/query/engine";
 import { resolveRegion } from "@/lib/query/regions";
-import type { PlaceKind, PlaceRecord } from "@/lib/snapshot/types";
+import { PLACE_METRIC_KEYS, type PlaceKind, type PlaceRecord } from "@/lib/snapshot/types";
 
 // ---------- Result envelope ----------
 
@@ -53,7 +53,7 @@ class ToolInputError extends Error {
 
 const metricEnum = z.enum(ZIP_METRICS);
 const tierEnum = z.enum(["high", "medium", "low"]);
-const kindEnum = z.enum(["library", "school"]);
+const kindEnum = z.enum(["library", "school", "program"]);
 const measureEnum = z
   .enum(["boundary", "center"])
   .describe(
@@ -88,6 +88,13 @@ export const METRIC_DESCRIPTIONS: Record<(typeof ZIP_METRICS)[number], string> =
 
 export const findZipsInput = z.object({
   regions: regionsField,
+  neighborhood: z
+    .string()
+    .min(2)
+    .optional()
+    .describe(
+      'NYC only: match ZIPs by neighborhood name (2020 NTA), e.g. "Flatbush". Case-insensitive substring match; a ZIP\'s neighborhood is its map anchor point\'s NTA, so a ZIP spanning several neighborhoods gets just one.'
+    ),
   zips: z.array(zipCode).min(1).optional().describe("Restrict to these ZIP codes."),
   need: z
     .object({ mode: needModeEnum.optional(), tiers: z.array(tierEnum).min(1) })
@@ -128,6 +135,8 @@ export const findZipsInput = z.object({
 
 export const getZipInput = z.object({ zcta: zipCode });
 
+const placeMetricEnum = z.enum(PLACE_METRIC_KEYS);
+
 export const findPlacesInput = z.object({
   kind: kindEnum,
   regions: regionsField,
@@ -141,6 +150,20 @@ export const findPlacesInput = z.object({
     .optional()
     .describe("With nearZip: only places within this distance."),
   measure: measureEnum.optional(),
+  metrics: z
+    .array(
+      z
+        .object({ metric: placeMetricEnum, min: z.number().optional(), max: z.number().optional() })
+        .refine((m) => m.min !== undefined || m.max !== undefined, "Give min, max, or both")
+    )
+    .optional()
+    .describe(
+      "School kind only (NYC): numeric filters on a school's attrs, e.g. graduation_rate_current >= 0.8. A school missing that attr is excluded. Rate fields are 0-1 (0.8 means 80%)."
+    ),
+  sortBy: z
+    .object({ metric: placeMetricEnum, order: z.enum(["asc", "desc"]).optional() })
+    .optional()
+    .describe("School kind only (NYC): rank schools by a numeric attr instead of by name or distance. A school missing that attr is excluded."),
   limit: z.number().int().min(1).max(100).optional().describe("Default 10."),
 });
 
@@ -183,8 +206,10 @@ function tierAssumption(engine: QueryEngine, mode: NeedMode): string {
   return `"High need" (population mode) means the top third of reliable ZIPs in ${engine.metroLabel} by Haitian-ancestry share: ≥ ${b.mediumMax.toFixed(2)}% high, ${b.lowMax.toFixed(2)}–${b.mediumMax.toFixed(2)}% medium.`;
 }
 
+const PLACE_KIND_NOUN: Record<PlaceKind, string> = { library: "Library", school: "School", program: "Program" };
+
 function measureAssumption(measure: DistanceMeasure, kind: PlaceKind): string {
-  const noun = kind === "library" ? "Library" : "School";
+  const noun = PLACE_KIND_NOUN[kind];
   return measure === "boundary"
     ? `${noun} distances are straight-line miles from the nearest edge of each ZIP (a ${kind} inside the ZIP counts as 0 miles), not travel distance.`
     : `${noun} distances are straight-line miles from a central point inside each ZIP, not travel distance.`;
@@ -197,6 +222,11 @@ function placeScopeAssumption(engine: QueryEngine, kind: PlaceKind): string {
       ? ` ${excluded.map((p) => p.name).join(" and ")} ${excluded.length === 1 ? "is" : "are"} not counted as library access.`
       : "";
     return `Libraries are public library locations from county and city GIS data${engine.metro === "nyc" ? " (NYC Open Data)" : ""}; tutoring centers and school libraries are not included.${note}`;
+  }
+  if (kind === "program") {
+    return engine.metro === "miami"
+      ? "Miami has no after-school, tutoring, or literacy program site data."
+      : "Program sites are from NYC DYCD's Compass, Beacon, Cornerstone, and Literacy and Immigrant Services areas only, not every DYCD-funded service (e.g. summer jobs, discretionary council funding).";
   }
   return engine.metro === "miami"
     ? "Schools are public schools from county GIS data; private schools are not included and Miami data has no performance metrics."
@@ -252,6 +282,11 @@ function findZips(engine: QueryEngine, input: z.infer<typeof findZipsInput>): To
   const rows = matches.slice(0, limit);
 
   const assumptions = [tierAssumption(engine, mode)];
+  if (input.neighborhood) {
+    assumptions.push(
+      "Neighborhood is the 2020 NTA containing each ZIP's map anchor point; a ZIP spanning several neighborhoods is assigned to just one, so this can miss or over-include ZIPs at a neighborhood's edge."
+    );
+  }
   for (const kind of new Set((input.access ?? []).map((a) => a.kind))) {
     const measure = input.access!.find((a) => a.kind === kind)!.measure ?? "boundary";
     assumptions.push(measureAssumption(measure, kind));
@@ -360,6 +395,13 @@ function findPlaces(engine: QueryEngine, input: z.infer<typeof findPlacesInput>)
     const needle = input.nameContains.toLowerCase();
     places = places.filter((p) => p.name.toLowerCase().includes(needle));
   }
+  for (const m of input.metrics ?? []) {
+    places = places.filter((p) => {
+      const v = p.attrs[m.metric];
+      if (typeof v !== "number") return false;
+      return (m.min === undefined || v >= m.min) && (m.max === undefined || v <= m.max);
+    });
+  }
 
   type Row = ReturnType<typeof placeSummary> & { distanceMiles?: number };
   let rows: Row[];
@@ -374,9 +416,23 @@ function findPlaces(engine: QueryEngine, input: z.infer<typeof findPlacesInput>)
     rows = places.map(placeSummary).sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
   }
 
+  if (input.sortBy) {
+    // A place missing the sorted attr (e.g. an elementary school with no graduation rate) can't be
+    // ranked by it, so it's excluded rather than sorted last - "best graduation rate" shouldn't
+    // surface a school that has none.
+    const { metric, order = "desc" } = input.sortBy;
+    const dir = order === "desc" ? -1 : 1;
+    rows = rows
+      .filter((r) => typeof r.attrs?.[metric] === "number")
+      .sort((a, b) => ((a.attrs![metric] as number) - (b.attrs![metric] as number)) * dir || a.id.localeCompare(b.id));
+  }
+
   const limit = input.limit ?? 10;
   const shown = rows.slice(0, limit);
   const assumptions = [placeScopeAssumption(engine, input.kind)];
+  if (input.metrics?.length || input.sortBy) {
+    assumptions.push("A place missing the filtered or sorted attr (e.g. an elementary school with no graduation rate) is excluded.");
+  }
   if (input.nearZip) assumptions.unshift(measureAssumption(measure, input.kind));
   if (input.nearZip && input.withinMiles === undefined) {
     assumptions.push(`Only places within ${ACCESS_CAP_MILES} miles are considered.`);
@@ -427,6 +483,7 @@ export function regionRankings(rows: RegionSummary[]): Record<string, string[]> 
     medianPctAdultsWithoutDiploma: by((r) => r.medianPctNoHS),
     libraries: by((r) => r.libraries),
     schools: by((r) => r.schools),
+    programs: by((r) => r.programs),
     highNeedZipsWithNoLibraryWithin1Mile: by((r) => r.highNeedZipsWithoutLibraryWithin1Mile.length),
   };
 }
@@ -478,13 +535,17 @@ function describeData(engine: QueryEngine): ToolSuccess {
       },
       sources: m.sources,
       notInThisData: [
-        "Tutoring programs, after-school programs, and community organizations",
+        engine.metro === "miami"
+          ? "Tutoring programs, after-school programs, and community organizations"
+          : "After-school/tutoring programs beyond DYCD's Compass, Beacon, Cornerstone, and Literacy and Immigrant Services areas (e.g. privately run tutoring, school-run programs)",
         "Private or charter school lists beyond what county GIS layers include",
-        engine.metro === "miami" ? "Any school performance data (graduation, test scores) for Miami" : "School performance after 2018–19",
+        engine.metro === "miami"
+          ? "Any school performance data (graduation, test scores) for Miami"
+          : "School performance beyond 4-year graduation rate and attendance (no test scores, discipline data); current performance is high schools only, elementary/middle schools have only the 2018–19 figures",
         "Travel times or transit access (distances are straight-line)",
         "Data below ZIP level (census tracts, blocks) or for years other than ACS 2018–2022",
         "Individual-level or student-level records",
-        "Crime, health, housing, jobs, transit, or other topics beyond Census education and language measures, libraries, and schools",
+        "Crime, health, housing, jobs, transit, or other topics beyond Census education and language measures, libraries, schools, and (NYC) after-school programs",
       ],
       warnings: m.warnings,
     },

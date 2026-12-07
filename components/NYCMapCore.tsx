@@ -18,7 +18,7 @@ import { BASEMAP_ATTRIBUTION, BASEMAP_STYLE_URL } from "@/lib/basemap";
 /** ZIPs and places an ask-the-map answer wants shown. */
 export type AskHighlight = {
   zips: string[];
-  places: { id: string; name: string; kind: "library" | "school"; lat: number; lon: number }[];
+  places: { id: string; name: string; kind: "library" | "school" | "program"; lat: number; lon: number }[];
 };
 
 /** Width of the floating sidebar that covers the map's left edge (w-[360px] + left-4 + gap). */
@@ -362,7 +362,8 @@ export default function NYCMapCore({
     if (askHighlight?.places.length) {
       const lat = askHighlight.places.map((p) => p.lat);
       const lon = askHighlight.places.map((p) => p.lon);
-      const text = askHighlight.places.map((p) => `<b>${p.name}</b><br>${p.kind === "library" ? "Library" : "School"} in answer`);
+      const kindLabel = { library: "Library", school: "School", program: "Program" } as const;
+      const text = askHighlight.places.map((p) => `<b>${p.name}</b><br>${kindLabel[p.kind]} in answer`);
       traces.push({
         type: "scattermap",
         mode: "markers",

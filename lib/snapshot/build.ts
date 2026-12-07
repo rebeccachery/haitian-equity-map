@@ -6,6 +6,7 @@ import type { HaitianZctaApiResponse } from "@/lib/haitianZctaTypes";
 import type { MetroId } from "@/lib/metroRegistry";
 import { placeSourceId, SOURCES_BY_METRO, zipBoundarySourceId } from "@/lib/snapshot/sources";
 import {
+  PLACE_METRIC_KEYS,
   SNAPSHOT_SCHEMA_VERSION,
   type PlaceKind,
   type PlaceRecord,
@@ -22,6 +23,12 @@ export type SnapshotInput = {
   zcta: HaitianZctaApiResponse;
   libraries: FeatureCollection;
   schools: FeatureCollection;
+  /** NYC only: after-school, tutoring, and literacy program sites (DYCD). Empty for Miami. */
+  programs?: FeatureCollection;
+  /** NYC only: 2020 Neighborhood Tabulation Areas, joined onto each ZIP by its anchor point. */
+  neighborhoods?: FeatureCollection;
+  /** NYC only: current per-school performance (NYC DOE School Quality Reports), joined by DBN. */
+  schoolQuality?: { dbn: string; attrs: Record<string, number>; year: number }[];
   createdAt: string;
 };
 
@@ -38,13 +45,9 @@ const SCHOOL_ATTR_KEYS = [
   "neighborhood",
 ] as const;
 
-const NUMERIC_ATTR_KEYS = new Set([
-  "enrollment",
-  "graduation_rate",
-  "attendance_rate",
-  "college_career_rate",
-  "pct_stu_safe",
-]);
+const PROGRAM_ATTR_KEYS = ["program_area", "provider", "age_range"] as const;
+
+const NUMERIC_ATTR_KEYS = new Set<string>(PLACE_METRIC_KEYS);
 
 function str(value: unknown): string | null {
   if (value === undefined || value === null) return null;
@@ -61,8 +64,35 @@ function isPolygonal(feature: Feature): feature is Feature<Polygon | MultiPolygo
   return feature.geometry?.type === "Polygon" || feature.geometry?.type === "MultiPolygon";
 }
 
-export function buildZipCollection(metro: MetroId, zcta: HaitianZctaApiResponse): ZipCollection {
+type NeighborhoodIndexEntry = { feature: Feature<Polygon | MultiPolygon>; box: [number, number, number, number]; name: string };
+
+function buildNeighborhoodIndex(neighborhoods: FeatureCollection): NeighborhoodIndexEntry[] {
+  const out: NeighborhoodIndexEntry[] = [];
+  for (const feature of neighborhoods.features) {
+    if (!isPolygonal(feature)) continue;
+    const name = str(feature.properties?.ntaname);
+    if (!name) continue;
+    out.push({ feature, box: bbox(feature) as [number, number, number, number], name });
+  }
+  return out;
+}
+
+/** The NTA (2020 Neighborhood Tabulation Area) containing a point, or null outside every one. */
+function findNeighborhood(index: NeighborhoodIndexEntry[], lon: number, lat: number): string | null {
+  for (const { feature, box, name } of index) {
+    if (lon < box[0] || lon > box[2] || lat < box[1] || lat > box[3]) continue;
+    if (booleanPointInPolygon([lon, lat], feature)) return name;
+  }
+  return null;
+}
+
+export function buildZipCollection(
+  metro: MetroId,
+  zcta: HaitianZctaApiResponse,
+  neighborhoods?: FeatureCollection
+): ZipCollection {
   const boundarySource = zipBoundarySourceId(metro);
+  const neighborhoodIndex = neighborhoods ? buildNeighborhoodIndex(neighborhoods) : null;
   const features: ZipFeature[] = [];
 
   for (const raw of zcta.features.features) {
@@ -76,6 +106,7 @@ export function buildZipCollection(metro: MetroId, zcta: HaitianZctaApiResponse)
     ).geometry;
     const anchor = pointOnFeature({ type: "Feature", geometry, properties: {} }).geometry
       .coordinates as [number, number];
+    const neighborhood = neighborhoodIndex ? findNeighborhood(neighborhoodIndex, anchor[0], anchor[1]) : null;
 
     const haitianPop = num(p.haitianPop);
     const totalPop = num(p.totalPop);
@@ -90,6 +121,7 @@ export function buildZipCollection(metro: MetroId, zcta: HaitianZctaApiResponse)
         metro,
         region: str(p.county ?? p.borough),
         label: str(p.label),
+        neighborhood,
         totalPop,
         haitianPop,
         haitianPopPct: num(p.haitianPopPct),
@@ -105,7 +137,9 @@ export function buildZipCollection(metro: MetroId, zcta: HaitianZctaApiResponse)
           Number(anchor[0].toFixed(COORDINATE_PRECISION)),
           Number(anchor[1].toFixed(COORDINATE_PRECISION)),
         ],
-        sourceIds: ["census-acs5-2022", boundarySource],
+        sourceIds: neighborhood
+          ? ["census-acs5-2022", boundarySource, "nyc-ntas"]
+          : ["census-acs5-2022", boundarySource],
       },
     });
   }
@@ -150,8 +184,10 @@ export function findContainingZip(index: ZipIndexEntry[], lon: number, lat: numb
   return null;
 }
 
+const PLACE_ID_PREFIX: Record<PlaceKind, string> = { library: "lib", school: "sch", program: "prg" };
+
 function placeId(kind: PlaceKind, metro: MetroId, name: string, lon: number, lat: number): string {
-  const prefix = kind === "library" ? "lib" : "sch";
+  const prefix = PLACE_ID_PREFIX[kind];
   const hash = createHash("sha1")
     .update(`${kind}|${name.toLowerCase()}|${lon.toFixed(4)}|${lat.toFixed(4)}`)
     .digest("hex")
@@ -163,7 +199,8 @@ export function buildPlaceRecords(
   metro: MetroId,
   kind: PlaceKind,
   collection: FeatureCollection,
-  zipIndex: ZipIndexEntry[]
+  zipIndex: ZipIndexEntry[],
+  schoolQualityByDbn?: Map<string, Record<string, number>>
 ): { records: PlaceRecord[]; dropped: number; outsideZips: number; outsideMetro: number } {
   const records: PlaceRecord[] = [];
   const seen = new Map<string, number>();
@@ -188,9 +225,8 @@ export function buildPlaceRecords(
     const lon = Number(rawLon.toFixed(COORDINATE_PRECISION));
     const lat = Number(rawLat.toFixed(COORDINATE_PRECISION));
 
-    const name =
-      str(kind === "library" ? p.name : p.school_name) ??
-      (kind === "library" ? "Unnamed library" : "Unnamed school");
+    const rawName = kind === "library" ? p.name : kind === "school" ? p.school_name : p.program_site_name;
+    const name = str(rawName) ?? `Unnamed ${kind}`;
 
     const sourceId = placeSourceId(metro, kind, p);
     const tally = perSource.get(sourceId) ?? { total: 0, outside: 0 };
@@ -208,34 +244,39 @@ export function buildPlaceRecords(
     if (!container) outsideZips++;
 
     const attrs: Record<string, string | number | null> = {};
-    if (kind === "school") {
-      for (const key of SCHOOL_ATTR_KEYS) {
-        if (p[key] === undefined || p[key] === null || p[key] === "") continue;
-        attrs[key] = NUMERIC_ATTR_KEYS.has(key) && Number.isFinite(Number(p[key]))
-          ? Number(p[key])
-          : String(p[key]);
-      }
+    const attrKeys = kind === "school" ? SCHOOL_ATTR_KEYS : kind === "program" ? PROGRAM_ATTR_KEYS : [];
+    for (const key of attrKeys) {
+      if (p[key] === undefined || p[key] === null || p[key] === "") continue;
+      attrs[key] = NUMERIC_ATTR_KEYS.has(key) && Number.isFinite(Number(p[key]))
+        ? Number(p[key])
+        : String(p[key]);
     }
     if (kind === "library" && str(p.system)) attrs.system = String(p.system);
     if (kind === "library" && str(p.branchType)) attrs.branch_type = String(p.branchType);
     if (str(p.url)) attrs.url = String(p.url);
+    if (kind === "school" && schoolQualityByDbn) {
+      const current = typeof attrs.dbn === "string" ? schoolQualityByDbn.get(attrs.dbn) : undefined;
+      if (current) Object.assign(attrs, current);
+    }
 
     let id = placeId(kind, metro, name, lon, lat);
     const dupes = seen.get(id) ?? 0;
     seen.set(id, dupes + 1);
     if (dupes > 0) id = `${id}-${dupes + 1}`;
 
-    const reportedZip = str(p.zip);
+    const reportedZip = str(p.zip ?? p.zipcode);
     records.push({
       id,
       kind,
       metro,
       name,
-      address: str(kind === "library" ? p.streetAddress : p.primary_address_line_1),
+      address: str(
+        kind === "library" ? p.streetAddress : kind === "school" ? p.primary_address_line_1 : p.street_address
+      ),
       city: str(p.city),
       reportedZip: reportedZip && /^\d{5}$/.test(reportedZip) ? reportedZip : null,
       zip: container?.properties.zcta ?? null,
-      region: container?.properties.region ?? str(p.county ?? p.boro),
+      region: container?.properties.region ?? str(p.county ?? p.boro ?? p.borough),
       lon,
       lat,
       sourceId,
@@ -258,10 +299,16 @@ export function buildPlaceRecords(
 
 export function buildSnapshot(input: SnapshotInput): Snapshot {
   const { metro } = input;
-  const zips = buildZipCollection(metro, input.zcta);
+  const zips = buildZipCollection(metro, input.zcta, input.neighborhoods);
   const index = buildZipIndex(zips);
   const libraries = buildPlaceRecords(metro, "library", input.libraries, index);
-  const schools = buildPlaceRecords(metro, "school", input.schools, index);
+  const schoolQualityByDbn = input.schoolQuality
+    ? new Map(input.schoolQuality.map((q) => [q.dbn, q.attrs]))
+    : undefined;
+  const schools = buildPlaceRecords(metro, "school", input.schools, index, schoolQualityByDbn);
+  const programs = input.programs
+    ? buildPlaceRecords(metro, "program", input.programs, index)
+    : { records: [], dropped: 0, outsideZips: 0, outsideMetro: 0 };
 
   const reliableZips = zips.features.filter((f) => f.properties.reliable).length;
   const warnings: string[] = [];
@@ -274,6 +321,7 @@ export function buildSnapshot(input: SnapshotInput): Snapshot {
   for (const [label, result] of [
     ["libraries", libraries],
     ["schools", schools],
+    ["programs", programs],
   ] as const) {
     if (result.dropped > 0) warnings.push(`${result.dropped} ${label} dropped for missing coordinates.`);
     if (result.outsideMetro > 0) {
@@ -291,6 +339,18 @@ export function buildSnapshot(input: SnapshotInput): Snapshot {
   }
   if (metro === "miami") {
     warnings.push("Miami school datasets carry no performance metrics (graduation, attendance).");
+    warnings.push("Miami has no after-school, tutoring, or literacy program site data.");
+  } else {
+    warnings.push(
+      "Program sites cover only DYCD's Compass, Beacon, Cornerstone, and Literacy and Immigrant Services areas, not every DYCD-funded service (e.g. summer jobs, discretionary council funding)."
+    );
+    const qualityYear = input.schoolQuality?.[0]?.year;
+    if (qualityYear) {
+      const withCurrent = schools.records.filter((r) => "graduation_rate_current" in r.attrs).length;
+      warnings.push(
+        `graduation_rate_current and attendance_rate_current are from the ${qualityYear} School Quality Report (high schools only, ${withCurrent} of ${schools.records.length} schools); graduation_rate and attendance_rate are the location dataset's own 2018-19 figures.`
+      );
+    }
   }
   warnings.push("ACS figures are 5-year survey estimates with margins of error not shown here.");
 
@@ -305,6 +365,7 @@ export function buildSnapshot(input: SnapshotInput): Snapshot {
         reliableZips,
         libraries: libraries.records.length,
         schools: schools.records.length,
+        programs: programs.records.length,
       },
       tierBreaks: {
         population: input.zcta.stats.populationTierBreaks,
@@ -323,5 +384,6 @@ export function buildSnapshot(input: SnapshotInput): Snapshot {
     zips,
     libraries: libraries.records,
     schools: schools.records,
+    programs: programs.records,
   };
 }
