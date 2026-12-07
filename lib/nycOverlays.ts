@@ -61,6 +61,15 @@ export async function fetchNycLibraries(): Promise<FeatureCollection> {
 
 const SCHOOLS_DATASET_ID = "vw9i-7mzq";
 
+/** NYC DOE's single-letter borough code, as published on the schools dataset's `boro` field. */
+const NYC_BORO_CODE_NAME: Record<string, string> = {
+  M: "Manhattan",
+  K: "Brooklyn",
+  Q: "Queens",
+  X: "Bronx",
+  R: "Staten Island",
+};
+
 export async function fetchNycSchools() {
   const fields = [
     "dbn",
@@ -91,7 +100,14 @@ export async function fetchNycSchools() {
     throw new Error(`NYC Open Data returned status ${res.status}`);
   }
 
-  const rows = await res.json();
+  const rows = (await res.json()) as Record<string, unknown>[];
+  for (const row of rows) {
+    // build.ts falls back to this field (as a borough name) when a school's point lands outside
+    // every mapped ZIP polygon, e.g. the Harbor School on Governors Island - raw data has "M", not
+    // "Manhattan". Translate it here so that fallback never leaks the one-letter DOE code.
+    const code = typeof row.boro === "string" ? row.boro.toUpperCase() : undefined;
+    if (code && NYC_BORO_CODE_NAME[code]) row.boro = NYC_BORO_CODE_NAME[code];
+  }
   return rowsToPointFeatureCollection(rows, {
     latitudeKey: "latitude",
     longitudeKey: "longitude",

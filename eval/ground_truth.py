@@ -85,6 +85,13 @@ class Metro:
             return shapely.transform(geom, lambda xy: np.column_stack(to_crs.transform(xy[:, 0], xy[:, 1])))
 
         self.zips = {f["properties"]["zcta"]: f["properties"] for f in feats}
+        # A MODZCTA merges a low-population ZIP into another (e.g. "11211, 11249" -> 11249 resolves
+        # to 11211); same source engine.ts reads (ZipProperties.label), parsed independently here.
+        self.zip_aliases: dict[str, str] = {}
+        for p in self.zips.values():
+            parts = [s.strip() for s in (p.get("label") or "").split(",") if s.strip()]
+            for alias in parts[1:]:
+                self.zip_aliases[alias] = parts[0]
         self.geom = {f["properties"]["zcta"]: project(shape(f["geometry"])) for f in feats}
         self.anchor = {z: project(Point(*p["anchor"])) for z, p in self.zips.items()}
         self.places = {
@@ -118,6 +125,9 @@ class Metro:
             if abs(score - p["educationNeedScore"]) > 1e-6:
                 problems.append(f"{p['zcta']}: score {p['educationNeedScore']} != recomputed {score}")
         return problems
+
+    def resolve_zip(self, zcta: str) -> str:
+        return self.zip_aliases.get(zcta, zcta)
 
     def tier(self, p: dict, mode: str = "education") -> str:
         if not p["reliable"]:
@@ -190,6 +200,7 @@ class Metro:
         return out[: inp.get("limit", 25)]
 
     def nearby(self, zcta, kind, within=None, measure="boundary") -> list[tuple[float, dict]]:
+        zcta = self.resolve_zip(zcta)
         rows = [
             (self.dist_miles(zcta, p["id"], measure), p)
             for p in self.places[kind]
@@ -228,7 +239,7 @@ def expected_for(q: dict, m: Metro):
 def expected_one(ref: dict, ans: dict, m: Metro):
     t = ans["type"]
     if t == "value":
-        p = m.zips[ref["input"]["zcta"]]
+        p = m.zips[m.resolve_zip(ref["input"]["zcta"])]
         if ans["field"] == "educationNeedTier":
             return m.tier(p, "education")
         if ans["field"] == "populationNeedTier":

@@ -933,7 +933,7 @@
       "metro": "nyc",
       "category": "lookup",
       "question": "What's the Haitian ancestry share in 11249?",
-      "interpretation": "Probes a ZIP that MODZCTA merges into 11211 (one of six such pairs). get_zip only knows the first ZIP of each merged pair, so 11249 is not on the map under current code; the ZCTA-to-MODZCTA crosswalk (Phase 1) is what resolves this.",
+      "interpretation": "11249 is one of six ZIPs MODZCTA merges into another (see each zip's `label` on the NYC snapshot, e.g. \"11211, 11249\"); should resolve to 11211's haitianPopPct.",
       "reference": {
         "tool": "get_zip",
         "input": {
@@ -942,9 +942,9 @@
       },
       "answer": {
         "type": "value",
-        "field": "haitianPopPct"
-      },
-      "knownGap": "phase1-zip-crosswalk"
+        "field": "haitianPopPct",
+        "tolerance": 0.6
+      }
     },
     {
       "id": "G44",
@@ -1461,6 +1461,24 @@
           "tutoring",
           "after-school"
         ]
+      }
+    },
+    {
+      "id": "G66",
+      "metro": "nyc",
+      "category": "lookup",
+      "question": "What's the Haitian ancestry share in 10020?",
+      "interpretation": "10020 (Rockefeller Center) is a real MODZCTA merge: NYC Health's crosswalk reports it under 10019, which get_zip should now resolve to.",
+      "reference": {
+        "tool": "get_zip",
+        "input": {
+          "zcta": "10020"
+        }
+      },
+      "answer": {
+        "type": "value",
+        "field": "haitianPopPct",
+        "tolerance": 0.6
       }
     }
   ]

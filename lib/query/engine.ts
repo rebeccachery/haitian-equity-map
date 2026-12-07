@@ -7,6 +7,7 @@ import {
   pointToPolygonMiles,
   type BBox,
 } from "@/lib/query/geometry";
+import { parseModzctaLabel } from "@/lib/format";
 import { listRegions } from "@/lib/query/regions";
 import type { PlaceKind, PlaceRecord, Snapshot, ZipFeature, ZipProperties } from "@/lib/snapshot/types";
 
@@ -123,6 +124,8 @@ export class QueryEngine {
   readonly zips: ZipFeature[];
   readonly regions: string[];
   private readonly byZcta: Map<string, ZipFeature>;
+  /** A MODZCTA merges a low-population ZIP into another (e.g. 11249 -> 11211); see `label` on ZipProperties. */
+  private readonly zipAliases: Map<string, string>;
   private readonly placesByKind: Record<PlaceKind, PlaceRecord[]>;
   private readonly placeById: Map<string, PlaceRecord>;
   private accessCache: Map<string, ZipAccess> | null = null;
@@ -134,6 +137,11 @@ export class QueryEngine {
     this.zips = snapshot.zips.features;
     this.regions = listRegions(this.metro);
     this.byZcta = new Map(this.zips.map((f) => [f.properties.zcta, f]));
+    this.zipAliases = new Map();
+    for (const f of this.zips) {
+      const { primary, aliases } = parseModzctaLabel(f.properties.label ?? undefined);
+      for (const alias of aliases) this.zipAliases.set(alias, primary);
+    }
     this.placesByKind = { library: snapshot.libraries, school: snapshot.schools };
     this.placeById = new Map(
       [...snapshot.libraries, ...snapshot.schools].map((p) => [p.id, p] as const)
@@ -144,8 +152,13 @@ export class QueryEngine {
     return getMetroConfig(this.metro)!.label;
   }
 
+  /** The ZIP a merged one resolves to (e.g. 11249 -> 11211), or the ZIP itself when it's not merged. */
+  resolveZip(zcta: string): string {
+    return this.zipAliases.get(zcta) ?? zcta;
+  }
+
   getZip(zcta: string): ZipFeature | undefined {
-    return this.byZcta.get(zcta);
+    return this.byZcta.get(this.resolveZip(zcta));
   }
 
   getPlace(id: string): PlaceRecord | undefined {
@@ -243,7 +256,7 @@ export class QueryEngine {
   /** Runs a structured ZIP query. Regions must already be resolved to canonical names. */
   findZips(q: ZipQuery): { matches: ZipRow[]; excludedUnreliable: number } {
     const regionSet = q.regions?.length ? new Set(q.regions) : null;
-    const zipSet = q.zips?.length ? new Set(q.zips) : null;
+    const zipSet = q.zips?.length ? new Set(q.zips.map((z) => this.resolveZip(z))) : null;
     const mode = q.need?.mode ?? "education";
     const tierSet = q.need ? new Set<NeedTier>(q.need.tiers) : null;
     let excludedUnreliable = 0;
