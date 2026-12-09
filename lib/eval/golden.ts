@@ -129,7 +129,7 @@ function matchesOne(q: GoldenQuestion, got: unknown, want: unknown): boolean {
   }
   if (a.type === "ranked_places") {
     // Rounded rates tie often (three schools at "98%"), so this is a set, not an exact order.
-    const w = want as string[];
+    const w = (want as { ids: string[] }).ids;
     if (w.length === 0) return (got as string[]).length === 0;
     const g = new Set(got as string[]);
     return w.filter((id) => g.has(id)).length >= Math.ceil((a.n ?? 5) * 0.6);
@@ -223,6 +223,17 @@ function textMatchesOne(q: GoldenQuestion, want: unknown, r: AskResponse): TextC
       return w.names.some((n) => mentions(text, n))
         ? { ok: true, reason: "names the place" }
         : { ok: false, reason: `doesn't name ${w.names.join(" / ")}` };
+    }
+    case "ranked_places": {
+      // Rounded rates tie often (three schools at "98%"), so this is a set, not an exact order.
+      const names = (want as { names: string[] }).names;
+      if (names.length === 0) {
+        return /\b(no|none|zero|0)\b/i.test(text) ? { ok: true, reason: "says none" } : { ok: false, reason: "doesn't say none match" };
+      }
+      const hits = names.filter((n) => mentions(text, n)).length;
+      return hits >= Math.ceil(names.length * 0.6)
+        ? { ok: true, reason: `names ${hits}/${names.length}` }
+        : { ok: false, reason: `names only ${hits}/${names.length}` };
     }
     case "count":
       return numbersIn(text).includes(want as number)

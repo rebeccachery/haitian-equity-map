@@ -366,13 +366,22 @@
       "11226",
       "11203"
     ],
-    "G64": [
-      "sch:nyc:a64550b0",
-      "sch:nyc:baa166e6",
-      "sch:nyc:c0444b4d",
-      "sch:nyc:e31b8998",
-      "sch:nyc:e49c252a"
-    ],
+    "G64": {
+      "ids": [
+        "sch:nyc:a64550b0",
+        "sch:nyc:baa166e6",
+        "sch:nyc:c0444b4d",
+        "sch:nyc:e31b8998",
+        "sch:nyc:e49c252a"
+      ],
+      "names": [
+        "Millennium Brooklyn High School",
+        "Digital Arts and Cinema Technology High School",
+        "Urban Assembly High School of Music and Art",
+        "Brooklyn College Academy",
+        "All City Leadership Secondary School"
+      ]
+    },
     "G65": 678,
     "G66": 0.19407940887621009
   }

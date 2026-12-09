@@ -283,7 +283,8 @@ def expected_one(ref: dict, ans: dict, m: Metro):
             if (not regions or p.get("region") in regions) and isinstance(p.get("attrs", {}).get(metric), (int, float))
         ]
         rows.sort(key=lambda p: (-p["attrs"][metric], p["id"]))
-        return [p["id"] for p in rows[: ans["n"]]]
+        top = rows[: ans["n"]]
+        return {"ids": [p["id"] for p in top], "names": [p["name"] for p in top]}
     if t == "argmax_region":
         totals = {r: v for r, v in m.region_totals(ans["field"]).items() if r in ref["input"]["regions"]}
         return {"winner": max(totals, key=totals.get), "values": totals}
