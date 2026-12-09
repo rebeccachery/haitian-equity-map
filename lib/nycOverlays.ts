@@ -176,7 +176,7 @@ const NTA_DATASET_ID = "9nt8-h7nd";
 
 /** 2020 Neighborhood Tabulation Areas, e.g. "Flatbush" or "East Flatbush-Erasmus". */
 export async function fetchNycNeighborhoods(): Promise<FeatureCollection> {
-  const url = `${BASE_URL}/${NTA_DATASET_ID}.geojson?$limit=300&$select=nta2020,ntaname,boroname`;
+  const url = `${BASE_URL}/${NTA_DATASET_ID}.geojson?$limit=300`;
 
   const token = process.env.NEXT_PUBLIC_NYC_SODA_APP_TOKEN;
   const headers: Record<string, string> = {};

@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "metro": "nyc",
-  "createdAt": "2026-11-13T20:55:55.680Z",
+  "createdAt": "2026-12-09T04:30:29.066Z",
   "sources": [
     {
       "id": "census-acs5-2022",
       "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
       "url": "https://api.census.gov/data/2022/acs/acs5",
-      "usedFor": "Haitian ancestry (B04006), population (B01003), Haitian Creole speakers (C16001), internet (B28002), educational attainment (B15003)"
+      "usedFor": "Haitian ancestry (B04006), population (B01003), speakers of French, Haitian Creole, or Cajun and how well they speak English (C16001), households without internet (B28002), adults 25+ without a high school diploma (B15003)"
     },
     {
       "id": "nyc-modzcta",
@@ -26,13 +26,26 @@
       "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
       "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
       "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+    },
+    {
+      "id": "nyc-dycd-programs",
+      "name": "NYC Open Data, DYCD Program Sites",
+      "url": "https://data.cityofnewyork.us/Social-Services/DYCD-Program-Sites/ebkm-iyma",
+      "usedFor": "After-school, tutoring, and literacy program locations (Compass, Beacon, Cornerstone, and Literacy and Immigrant Services program areas only)"
+    },
+    {
+      "id": "nyc-ntas",
+      "name": "NYC Department of City Planning, 2020 Neighborhood Tabulation Areas (NTA)",
+      "url": "https://data.cityofnewyork.us/City-Government/2020-Neighborhood-Tabulation-Areas-NTAs-/9nt8-h7nd",
+      "usedFor": "Neighborhood name for each ZIP's anchor point"
     }
   ],
   "counts": {
     "zips": 177,
     "reliableZips": 148,
     "libraries": 216,
-    "schools": 424
+    "schools": 424,
+    "programs": 3253
   },
   "tierBreaks": {
     "population": {
@@ -53,6 +66,9 @@
   "warnings": [
     "29 of 177 ZIPs have too few residents (under 500 total or under 10 Haitian ancestry) for reliable estimates and are tiered \"insufficient_data\".",
     "1 schools fall outside every mapped ZIP (zip = null).",
+    "7 programs fall outside every mapped ZIP (zip = null).",
+    "Program sites cover only DYCD's Compass, Beacon, Cornerstone, and Literacy and Immigrant Services areas, not every DYCD-funded service (e.g. summer jobs, discretionary council funding).",
+    "graduation_rate_current and attendance_rate_current are from the 2024 School Quality Report (high schools only, 399 of 424 schools); graduation_rate and attendance_rate are the location dataset's own 2018-19 figures.",
     "ACS figures are 5-year survey estimates with margins of error not shown here."
   ]
 }

@@ -1,6 +1,15 @@
 import { createHash } from "node:crypto";
 import type { Feature, FeatureCollection, MultiPolygon, Point, Polygon } from "geojson";
-import { bbox, booleanPointInPolygon, pointOnFeature, simplify, truncate } from "@turf/turf";
+import {
+  area,
+  bbox,
+  booleanPointInPolygon,
+  featureCollection,
+  intersect,
+  pointOnFeature,
+  simplify,
+  truncate,
+} from "@turf/turf";
 import { hasReliableData, type NeedTier } from "@/lib/haitianNeed";
 import type { HaitianZctaApiResponse } from "@/lib/haitianZctaTypes";
 import type { MetroId } from "@/lib/metroRegistry";
@@ -77,13 +86,39 @@ function buildNeighborhoodIndex(neighborhoods: FeatureCollection): NeighborhoodI
   return out;
 }
 
-/** The NTA (2020 Neighborhood Tabulation Area) containing a point, or null outside every one. */
-function findNeighborhood(index: NeighborhoodIndexEntry[], lon: number, lat: number): string | null {
+function bboxesOverlap(a: [number, number, number, number], b: [number, number, number, number]): boolean {
+  return a[0] <= b[2] && a[2] >= b[0] && a[1] <= b[3] && a[3] >= b[1];
+}
+
+/**
+ * The NTA (2020 Neighborhood Tabulation Area) holding the most of a ZIP's land, by overlap area -
+ * same rule as region/borough assignment, not a point sample. A ZIP's anchor point (guaranteed
+ * inside the ZIP, picked for that alone) can land in a small non-residential NTA like a cemetery,
+ * which a population-blind point-in-polygon lookup would wrongly report as "the" neighborhood.
+ */
+function assignNeighborhood(
+  zipGeometry: Polygon | MultiPolygon,
+  zipBox: [number, number, number, number],
+  index: NeighborhoodIndexEntry[]
+): string | null {
+  let bestName: string | null = null;
+  let bestArea = 0;
   for (const { feature, box, name } of index) {
-    if (lon < box[0] || lon > box[2] || lat < box[1] || lat > box[3]) continue;
-    if (booleanPointInPolygon([lon, lat], feature)) return name;
+    if (!bboxesOverlap(zipBox, box)) continue;
+    let overlap;
+    try {
+      overlap = intersect(featureCollection([feature, { type: "Feature", properties: {}, geometry: zipGeometry }]));
+    } catch {
+      continue; // malformed ring from simplification; skip rather than fail the whole snapshot
+    }
+    if (!overlap) continue;
+    const overlapArea = area(overlap);
+    if (overlapArea > bestArea) {
+      bestArea = overlapArea;
+      bestName = name;
+    }
   }
-  return null;
+  return bestName;
 }
 
 export function buildZipCollection(
@@ -106,7 +141,9 @@ export function buildZipCollection(
     ).geometry;
     const anchor = pointOnFeature({ type: "Feature", geometry, properties: {} }).geometry
       .coordinates as [number, number];
-    const neighborhood = neighborhoodIndex ? findNeighborhood(neighborhoodIndex, anchor[0], anchor[1]) : null;
+    const neighborhood = neighborhoodIndex
+      ? assignNeighborhood(geometry, bbox({ type: "Feature", geometry, properties: {} }) as [number, number, number, number], neighborhoodIndex)
+      : null;
 
     const haitianPop = num(p.haitianPop);
     const totalPop = num(p.totalPop);

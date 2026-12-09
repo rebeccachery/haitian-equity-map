@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "metro": "miami",
-  "createdAt": "2026-11-13T20:55:37.140Z",
+  "createdAt": "2026-12-09T04:31:20.795Z",
   "sources": [
     {
       "id": "census-acs5-2022",
       "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
       "url": "https://api.census.gov/data/2022/acs/acs5",
-      "usedFor": "Haitian ancestry (B04006), population (B01003), Haitian Creole speakers (C16001), internet (B28002), educational attainment (B15003)"
+      "usedFor": "Haitian ancestry (B04006), population (B01003), speakers of French, Haitian Creole, or Cajun and how well they speak English (C16001), households without internet (B28002), adults 25+ without a high school diploma (B15003)"
     },
     {
       "id": "tiger-zcta",
@@ -56,7 +56,8 @@
     "zips": 181,
     "reliableZips": 165,
     "libraries": 113,
-    "schools": 849
+    "schools": 849,
+    "programs": 0
   },
   "tierBreaks": {
     "population": {
@@ -79,6 +80,7 @@
     "1 libraries fall outside every mapped ZIP (zip = null).",
     "1 schools fall outside every mapped ZIP (zip = null).",
     "Miami school datasets carry no performance metrics (graduation, attendance).",
+    "Miami has no after-school, tutoring, or literacy program site data.",
     "ACS figures are 5-year survey estimates with margins of error not shown here."
   ]
 }
