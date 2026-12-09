@@ -1,0 +1,2693 @@
+{
+  "model": "claude-haiku-5-5",
+  "runs": 3,
+  "total": 6,
+  "costUsd": 0.010796,
+  "rows": [
+    {
+      "run": 1,
+      "question": {
+        "id": "G64",
+        "metro": "nyc",
+        "category": "filter_rank",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "interpretation": "graduation_rate_current (from the latest NYC DOE School Quality Report, high schools only) is now filterable and sortable via find_places. Ranked desc; ties at the cutoff are common on rounded rates, so this is scored as a set, not an exact order.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "school",
+            "regions": [
+              "Brooklyn"
+            ],
+            "sortBy": {
+              "metric": "graduation_rate_current",
+              "order": "desc"
+            },
+            "limit": 5
+          }
+        },
+        "answer": {
+          "type": "ranked_places",
+          "field": "graduation_rate_current",
+          "n": 5
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "metro": "nyc",
+        "answer": "The Brooklyn schools with the highest graduation rates are, in order: Young Women's Leadership School of Brooklyn (11206) and All City Leadership Secondary School (11237), both at 100%; Bedford Academy High School (11216) at 98%; Millennium Brooklyn High School (11215) at 98%; Brooklyn Technical High School (11217) at 98%; Brooklyn College Academy (11218) at 98%; Benjamin Banneker Academy (11205) at 97%; Brooklyn Latin School (11206) at 96%; Kingsborough Early College School (11214) at 96%; and Medgar Evers College Preparatory School (11225) at 95%. These are the top 10 of 110 Brooklyn schools with a graduation rate on record. The rates come from the 2018–19 school report card, so they are not the most recent year.",
+        "interpretation": "Read \"high schools\" as the Brooklyn school records with a graduation rate on file (the dataset is mostly high schools), ranked by graduation rate, highest first.",
+        "assumptions": [
+          "Schools are from the NYC 2018–19 School Report Card dataset (mostly high schools), with graduation and attendance rates.",
+          "A place missing the filtered or sorted attr (e.g. an elementary school with no graduation rate) is excluded."
+        ],
+        "citations": [
+          {
+            "id": "sch:nyc:d36d35e6",
+            "label": "Young Women's Leadership School of Brooklyn (TYWLS), Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "label": "All City Leadership Secondary School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "label": "Bedford Academy High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:a64550b0",
+            "label": "Millennium Brooklyn High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:c62c062c",
+            "label": "Brooklyn Technical High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "label": "Brooklyn College Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "label": "Benjamin Banneker Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "label": "Brooklyn Latin School, The, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:cba0de94",
+            "label": "Kingsborough Early College School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "label": "Medgar Evers College Preparatory School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": [
+            "Brooklyn"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "sch:nyc:d36d35e6",
+            "sch:nyc:e49c252a",
+            "sch:nyc:2b40e0dc",
+            "sch:nyc:a64550b0",
+            "sch:nyc:c62c062c",
+            "sch:nyc:e31b8998",
+            "sch:nyc:f4f80ef1",
+            "sch:nyc:1841d141",
+            "sch:nyc:cba0de94",
+            "sch:nyc:339d3a8b"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "sch:nyc:d36d35e6",
+            "name": "Young Women's Leadership School of Brooklyn (TYWLS)",
+            "kind": "school",
+            "lat": 40.705,
+            "lon": -73.93879
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "name": "All City Leadership Secondary School",
+            "kind": "school",
+            "lat": 40.69738,
+            "lon": -73.91317
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "name": "Bedford Academy High School",
+            "kind": "school",
+            "lat": 40.68549,
+            "lon": -73.95369
+          },
+          {
+            "id": "sch:nyc:a64550b0",
+            "name": "Millennium Brooklyn High School",
+            "kind": "school",
+            "lat": 40.66925,
+            "lon": -73.97858
+          },
+          {
+            "id": "sch:nyc:c62c062c",
+            "name": "Brooklyn Technical High School",
+            "kind": "school",
+            "lat": 40.6889,
+            "lon": -73.97643
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "name": "Brooklyn College Academy",
+            "kind": "school",
+            "lat": 40.64905,
+            "lon": -73.97231
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "name": "Benjamin Banneker Academy",
+            "kind": "school",
+            "lat": 40.69539,
+            "lon": -73.96876
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "name": "Brooklyn Latin School, The",
+            "kind": "school",
+            "lat": 40.70976,
+            "lon": -73.94446
+          },
+          {
+            "id": "sch:nyc:cba0de94",
+            "name": "Kingsborough Early College School",
+            "kind": "school",
+            "lat": 40.59303,
+            "lon": -73.98631
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "name": "Medgar Evers College Preparatory School",
+            "kind": "school",
+            "lat": 40.66679,
+            "lon": -73.95182
+          }
+        ],
+        "followUps": [
+          "Which Brooklyn schools near ZIP 11226 have the best attendance rates?",
+          "Which Brooklyn ZIPs have high educational need and no library within a mile?",
+          "Are there after-school or tutoring programs in Brooklyn ZIP 11206?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_01WSA6tEUq8t4YQEFw1YBMhN",
+            "input": {
+              "kind": "school",
+              "regions": [
+                "Brooklyn"
+              ],
+              "sortBy": {
+                "metric": "graduation_rate",
+                "order": "desc"
+              },
+              "limit": 10
+            },
+            "ok": true,
+            "matchCount": 110,
+            "ms": 21
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 6855,
+          "outputTokens": 1087,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 7470
+        },
+        "costUsd": 0.001304,
+        "latencyMs": 6194,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G64",
+        "category": "filter_rank",
+        "toolCorrect": false,
+        "textCorrect": false,
+        "correct": false,
+        "grounded": true,
+        "reason": "data: no tool call produced the expected answer (find_places)"
+      }
+    },
+    {
+      "run": 1,
+      "question": {
+        "id": "G65",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "Are there any after-school tutoring programs in Queens?",
+        "interpretation": "DYCD program sites (Compass, Beacon, Cornerstone, Literacy and Immigrant Services) now cover this; count of program-kind places in Queens should be > 0.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "program",
+            "regions": [
+              "Queens"
+            ],
+            "limit": 100
+          }
+        },
+        "answer": {
+          "type": "count"
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Are there any after-school tutoring programs in Queens?",
+        "metro": "nyc",
+        "answer": "Yes. The map lists 678 after-school and literacy program sites in Queens. The data does not label which sites offer tutoring, so these are the closest match. Examples for school-age children (Compass after-school \"Learning Lab\" sites) include 51 Avenue Academy in Elmhurst (11373), A Child's Place Too - Learning Lab in East Elmhurst (11370), and Boys & Girls Club of Metro Queens - Learning Lab in South Richmond Hill (11419). For adults, literacy and English classes include Queens Community House in Jackson Heights (11372), which serves ages 18 and up. I've shown the first 50 of the 678 matches; the full list is on the map.",
+        "interpretation": "Read \"after-school tutoring programs\" as the program sites in the after-school and literacy categories (Compass, Beacon, Cornerstone, Literacy and Immigrant Services), since no tutoring label exists in the data.",
+        "assumptions": [
+          "Program sites are from NYC DYCD's Compass, Beacon, Cornerstone, and Literacy and Immigrant Services areas only, not every DYCD-funded service (e.g. summer jobs, discretionary council funding)."
+        ],
+        "citations": [
+          {
+            "id": "prg:nyc:d49a72d3",
+            "label": "51 Avenue Academy (The Path to Academic Excellence), Elmhurst (program)",
+            "sourceId": "nyc-dycd-programs"
+          },
+          {
+            "id": "prg:nyc:5df60533",
+            "label": "A Child's Place Too - LEARNING LAB, East Elmhurst (program)",
+            "sourceId": "nyc-dycd-programs"
+          },
+          {
+            "id": "prg:nyc:36178fd2",
+            "label": "Boys & Girls Club of Metro Queens - Learning Lab, South Richmond Hill (program)",
+            "sourceId": "nyc-dycd-programs"
+          },
+          {
+            "id": "prg:nyc:4c988f4d",
+            "label": "87-10 Northen Blvd, Ste 202, Jackson Heights (program)",
+            "sourceId": "nyc-dycd-programs"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-dycd-programs",
+            "name": "NYC Open Data, DYCD Program Sites",
+            "url": "https://data.cityofnewyork.us/Social-Services/DYCD-Program-Sites/ebkm-iyma",
+            "usedFor": "After-school, tutoring, and literacy program locations (Compass, Beacon, Cornerstone, and Literacy and Immigrant Services program areas only)"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": [
+            "Queens"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": false
+          },
+          "focusPlaceIds": [
+            "prg:nyc:620a9f8b",
+            "prg:nyc:1edac04b",
+            "prg:nyc:43f3a7d4",
+            "prg:nyc:d49a72d3",
+            "prg:nyc:4c988f4d",
+            "prg:nyc:5df60533",
+            "prg:nyc:a727c749",
+            "prg:nyc:eec306ef",
+            "prg:nyc:81bb35ed",
+            "prg:nyc:0aee8322",
+            "prg:nyc:360d8ed4",
+            "prg:nyc:fb086b5a",
+            "prg:nyc:af1f46f4",
+            "prg:nyc:4300879a",
+            "prg:nyc:4854c04a",
+            "prg:nyc:1b79786a",
+            "prg:nyc:2c684225",
+            "prg:nyc:6e7fa767",
+            "prg:nyc:e161ae15",
+            "prg:nyc:1ef46583",
+            "prg:nyc:af31b0d1",
+            "prg:nyc:ed93cc18",
+            "prg:nyc:e69f11b5",
+            "prg:nyc:37cfb431",
+            "prg:nyc:ba291b3c",
+            "prg:nyc:1607220d",
+            "prg:nyc:ae58efa4",
+            "prg:nyc:f6fa7276",
+            "prg:nyc:2e8dc132",
+            "prg:nyc:6f2b6233",
+            "prg:nyc:ce68e31e",
+            "prg:nyc:4d815555",
+            "prg:nyc:712d8583",
+            "prg:nyc:f0ee0241",
+            "prg:nyc:1d8b9ff4",
+            "prg:nyc:a0b2ccaa",
+            "prg:nyc:ba8f8fad",
+            "prg:nyc:f83bcba6",
+            "prg:nyc:5ea86b98",
+            "prg:nyc:9c13c769",
+            "prg:nyc:36178fd2",
+            "prg:nyc:63dbd98f",
+            "prg:nyc:aab6be05",
+            "prg:nyc:9e7f56df",
+            "prg:nyc:297478e8",
+            "prg:nyc:e90611d2",
+            "prg:nyc:bc7f663b",
+            "prg:nyc:35d55637",
+            "prg:nyc:754366a0",
+            "prg:nyc:91b261ca"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "prg:nyc:620a9f8b",
+            "name": "138-46 Northern Blvd.",
+            "kind": "program",
+            "lat": 40.76385,
+            "lon": -73.82638
+          },
+          {
+            "id": "prg:nyc:1edac04b",
+            "name": "31-41 23rd St,",
+            "kind": "program",
+            "lat": 40.76541,
+            "lon": -73.92893
+          },
+          {
+            "id": "prg:nyc:43f3a7d4",
+            "name": "42-71 65 Place, Queens  CIVICS ESOL immigrant Services",
+            "kind": "program",
+            "lat": 40.74149,
+            "lon": -73.8992
+          },
+          {
+            "id": "prg:nyc:d49a72d3",
+            "name": "51 Avenue Academy (The Path to Academic Excellence)",
+            "kind": "program",
+            "lat": 40.73721,
+            "lon": -73.88701
+          },
+          {
+            "id": "prg:nyc:4c988f4d",
+            "name": "87-10 Northen Blvd, Ste 202",
+            "kind": "program",
+            "lat": 40.75584,
+            "lon": -73.88022
+          },
+          {
+            "id": "prg:nyc:5df60533",
+            "name": "A Child's Place Too - LEARNING LAB",
+            "kind": "program",
+            "lat": 40.75857,
+            "lon": -73.89239
+          },
+          {
+            "id": "prg:nyc:a727c749",
+            "name": "A TO Z Center Too Inc.",
+            "kind": "program",
+            "lat": 40.71914,
+            "lon": -73.73398
+          },
+          {
+            "id": "prg:nyc:eec306ef",
+            "name": "A&M Studio",
+            "kind": "program",
+            "lat": 40.74858,
+            "lon": -73.87773
+          },
+          {
+            "id": "prg:nyc:81bb35ed",
+            "name": "A&M Studios",
+            "kind": "program",
+            "lat": 40.74858,
+            "lon": -73.87773
+          },
+          {
+            "id": "prg:nyc:0aee8322",
+            "name": "AAFE Jackson Heights Office",
+            "kind": "program",
+            "lat": 40.74893,
+            "lon": -73.87353
+          },
+          {
+            "id": "prg:nyc:360d8ed4",
+            "name": "AAFE One Flushing Community Office",
+            "kind": "program",
+            "lat": 40.75775,
+            "lon": -73.83078
+          },
+          {
+            "id": "prg:nyc:fb086b5a",
+            "name": "Abrim Enterprises Inc. - Learning Lab",
+            "kind": "program",
+            "lat": 40.7429,
+            "lon": -73.91309
+          },
+          {
+            "id": "prg:nyc:af1f46f4",
+            "name": "Acad of Little Leaders Daycare Inc.",
+            "kind": "program",
+            "lat": 40.66384,
+            "lon": -73.76857
+          },
+          {
+            "id": "prg:nyc:4300879a",
+            "name": "Academy for New Americans",
+            "kind": "program",
+            "lat": 40.76689,
+            "lon": -73.92321
+          },
+          {
+            "id": "prg:nyc:4854c04a",
+            "name": "ACADEMY OF HELLENIC PAIDEIA, INC. - LEARNING LAB",
+            "kind": "program",
+            "lat": 40.7721,
+            "lon": -73.92228
+          },
+          {
+            "id": "prg:nyc:1b79786a",
+            "name": "Academy of Medical Technology: A College Board School",
+            "kind": "program",
+            "lat": 40.6013,
+            "lon": -73.76369
+          },
+          {
+            "id": "prg:nyc:2c684225",
+            "name": "Adhikaar for Human Rights and Social Justice",
+            "kind": "program",
+            "lat": 40.74284,
+            "lon": -73.89347
+          },
+          {
+            "id": "prg:nyc:6e7fa767",
+            "name": "Adhikaar For Human Rights and Social Justice",
+            "kind": "program",
+            "lat": 40.74283,
+            "lon": -73.89366
+          },
+          {
+            "id": "prg:nyc:e161ae15",
+            "name": "Adult Literacy at Beacons - PS 19 Marino Jeantet (24Q019)",
+            "kind": "program",
+            "lat": 40.7491,
+            "lon": -73.86637
+          },
+          {
+            "id": "prg:nyc:1ef46583",
+            "name": "Adult Literacy ESOL and Immigrant Services",
+            "kind": "program",
+            "lat": 40.77095,
+            "lon": -73.78646
+          },
+          {
+            "id": "prg:nyc:af31b0d1",
+            "name": "Adult Literacy ESOL and Immigrant Services",
+            "kind": "program",
+            "lat": 40.75552,
+            "lon": -73.94459
+          },
+          {
+            "id": "prg:nyc:ed93cc18",
+            "name": "Adult Literacy ESOL and Immigrant Services",
+            "kind": "program",
+            "lat": 40.7607,
+            "lon": -73.94181
+          },
+          {
+            "id": "prg:nyc:e69f11b5",
+            "name": "Al Oerter",
+            "kind": "program",
+            "lat": 40.75162,
+            "lon": -73.83416
+          },
+          {
+            "id": "prg:nyc:37cfb431",
+            "name": "Al-Ishan Academy",
+            "kind": "program",
+            "lat": 40.67469,
+            "lon": -73.80819
+          },
+          {
+            "id": "prg:nyc:ba291b3c",
+            "name": "ALBERT SHANKER SCHOOL FOR VISUAL AND PERFORMING ARTS",
+            "kind": "program",
+            "lat": 40.76604,
+            "lon": -73.92997
+          },
+          {
+            "id": "prg:nyc:1607220d",
+            "name": "Albert Shanker School for Visual and Performing Arts (30Q126)",
+            "kind": "program",
+            "lat": 40.76604,
+            "lon": -73.92997
+          },
+          {
+            "id": "prg:nyc:ae58efa4",
+            "name": "Antun's Catering Hall - LEARNING LAB",
+            "kind": "program",
+            "lat": 40.71761,
+            "lon": -73.73538
+          },
+          {
+            "id": "prg:nyc:f6fa7276",
+            "name": "ARROW",
+            "kind": "program",
+            "lat": 40.75607,
+            "lon": -73.92577
+          },
+          {
+            "id": "prg:nyc:2e8dc132",
+            "name": "Asian Americans for Equality, Inc. (AAFE)",
+            "kind": "program",
+            "lat": 40.74958,
+            "lon": -73.88237
+          },
+          {
+            "id": "prg:nyc:6f2b6233",
+            "name": "Asian Americans for Equality, Inc. (AAFE)",
+            "kind": "program",
+            "lat": 40.74849,
+            "lon": -73.88197
+          },
+          {
+            "id": "prg:nyc:ce68e31e",
+            "name": "Astoria",
+            "kind": "program",
+            "lat": 40.77239,
+            "lon": -73.92873
+          },
+          {
+            "id": "prg:nyc:4d815555",
+            "name": "Astoria Community Center",
+            "kind": "program",
+            "lat": 40.77327,
+            "lon": -73.93373
+          },
+          {
+            "id": "prg:nyc:712d8583",
+            "name": "August Martin High School (27Q400)",
+            "kind": "program",
+            "lat": 40.67489,
+            "lon": -73.78318
+          },
+          {
+            "id": "prg:nyc:f0ee0241",
+            "name": "Bay Terrace - LEARNING LAB",
+            "kind": "program",
+            "lat": 40.78114,
+            "lon": -73.77773
+          },
+          {
+            "id": "prg:nyc:1d8b9ff4",
+            "name": "Beach 41st Community Center",
+            "kind": "program",
+            "lat": 40.59656,
+            "lon": -73.77163
+          },
+          {
+            "id": "prg:nyc:a0b2ccaa",
+            "name": "Beach 41st Street-Beach Channel Drive Community Center",
+            "kind": "program",
+            "lat": 40.59656,
+            "lon": -73.77163
+          },
+          {
+            "id": "prg:nyc:ba8f8fad",
+            "name": "BELL Academy",
+            "kind": "program",
+            "lat": 40.78238,
+            "lon": -73.77836
+          },
+          {
+            "id": "prg:nyc:f83bcba6",
+            "name": "BELL Academy (25Q294)",
+            "kind": "program",
+            "lat": 40.78238,
+            "lon": -73.77836
+          },
+          {
+            "id": "prg:nyc:5ea86b98",
+            "name": "BJCC",
+            "kind": "program",
+            "lat": 40.71981,
+            "lon": -73.84487
+          },
+          {
+            "id": "prg:nyc:9c13c769",
+            "name": "Boys & Girls Club of Metro Queens",
+            "kind": "program",
+            "lat": 40.69164,
+            "lon": -73.83552
+          },
+          {
+            "id": "prg:nyc:36178fd2",
+            "name": "Boys & Girls Club of Metro Queens - Learning Lab",
+            "kind": "program",
+            "lat": 40.69164,
+            "lon": -73.83552
+          },
+          {
+            "id": "prg:nyc:63dbd98f",
+            "name": "Bryant High School",
+            "kind": "program",
+            "lat": 40.75769,
+            "lon": -73.91038
+          },
+          {
+            "id": "prg:nyc:aab6be05",
+            "name": "Bukharian Jewish Community Center",
+            "kind": "program",
+            "lat": 40.72127,
+            "lon": -73.84631
+          },
+          {
+            "id": "prg:nyc:9e7f56df",
+            "name": "Catherine & Count Basie Middle School 72",
+            "kind": "program",
+            "lat": 40.67493,
+            "lon": -73.77578
+          },
+          {
+            "id": "prg:nyc:297478e8",
+            "name": "Catherine & Count Basie Middle School 72 - Summer Rising Middle School Only (28Q072) Associated Schools: P.S. Q993 (75Q993)",
+            "kind": "program",
+            "lat": 40.67493,
+            "lon": -73.77578
+          },
+          {
+            "id": "prg:nyc:e90611d2",
+            "name": "Catherine & Count Basie Middle School 72 (28Q072)",
+            "kind": "program",
+            "lat": 40.67493,
+            "lon": -73.77578
+          },
+          {
+            "id": "prg:nyc:bc7f663b",
+            "name": "Catholic Charities",
+            "kind": "program",
+            "lat": 40.77158,
+            "lon": -73.92375
+          },
+          {
+            "id": "prg:nyc:35d55637",
+            "name": "Catholic Charities Neighborhood Services, Inc.",
+            "kind": "program",
+            "lat": 40.69324,
+            "lon": -73.80434
+          },
+          {
+            "id": "prg:nyc:754366a0",
+            "name": "Catholic Charities Neighborhood Services, Inc.",
+            "kind": "program",
+            "lat": 40.77339,
+            "lon": -73.93073
+          },
+          {
+            "id": "prg:nyc:91b261ca",
+            "name": "Catholic Charities Neighborhood Services, Inc.",
+            "kind": "program",
+            "lat": 40.77158,
+            "lon": -73.92375
+          }
+        ],
+        "followUps": [
+          "Which Queens ZIPs with high educational need have no library within a mile?",
+          "Which after-school program sites in Queens serve grades 6 to 8?",
+          "How many program sites are there in Brooklyn compared with Queens?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_01V2h4G1RpjnjCxG4FHGW5kx",
+            "input": {
+              "kind": "program",
+              "regions": [
+                "Queens"
+              ],
+              "limit": 50
+            },
+            "ok": true,
+            "matchCount": 678,
+            "ms": 2
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 12630,
+          "outputTokens": 1153,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 7470
+        },
+        "costUsd": 0.001914,
+        "latencyMs": 6809,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G65",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_places; states the count)"
+      }
+    },
+    {
+      "run": 2,
+      "question": {
+        "id": "G64",
+        "metro": "nyc",
+        "category": "filter_rank",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "interpretation": "graduation_rate_current (from the latest NYC DOE School Quality Report, high schools only) is now filterable and sortable via find_places. Ranked desc; ties at the cutoff are common on rounded rates, so this is scored as a set, not an exact order.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "school",
+            "regions": [
+              "Brooklyn"
+            ],
+            "sortBy": {
+              "metric": "graduation_rate_current",
+              "order": "desc"
+            },
+            "limit": 5
+          }
+        },
+        "answer": {
+          "type": "ranked_places",
+          "field": "graduation_rate_current",
+          "n": 5
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "metro": "nyc",
+        "answer": "Seven Brooklyn schools report a 100% graduation rate, the highest in the data: Millennium Brooklyn High School (Park Slope-Gowanus, 11215), Digital Arts and Cinema Technology High School (DUMBO, 11201), Urban Assembly High School of Music and Art (DUMBO, 11201), Brooklyn College Academy (Windsor Terrace, 11218), All City Leadership Secondary School (Bushwick, 11237), Urban Assembly Institute of Math and Science for Young Women (DUMBO, 11201), and Benjamin Banneker Academy (Clinton Hill, 11205). The next highest are Brooklyn Latin School (99.5%), Medgar Evers College Preparatory School (99%), and Bedford Academy High School (98.9%). I've listed the top 10 of 110 Brooklyn schools with graduation figures. These rates come from the 2018–19 School Report Card data, so they are not current-year figures.",
+        "interpretation": "Read \"best graduation rates\" as the highest current graduation rate among Brooklyn schools in the data, with the schools ranked by that figure.",
+        "assumptions": [
+          "Schools are from the NYC 2018–19 School Report Card dataset (mostly high schools), with graduation and attendance rates.",
+          "A place missing the filtered or sorted attr (e.g. an elementary school with no graduation rate) is excluded."
+        ],
+        "citations": [
+          {
+            "id": "sch:nyc:a64550b0",
+            "label": "Millennium Brooklyn High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:baa166e6",
+            "label": "Digital Arts and Cinema Technology High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:c0444b4d",
+            "label": "Urban Assembly High School of Music and Art, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "label": "Brooklyn College Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "label": "All City Leadership Secondary School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:ed594fb9",
+            "label": "Urban Assembly Institute of Math and Science for Young Women, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "label": "Benjamin Banneker Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "label": "Brooklyn Latin School, The, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "label": "Medgar Evers College Preparatory School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "label": "Bedford Academy High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": [
+            "Brooklyn"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "sch:nyc:a64550b0",
+            "sch:nyc:baa166e6",
+            "sch:nyc:c0444b4d",
+            "sch:nyc:e31b8998",
+            "sch:nyc:e49c252a",
+            "sch:nyc:ed594fb9",
+            "sch:nyc:f4f80ef1",
+            "sch:nyc:1841d141",
+            "sch:nyc:339d3a8b",
+            "sch:nyc:2b40e0dc"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "sch:nyc:a64550b0",
+            "name": "Millennium Brooklyn High School",
+            "kind": "school",
+            "lat": 40.66925,
+            "lon": -73.97858
+          },
+          {
+            "id": "sch:nyc:baa166e6",
+            "name": "Digital Arts and Cinema Technology High School",
+            "kind": "school",
+            "lat": 40.68501,
+            "lon": -73.99329
+          },
+          {
+            "id": "sch:nyc:c0444b4d",
+            "name": "Urban Assembly High School of Music and Art",
+            "kind": "school",
+            "lat": 40.69733,
+            "lon": -73.98453
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "name": "Brooklyn College Academy",
+            "kind": "school",
+            "lat": 40.64905,
+            "lon": -73.97231
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "name": "All City Leadership Secondary School",
+            "kind": "school",
+            "lat": 40.69738,
+            "lon": -73.91317
+          },
+          {
+            "id": "sch:nyc:ed594fb9",
+            "name": "Urban Assembly Institute of Math and Science for Young Women",
+            "kind": "school",
+            "lat": 40.69463,
+            "lon": -73.98832
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "name": "Benjamin Banneker Academy",
+            "kind": "school",
+            "lat": 40.69539,
+            "lon": -73.96876
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "name": "Brooklyn Latin School, The",
+            "kind": "school",
+            "lat": 40.70976,
+            "lon": -73.94446
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "name": "Medgar Evers College Preparatory School",
+            "kind": "school",
+            "lat": 40.66679,
+            "lon": -73.95182
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "name": "Bedford Academy High School",
+            "kind": "school",
+            "lat": 40.68549,
+            "lon": -73.95369
+          }
+        ],
+        "followUps": [
+          "Which Brooklyn schools have the best attendance rates?",
+          "Which Brooklyn schools near ZIP 11216 have the highest graduation rates?",
+          "Which Brooklyn ZIP codes are high need for education?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_01Nw3tsBAdyKJEoA7Z8Kqaf3",
+            "input": {
+              "kind": "school",
+              "regions": [
+                "Brooklyn"
+              ],
+              "sortBy": {
+                "metric": "graduation_rate_current",
+                "order": "desc"
+              },
+              "limit": 10
+            },
+            "ok": true,
+            "matchCount": 110,
+            "ms": 1
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 6990,
+          "outputTokens": 1469,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 7470
+        },
+        "costUsd": 0.001508,
+        "latencyMs": 7281,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G64",
+        "category": "filter_rank",
+        "toolCorrect": true,
+        "textCorrect": false,
+        "correct": false,
+        "grounded": true,
+        "reason": "text: unknown answer type ranked_places"
+      }
+    },
+    {
+      "run": 2,
+      "question": {
+        "id": "G65",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "Are there any after-school tutoring programs in Queens?",
+        "interpretation": "DYCD program sites (Compass, Beacon, Cornerstone, Literacy and Immigrant Services) now cover this; count of program-kind places in Queens should be > 0.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "program",
+            "regions": [
+              "Queens"
+            ],
+            "limit": 100
+          }
+        },
+        "answer": {
+          "type": "count"
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Are there any after-school tutoring programs in Queens?",
+        "metro": "nyc",
+        "answer": "Yes. The map lists 678 after-school, learning, and literacy program sites in Queens. The data does not label sites as \"tutoring,\" so I read this as the city's after-school programs (Compass, Beacon, and Cornerstone) plus literacy and immigrant services. Five of the after-school sites I looked at are: A Child's Place Too - Learning Lab in East Elmhurst (11370), A TO Z Center Too in Queens Village (11429), Abrim Enterprises Inc. - Learning Lab in Woodside (11377), Boys & Girls Club of Metro Queens - Learning Lab in South Richmond Hill (11419), and Bay Terrace - Learning Lab in Bayside (11360). Those five are only a sample of the 678 matches.",
+        "interpretation": "Read \"after-school tutoring programs\" as DYCD after-school and literacy program sites in Queens, since tutoring is not a separate category in the data.",
+        "assumptions": [
+          "Program sites are from NYC DYCD's Compass, Beacon, Cornerstone, and Literacy and Immigrant Services areas only, not every DYCD-funded service (e.g. summer jobs, discretionary council funding)."
+        ],
+        "citations": [
+          {
+            "id": "prg:nyc:5df60533",
+            "label": "A Child's Place Too - LEARNING LAB, East Elmhurst (program)",
+            "sourceId": "nyc-dycd-programs"
+          },
+          {
+            "id": "prg:nyc:a727c749",
+            "label": "A TO Z Center Too Inc., Queens Village (program)",
+            "sourceId": "nyc-dycd-programs"
+          },
+          {
+            "id": "prg:nyc:fb086b5a",
+            "label": "Abrim Enterprises Inc. - Learning Lab, Woodside (program)",
+            "sourceId": "nyc-dycd-programs"
+          },
+          {
+            "id": "prg:nyc:36178fd2",
+            "label": "Boys & Girls Club of Metro Queens - Learning Lab, South Richmond Hill (program)",
+            "sourceId": "nyc-dycd-programs"
+          },
+          {
+            "id": "prg:nyc:f0ee0241",
+            "label": "Bay Terrace - LEARNING LAB, Bayside (program)",
+            "sourceId": "nyc-dycd-programs"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-dycd-programs",
+            "name": "NYC Open Data, DYCD Program Sites",
+            "url": "https://data.cityofnewyork.us/Social-Services/DYCD-Program-Sites/ebkm-iyma",
+            "usedFor": "After-school, tutoring, and literacy program locations (Compass, Beacon, Cornerstone, and Literacy and Immigrant Services program areas only)"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": [
+            "Queens"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": false
+          },
+          "focusPlaceIds": [
+            "prg:nyc:620a9f8b",
+            "prg:nyc:1edac04b",
+            "prg:nyc:43f3a7d4",
+            "prg:nyc:d49a72d3",
+            "prg:nyc:4c988f4d",
+            "prg:nyc:5df60533",
+            "prg:nyc:a727c749",
+            "prg:nyc:eec306ef",
+            "prg:nyc:81bb35ed",
+            "prg:nyc:0aee8322",
+            "prg:nyc:360d8ed4",
+            "prg:nyc:fb086b5a",
+            "prg:nyc:af1f46f4",
+            "prg:nyc:4300879a",
+            "prg:nyc:4854c04a",
+            "prg:nyc:1b79786a",
+            "prg:nyc:2c684225",
+            "prg:nyc:6e7fa767",
+            "prg:nyc:e161ae15",
+            "prg:nyc:1ef46583",
+            "prg:nyc:af31b0d1",
+            "prg:nyc:ed93cc18",
+            "prg:nyc:e69f11b5",
+            "prg:nyc:37cfb431",
+            "prg:nyc:ba291b3c",
+            "prg:nyc:1607220d",
+            "prg:nyc:ae58efa4",
+            "prg:nyc:f6fa7276",
+            "prg:nyc:2e8dc132",
+            "prg:nyc:6f2b6233",
+            "prg:nyc:ce68e31e",
+            "prg:nyc:4d815555",
+            "prg:nyc:712d8583",
+            "prg:nyc:f0ee0241",
+            "prg:nyc:1d8b9ff4",
+            "prg:nyc:a0b2ccaa",
+            "prg:nyc:ba8f8fad",
+            "prg:nyc:f83bcba6",
+            "prg:nyc:5ea86b98",
+            "prg:nyc:9c13c769",
+            "prg:nyc:36178fd2",
+            "prg:nyc:63dbd98f",
+            "prg:nyc:aab6be05",
+            "prg:nyc:9e7f56df",
+            "prg:nyc:297478e8",
+            "prg:nyc:e90611d2",
+            "prg:nyc:bc7f663b",
+            "prg:nyc:35d55637",
+            "prg:nyc:754366a0",
+            "prg:nyc:91b261ca"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "prg:nyc:620a9f8b",
+            "name": "138-46 Northern Blvd.",
+            "kind": "program",
+            "lat": 40.76385,
+            "lon": -73.82638
+          },
+          {
+            "id": "prg:nyc:1edac04b",
+            "name": "31-41 23rd St,",
+            "kind": "program",
+            "lat": 40.76541,
+            "lon": -73.92893
+          },
+          {
+            "id": "prg:nyc:43f3a7d4",
+            "name": "42-71 65 Place, Queens  CIVICS ESOL immigrant Services",
+            "kind": "program",
+            "lat": 40.74149,
+            "lon": -73.8992
+          },
+          {
+            "id": "prg:nyc:d49a72d3",
+            "name": "51 Avenue Academy (The Path to Academic Excellence)",
+            "kind": "program",
+            "lat": 40.73721,
+            "lon": -73.88701
+          },
+          {
+            "id": "prg:nyc:4c988f4d",
+            "name": "87-10 Northen Blvd, Ste 202",
+            "kind": "program",
+            "lat": 40.75584,
+            "lon": -73.88022
+          },
+          {
+            "id": "prg:nyc:5df60533",
+            "name": "A Child's Place Too - LEARNING LAB",
+            "kind": "program",
+            "lat": 40.75857,
+            "lon": -73.89239
+          },
+          {
+            "id": "prg:nyc:a727c749",
+            "name": "A TO Z Center Too Inc.",
+            "kind": "program",
+            "lat": 40.71914,
+            "lon": -73.73398
+          },
+          {
+            "id": "prg:nyc:eec306ef",
+            "name": "A&M Studio",
+            "kind": "program",
+            "lat": 40.74858,
+            "lon": -73.87773
+          },
+          {
+            "id": "prg:nyc:81bb35ed",
+            "name": "A&M Studios",
+            "kind": "program",
+            "lat": 40.74858,
+            "lon": -73.87773
+          },
+          {
+            "id": "prg:nyc:0aee8322",
+            "name": "AAFE Jackson Heights Office",
+            "kind": "program",
+            "lat": 40.74893,
+            "lon": -73.87353
+          },
+          {
+            "id": "prg:nyc:360d8ed4",
+            "name": "AAFE One Flushing Community Office",
+            "kind": "program",
+            "lat": 40.75775,
+            "lon": -73.83078
+          },
+          {
+            "id": "prg:nyc:fb086b5a",
+            "name": "Abrim Enterprises Inc. - Learning Lab",
+            "kind": "program",
+            "lat": 40.7429,
+            "lon": -73.91309
+          },
+          {
+            "id": "prg:nyc:af1f46f4",
+            "name": "Acad of Little Leaders Daycare Inc.",
+            "kind": "program",
+            "lat": 40.66384,
+            "lon": -73.76857
+          },
+          {
+            "id": "prg:nyc:4300879a",
+            "name": "Academy for New Americans",
+            "kind": "program",
+            "lat": 40.76689,
+            "lon": -73.92321
+          },
+          {
+            "id": "prg:nyc:4854c04a",
+            "name": "ACADEMY OF HELLENIC PAIDEIA, INC. - LEARNING LAB",
+            "kind": "program",
+            "lat": 40.7721,
+            "lon": -73.92228
+          },
+          {
+            "id": "prg:nyc:1b79786a",
+            "name": "Academy of Medical Technology: A College Board School",
+            "kind": "program",
+            "lat": 40.6013,
+            "lon": -73.76369
+          },
+          {
+            "id": "prg:nyc:2c684225",
+            "name": "Adhikaar for Human Rights and Social Justice",
+            "kind": "program",
+            "lat": 40.74284,
+            "lon": -73.89347
+          },
+          {
+            "id": "prg:nyc:6e7fa767",
+            "name": "Adhikaar For Human Rights and Social Justice",
+            "kind": "program",
+            "lat": 40.74283,
+            "lon": -73.89366
+          },
+          {
+            "id": "prg:nyc:e161ae15",
+            "name": "Adult Literacy at Beacons - PS 19 Marino Jeantet (24Q019)",
+            "kind": "program",
+            "lat": 40.7491,
+            "lon": -73.86637
+          },
+          {
+            "id": "prg:nyc:1ef46583",
+            "name": "Adult Literacy ESOL and Immigrant Services",
+            "kind": "program",
+            "lat": 40.77095,
+            "lon": -73.78646
+          },
+          {
+            "id": "prg:nyc:af31b0d1",
+            "name": "Adult Literacy ESOL and Immigrant Services",
+            "kind": "program",
+            "lat": 40.75552,
+            "lon": -73.94459
+          },
+          {
+            "id": "prg:nyc:ed93cc18",
+            "name": "Adult Literacy ESOL and Immigrant Services",
+            "kind": "program",
+            "lat": 40.7607,
+            "lon": -73.94181
+          },
+          {
+            "id": "prg:nyc:e69f11b5",
+            "name": "Al Oerter",
+            "kind": "program",
+            "lat": 40.75162,
+            "lon": -73.83416
+          },
+          {
+            "id": "prg:nyc:37cfb431",
+            "name": "Al-Ishan Academy",
+            "kind": "program",
+            "lat": 40.67469,
+            "lon": -73.80819
+          },
+          {
+            "id": "prg:nyc:ba291b3c",
+            "name": "ALBERT SHANKER SCHOOL FOR VISUAL AND PERFORMING ARTS",
+            "kind": "program",
+            "lat": 40.76604,
+            "lon": -73.92997
+          },
+          {
+            "id": "prg:nyc:1607220d",
+            "name": "Albert Shanker School for Visual and Performing Arts (30Q126)",
+            "kind": "program",
+            "lat": 40.76604,
+            "lon": -73.92997
+          },
+          {
+            "id": "prg:nyc:ae58efa4",
+            "name": "Antun's Catering Hall - LEARNING LAB",
+            "kind": "program",
+            "lat": 40.71761,
+            "lon": -73.73538
+          },
+          {
+            "id": "prg:nyc:f6fa7276",
+            "name": "ARROW",
+            "kind": "program",
+            "lat": 40.75607,
+            "lon": -73.92577
+          },
+          {
+            "id": "prg:nyc:2e8dc132",
+            "name": "Asian Americans for Equality, Inc. (AAFE)",
+            "kind": "program",
+            "lat": 40.74958,
+            "lon": -73.88237
+          },
+          {
+            "id": "prg:nyc:6f2b6233",
+            "name": "Asian Americans for Equality, Inc. (AAFE)",
+            "kind": "program",
+            "lat": 40.74849,
+            "lon": -73.88197
+          },
+          {
+            "id": "prg:nyc:ce68e31e",
+            "name": "Astoria",
+            "kind": "program",
+            "lat": 40.77239,
+            "lon": -73.92873
+          },
+          {
+            "id": "prg:nyc:4d815555",
+            "name": "Astoria Community Center",
+            "kind": "program",
+            "lat": 40.77327,
+            "lon": -73.93373
+          },
+          {
+            "id": "prg:nyc:712d8583",
+            "name": "August Martin High School (27Q400)",
+            "kind": "program",
+            "lat": 40.67489,
+            "lon": -73.78318
+          },
+          {
+            "id": "prg:nyc:f0ee0241",
+            "name": "Bay Terrace - LEARNING LAB",
+            "kind": "program",
+            "lat": 40.78114,
+            "lon": -73.77773
+          },
+          {
+            "id": "prg:nyc:1d8b9ff4",
+            "name": "Beach 41st Community Center",
+            "kind": "program",
+            "lat": 40.59656,
+            "lon": -73.77163
+          },
+          {
+            "id": "prg:nyc:a0b2ccaa",
+            "name": "Beach 41st Street-Beach Channel Drive Community Center",
+            "kind": "program",
+            "lat": 40.59656,
+            "lon": -73.77163
+          },
+          {
+            "id": "prg:nyc:ba8f8fad",
+            "name": "BELL Academy",
+            "kind": "program",
+            "lat": 40.78238,
+            "lon": -73.77836
+          },
+          {
+            "id": "prg:nyc:f83bcba6",
+            "name": "BELL Academy (25Q294)",
+            "kind": "program",
+            "lat": 40.78238,
+            "lon": -73.77836
+          },
+          {
+            "id": "prg:nyc:5ea86b98",
+            "name": "BJCC",
+            "kind": "program",
+            "lat": 40.71981,
+            "lon": -73.84487
+          },
+          {
+            "id": "prg:nyc:9c13c769",
+            "name": "Boys & Girls Club of Metro Queens",
+            "kind": "program",
+            "lat": 40.69164,
+            "lon": -73.83552
+          },
+          {
+            "id": "prg:nyc:36178fd2",
+            "name": "Boys & Girls Club of Metro Queens - Learning Lab",
+            "kind": "program",
+            "lat": 40.69164,
+            "lon": -73.83552
+          },
+          {
+            "id": "prg:nyc:63dbd98f",
+            "name": "Bryant High School",
+            "kind": "program",
+            "lat": 40.75769,
+            "lon": -73.91038
+          },
+          {
+            "id": "prg:nyc:aab6be05",
+            "name": "Bukharian Jewish Community Center",
+            "kind": "program",
+            "lat": 40.72127,
+            "lon": -73.84631
+          },
+          {
+            "id": "prg:nyc:9e7f56df",
+            "name": "Catherine & Count Basie Middle School 72",
+            "kind": "program",
+            "lat": 40.67493,
+            "lon": -73.77578
+          },
+          {
+            "id": "prg:nyc:297478e8",
+            "name": "Catherine & Count Basie Middle School 72 - Summer Rising Middle School Only (28Q072) Associated Schools: P.S. Q993 (75Q993)",
+            "kind": "program",
+            "lat": 40.67493,
+            "lon": -73.77578
+          },
+          {
+            "id": "prg:nyc:e90611d2",
+            "name": "Catherine & Count Basie Middle School 72 (28Q072)",
+            "kind": "program",
+            "lat": 40.67493,
+            "lon": -73.77578
+          },
+          {
+            "id": "prg:nyc:bc7f663b",
+            "name": "Catholic Charities",
+            "kind": "program",
+            "lat": 40.77158,
+            "lon": -73.92375
+          },
+          {
+            "id": "prg:nyc:35d55637",
+            "name": "Catholic Charities Neighborhood Services, Inc.",
+            "kind": "program",
+            "lat": 40.69324,
+            "lon": -73.80434
+          },
+          {
+            "id": "prg:nyc:754366a0",
+            "name": "Catholic Charities Neighborhood Services, Inc.",
+            "kind": "program",
+            "lat": 40.77339,
+            "lon": -73.93073
+          },
+          {
+            "id": "prg:nyc:91b261ca",
+            "name": "Catholic Charities Neighborhood Services, Inc.",
+            "kind": "program",
+            "lat": 40.77158,
+            "lon": -73.92375
+          }
+        ],
+        "followUps": [
+          "Which after-school program sites in Queens are for middle school students?",
+          "Which Queens program sites are literacy or ESOL services for adults?",
+          "Are there after-school program sites in the Queens ZIPs with the highest educational need?"
+        ],
+        "warnings": [],
+        "diagnostics": [
+          "Repaired leaked markup in submit_answer: answer."
+        ],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_014GxUamN8aQA7UHHaRoKzGA",
+            "input": {
+              "kind": "program",
+              "regions": [
+                "Queens"
+              ],
+              "limit": 50
+            },
+            "ok": true,
+            "matchCount": 678,
+            "ms": 2
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 12652,
+          "outputTokens": 1317,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 7470
+        },
+        "costUsd": 0.001998,
+        "latencyMs": 7163,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G65",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_places; states the count)"
+      }
+    },
+    {
+      "run": 3,
+      "question": {
+        "id": "G64",
+        "metro": "nyc",
+        "category": "filter_rank",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "interpretation": "graduation_rate_current (from the latest NYC DOE School Quality Report, high schools only) is now filterable and sortable via find_places. Ranked desc; ties at the cutoff are common on rounded rates, so this is scored as a set, not an exact order.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "school",
+            "regions": [
+              "Brooklyn"
+            ],
+            "sortBy": {
+              "metric": "graduation_rate_current",
+              "order": "desc"
+            },
+            "limit": 5
+          }
+        },
+        "answer": {
+          "type": "ranked_places",
+          "field": "graduation_rate_current",
+          "n": 5
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "metro": "nyc",
+        "answer": "The Brooklyn schools with the highest graduation rates are shown below. I'm listing the top 10 of 110 Brooklyn schools that have a graduation rate on file:\n\n1. Young Women's Leadership School of Brooklyn (11206): 100%\n2. All City Leadership Secondary School (11237): 100%\n3. Bedford Academy High School (11216): 98%\n4. Millennium Brooklyn High School (11215): 98%\n5. Brooklyn Technical High School (11217): 98%\n6. Brooklyn College Academy (11218): 98%\n7. Benjamin Banneker Academy (11205): 97%\n8. Brooklyn Latin School (11206): 96%\n9. Kingsborough Early College School (11214): 96%\n10. Medgar Evers College Preparatory School (11225): 95%\n\nThese rates come from the 2018–19 NYC School Report Card data, so they are not current figures.",
+        "interpretation": "Read \"high schools\" as the Brooklyn schools in the data with a graduation rate, ranked from highest to lowest; the data does not separate high schools from other schools.",
+        "assumptions": [
+          "Schools are from the NYC 2018–19 School Report Card dataset (mostly high schools), with graduation and attendance rates.",
+          "A place missing the filtered or sorted attr (e.g. an elementary school with no graduation rate) is excluded."
+        ],
+        "citations": [
+          {
+            "id": "sch:nyc:d36d35e6",
+            "label": "Young Women's Leadership School of Brooklyn (TYWLS), Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "label": "All City Leadership Secondary School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "label": "Bedford Academy High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:a64550b0",
+            "label": "Millennium Brooklyn High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:c62c062c",
+            "label": "Brooklyn Technical High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "label": "Brooklyn College Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "label": "Benjamin Banneker Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "label": "Brooklyn Latin School, The, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:cba0de94",
+            "label": "Kingsborough Early College School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "label": "Medgar Evers College Preparatory School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": [
+            "Brooklyn"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "sch:nyc:d36d35e6",
+            "sch:nyc:e49c252a",
+            "sch:nyc:2b40e0dc",
+            "sch:nyc:a64550b0",
+            "sch:nyc:c62c062c",
+            "sch:nyc:e31b8998",
+            "sch:nyc:f4f80ef1",
+            "sch:nyc:1841d141",
+            "sch:nyc:cba0de94",
+            "sch:nyc:339d3a8b"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "sch:nyc:d36d35e6",
+            "name": "Young Women's Leadership School of Brooklyn (TYWLS)",
+            "kind": "school",
+            "lat": 40.705,
+            "lon": -73.93879
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "name": "All City Leadership Secondary School",
+            "kind": "school",
+            "lat": 40.69738,
+            "lon": -73.91317
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "name": "Bedford Academy High School",
+            "kind": "school",
+            "lat": 40.68549,
+            "lon": -73.95369
+          },
+          {
+            "id": "sch:nyc:a64550b0",
+            "name": "Millennium Brooklyn High School",
+            "kind": "school",
+            "lat": 40.66925,
+            "lon": -73.97858
+          },
+          {
+            "id": "sch:nyc:c62c062c",
+            "name": "Brooklyn Technical High School",
+            "kind": "school",
+            "lat": 40.6889,
+            "lon": -73.97643
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "name": "Brooklyn College Academy",
+            "kind": "school",
+            "lat": 40.64905,
+            "lon": -73.97231
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "name": "Benjamin Banneker Academy",
+            "kind": "school",
+            "lat": 40.69539,
+            "lon": -73.96876
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "name": "Brooklyn Latin School, The",
+            "kind": "school",
+            "lat": 40.70976,
+            "lon": -73.94446
+          },
+          {
+            "id": "sch:nyc:cba0de94",
+            "name": "Kingsborough Early College School",
+            "kind": "school",
+            "lat": 40.59303,
+            "lon": -73.98631
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "name": "Medgar Evers College Preparatory School",
+            "kind": "school",
+            "lat": 40.66679,
+            "lon": -73.95182
+          }
+        ],
+        "followUps": [
+          "Which Brooklyn schools have the best attendance rates?",
+          "Which Brooklyn ZIP codes have high educational need and no library within a mile?",
+          "Are there tutoring or literacy programs near Bedford-Stuyvesant?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_01QmbNAQscUgSiLN5wtda2hY",
+            "input": {
+              "kind": "school",
+              "regions": [
+                "Brooklyn"
+              ],
+              "sortBy": {
+                "metric": "graduation_rate",
+                "order": "desc"
+              },
+              "limit": 10
+            },
+            "ok": true,
+            "matchCount": 110,
+            "ms": 0
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 6849,
+          "outputTokens": 1217,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 7470
+        },
+        "costUsd": 0.001368,
+        "latencyMs": 6564,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G64",
+        "category": "filter_rank",
+        "toolCorrect": false,
+        "textCorrect": false,
+        "correct": false,
+        "grounded": true,
+        "reason": "data: no tool call produced the expected answer (find_places)"
+      }
+    },
+    {
+      "run": 3,
+      "question": {
+        "id": "G65",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "Are there any after-school tutoring programs in Queens?",
+        "interpretation": "DYCD program sites (Compass, Beacon, Cornerstone, Literacy and Immigrant Services) now cover this; count of program-kind places in Queens should be > 0.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "program",
+            "regions": [
+              "Queens"
+            ],
+            "limit": 100
+          }
+        },
+        "answer": {
+          "type": "count"
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Are there any after-school tutoring programs in Queens?",
+        "metro": "nyc",
+        "answer": "Yes. The map lists 678 after-school, tutoring, and literacy program sites in Queens. The list doesn't have a separate \"tutoring\" label, so it mixes several program types: Compass after-school sites (often called Learning Labs, for kids in pre-K through grade 8), Beacon and Cornerstone community programs, and literacy and English-as-a-second-language services for adults and older teens. Some examples of Compass sites are the 51 Avenue Academy in Elmhurst (grades K–5), the Central Queens Y Learning Lab in Elmhurst (grades pre-K–8), and the Cross Island YMCA Learning Lab in Bellerose (grades pre-K–8). I showed 100 of the 678 sites above, so the full list is longer.",
+        "interpretation": "Read \"after-school tutoring programs\" as the DYCD after-school, tutoring, and literacy program sites in Queens, since the data has no tutoring-only category.",
+        "assumptions": [
+          "Program sites are from NYC DYCD's Compass, Beacon, Cornerstone, and Literacy and Immigrant Services areas only, not every DYCD-funded service (e.g. summer jobs, discretionary council funding)."
+        ],
+        "citations": [
+          {
+            "id": "prg:nyc:d49a72d3",
+            "label": "51 Avenue Academy (The Path to Academic Excellence), Elmhurst (program)",
+            "sourceId": "nyc-dycd-programs"
+          },
+          {
+            "id": "prg:nyc:4210aeb9",
+            "label": "Central Queens Y - Learning Lab, Elmhurst (program)",
+            "sourceId": "nyc-dycd-programs"
+          },
+          {
+            "id": "prg:nyc:a26d8379",
+            "label": "Cross Island YMCA - Learning Lab, Bellerose (program)",
+            "sourceId": "nyc-dycd-programs"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-dycd-programs",
+            "name": "NYC Open Data, DYCD Program Sites",
+            "url": "https://data.cityofnewyork.us/Social-Services/DYCD-Program-Sites/ebkm-iyma",
+            "usedFor": "After-school, tutoring, and literacy program locations (Compass, Beacon, Cornerstone, and Literacy and Immigrant Services program areas only)"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": [
+            "Queens"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": false
+          },
+          "focusPlaceIds": [
+            "prg:nyc:620a9f8b",
+            "prg:nyc:1edac04b",
+            "prg:nyc:43f3a7d4",
+            "prg:nyc:d49a72d3",
+            "prg:nyc:4c988f4d",
+            "prg:nyc:5df60533",
+            "prg:nyc:a727c749",
+            "prg:nyc:eec306ef",
+            "prg:nyc:81bb35ed",
+            "prg:nyc:0aee8322",
+            "prg:nyc:360d8ed4",
+            "prg:nyc:fb086b5a",
+            "prg:nyc:af1f46f4",
+            "prg:nyc:4300879a",
+            "prg:nyc:4854c04a",
+            "prg:nyc:1b79786a",
+            "prg:nyc:2c684225",
+            "prg:nyc:6e7fa767",
+            "prg:nyc:e161ae15",
+            "prg:nyc:1ef46583",
+            "prg:nyc:af31b0d1",
+            "prg:nyc:ed93cc18",
+            "prg:nyc:e69f11b5",
+            "prg:nyc:37cfb431",
+            "prg:nyc:ba291b3c",
+            "prg:nyc:1607220d",
+            "prg:nyc:ae58efa4",
+            "prg:nyc:f6fa7276",
+            "prg:nyc:2e8dc132",
+            "prg:nyc:6f2b6233",
+            "prg:nyc:ce68e31e",
+            "prg:nyc:4d815555",
+            "prg:nyc:712d8583",
+            "prg:nyc:f0ee0241",
+            "prg:nyc:1d8b9ff4",
+            "prg:nyc:a0b2ccaa",
+            "prg:nyc:ba8f8fad",
+            "prg:nyc:f83bcba6",
+            "prg:nyc:5ea86b98",
+            "prg:nyc:9c13c769",
+            "prg:nyc:36178fd2",
+            "prg:nyc:63dbd98f",
+            "prg:nyc:aab6be05",
+            "prg:nyc:9e7f56df",
+            "prg:nyc:297478e8",
+            "prg:nyc:e90611d2",
+            "prg:nyc:bc7f663b",
+            "prg:nyc:35d55637",
+            "prg:nyc:754366a0",
+            "prg:nyc:91b261ca",
+            "prg:nyc:e95479ae",
+            "prg:nyc:c37265c5",
+            "prg:nyc:e9dac73d",
+            "prg:nyc:2e8da152",
+            "prg:nyc:c2e3e086",
+            "prg:nyc:f7526028",
+            "prg:nyc:4210aeb9",
+            "prg:nyc:f8930b5d",
+            "prg:nyc:5d2d3b03",
+            "prg:nyc:8e5855df",
+            "prg:nyc:4f6ce821",
+            "prg:nyc:e9aaca2e",
+            "prg:nyc:f2d631da",
+            "prg:nyc:26172ddd",
+            "prg:nyc:32f057de",
+            "prg:nyc:ea999cfd",
+            "prg:nyc:3432d2c9",
+            "prg:nyc:ae81d488",
+            "prg:nyc:398941f5",
+            "prg:nyc:282c15bf",
+            "prg:nyc:34fb49f2",
+            "prg:nyc:12d6b1b1",
+            "prg:nyc:c7615ae7",
+            "prg:nyc:d7c48914",
+            "prg:nyc:55341026",
+            "prg:nyc:bb552626",
+            "prg:nyc:e6c88462",
+            "prg:nyc:9fc267b3",
+            "prg:nyc:a26d8379",
+            "prg:nyc:d5a1b434",
+            "prg:nyc:5e22a177",
+            "prg:nyc:b5ff0c98",
+            "prg:nyc:ff8629be",
+            "prg:nyc:1948a2bd",
+            "prg:nyc:01c1562e",
+            "prg:nyc:06e80592",
+            "prg:nyc:8655be7d",
+            "prg:nyc:4d29f5b5",
+            "prg:nyc:da3885b8",
+            "prg:nyc:b7c78526",
+            "prg:nyc:1a6ff911",
+            "prg:nyc:33de0fe5",
+            "prg:nyc:575370ca",
+            "prg:nyc:1261ea41",
+            "prg:nyc:968f8061",
+            "prg:nyc:bf7ca341",
+            "prg:nyc:8f34be3a",
+            "prg:nyc:3f324dd1",
+            "prg:nyc:75d0357e",
+            "prg:nyc:3956084f"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "prg:nyc:620a9f8b",
+            "name": "138-46 Northern Blvd.",
+            "kind": "program",
+            "lat": 40.76385,
+            "lon": -73.82638
+          },
+          {
+            "id": "prg:nyc:1edac04b",
+            "name": "31-41 23rd St,",
+            "kind": "program",
+            "lat": 40.76541,
+            "lon": -73.92893
+          },
+          {
+            "id": "prg:nyc:43f3a7d4",
+            "name": "42-71 65 Place, Queens  CIVICS ESOL immigrant Services",
+            "kind": "program",
+            "lat": 40.74149,
+            "lon": -73.8992
+          },
+          {
+            "id": "prg:nyc:d49a72d3",
+            "name": "51 Avenue Academy (The Path to Academic Excellence)",
+            "kind": "program",
+            "lat": 40.73721,
+            "lon": -73.88701
+          },
+          {
+            "id": "prg:nyc:4c988f4d",
+            "name": "87-10 Northen Blvd, Ste 202",
+            "kind": "program",
+            "lat": 40.75584,
+            "lon": -73.88022
+          },
+          {
+            "id": "prg:nyc:5df60533",
+            "name": "A Child's Place Too - LEARNING LAB",
+            "kind": "program",
+            "lat": 40.75857,
+            "lon": -73.89239
+          },
+          {
+            "id": "prg:nyc:a727c749",
+            "name": "A TO Z Center Too Inc.",
+            "kind": "program",
+            "lat": 40.71914,
+            "lon": -73.73398
+          },
+          {
+            "id": "prg:nyc:eec306ef",
+            "name": "A&M Studio",
+            "kind": "program",
+            "lat": 40.74858,
+            "lon": -73.87773
+          },
+          {
+            "id": "prg:nyc:81bb35ed",
+            "name": "A&M Studios",
+            "kind": "program",
+            "lat": 40.74858,
+            "lon": -73.87773
+          },
+          {
+            "id": "prg:nyc:0aee8322",
+            "name": "AAFE Jackson Heights Office",
+            "kind": "program",
+            "lat": 40.74893,
+            "lon": -73.87353
+          },
+          {
+            "id": "prg:nyc:360d8ed4",
+            "name": "AAFE One Flushing Community Office",
+            "kind": "program",
+            "lat": 40.75775,
+            "lon": -73.83078
+          },
+          {
+            "id": "prg:nyc:fb086b5a",
+            "name": "Abrim Enterprises Inc. - Learning Lab",
+            "kind": "program",
+            "lat": 40.7429,
+            "lon": -73.91309
+          },
+          {
+            "id": "prg:nyc:af1f46f4",
+            "name": "Acad of Little Leaders Daycare Inc.",
+            "kind": "program",
+            "lat": 40.66384,
+            "lon": -73.76857
+          },
+          {
+            "id": "prg:nyc:4300879a",
+            "name": "Academy for New Americans",
+            "kind": "program",
+            "lat": 40.76689,
+            "lon": -73.92321
+          },
+          {
+            "id": "prg:nyc:4854c04a",
+            "name": "ACADEMY OF HELLENIC PAIDEIA, INC. - LEARNING LAB",
+            "kind": "program",
+            "lat": 40.7721,
+            "lon": -73.92228
+          },
+          {
+            "id": "prg:nyc:1b79786a",
+            "name": "Academy of Medical Technology: A College Board School",
+            "kind": "program",
+            "lat": 40.6013,
+            "lon": -73.76369
+          },
+          {
+            "id": "prg:nyc:2c684225",
+            "name": "Adhikaar for Human Rights and Social Justice",
+            "kind": "program",
+            "lat": 40.74284,
+            "lon": -73.89347
+          },
+          {
+            "id": "prg:nyc:6e7fa767",
+            "name": "Adhikaar For Human Rights and Social Justice",
+            "kind": "program",
+            "lat": 40.74283,
+            "lon": -73.89366
+          },
+          {
+            "id": "prg:nyc:e161ae15",
+            "name": "Adult Literacy at Beacons - PS 19 Marino Jeantet (24Q019)",
+            "kind": "program",
+            "lat": 40.7491,
+            "lon": -73.86637
+          },
+          {
+            "id": "prg:nyc:1ef46583",
+            "name": "Adult Literacy ESOL and Immigrant Services",
+            "kind": "program",
+            "lat": 40.77095,
+            "lon": -73.78646
+          },
+          {
+            "id": "prg:nyc:af31b0d1",
+            "name": "Adult Literacy ESOL and Immigrant Services",
+            "kind": "program",
+            "lat": 40.75552,
+            "lon": -73.94459
+          },
+          {
+            "id": "prg:nyc:ed93cc18",
+            "name": "Adult Literacy ESOL and Immigrant Services",
+            "kind": "program",
+            "lat": 40.7607,
+            "lon": -73.94181
+          },
+          {
+            "id": "prg:nyc:e69f11b5",
+            "name": "Al Oerter",
+            "kind": "program",
+            "lat": 40.75162,
+            "lon": -73.83416
+          },
+          {
+            "id": "prg:nyc:37cfb431",
+            "name": "Al-Ishan Academy",
+            "kind": "program",
+            "lat": 40.67469,
+            "lon": -73.80819
+          },
+          {
+            "id": "prg:nyc:ba291b3c",
+            "name": "ALBERT SHANKER SCHOOL FOR VISUAL AND PERFORMING ARTS",
+            "kind": "program",
+            "lat": 40.76604,
+            "lon": -73.92997
+          },
+          {
+            "id": "prg:nyc:1607220d",
+            "name": "Albert Shanker School for Visual and Performing Arts (30Q126)",
+            "kind": "program",
+            "lat": 40.76604,
+            "lon": -73.92997
+          },
+          {
+            "id": "prg:nyc:ae58efa4",
+            "name": "Antun's Catering Hall - LEARNING LAB",
+            "kind": "program",
+            "lat": 40.71761,
+            "lon": -73.73538
+          },
+          {
+            "id": "prg:nyc:f6fa7276",
+            "name": "ARROW",
+            "kind": "program",
+            "lat": 40.75607,
+            "lon": -73.92577
+          },
+          {
+            "id": "prg:nyc:2e8dc132",
+            "name": "Asian Americans for Equality, Inc. (AAFE)",
+            "kind": "program",
+            "lat": 40.74958,
+            "lon": -73.88237
+          },
+          {
+            "id": "prg:nyc:6f2b6233",
+            "name": "Asian Americans for Equality, Inc. (AAFE)",
+            "kind": "program",
+            "lat": 40.74849,
+            "lon": -73.88197
+          },
+          {
+            "id": "prg:nyc:ce68e31e",
+            "name": "Astoria",
+            "kind": "program",
+            "lat": 40.77239,
+            "lon": -73.92873
+          },
+          {
+            "id": "prg:nyc:4d815555",
+            "name": "Astoria Community Center",
+            "kind": "program",
+            "lat": 40.77327,
+            "lon": -73.93373
+          },
+          {
+            "id": "prg:nyc:712d8583",
+            "name": "August Martin High School (27Q400)",
+            "kind": "program",
+            "lat": 40.67489,
+            "lon": -73.78318
+          },
+          {
+            "id": "prg:nyc:f0ee0241",
+            "name": "Bay Terrace - LEARNING LAB",
+            "kind": "program",
+            "lat": 40.78114,
+            "lon": -73.77773
+          },
+          {
+            "id": "prg:nyc:1d8b9ff4",
+            "name": "Beach 41st Community Center",
+            "kind": "program",
+            "lat": 40.59656,
+            "lon": -73.77163
+          },
+          {
+            "id": "prg:nyc:a0b2ccaa",
+            "name": "Beach 41st Street-Beach Channel Drive Community Center",
+            "kind": "program",
+            "lat": 40.59656,
+            "lon": -73.77163
+          },
+          {
+            "id": "prg:nyc:ba8f8fad",
+            "name": "BELL Academy",
+            "kind": "program",
+            "lat": 40.78238,
+            "lon": -73.77836
+          },
+          {
+            "id": "prg:nyc:f83bcba6",
+            "name": "BELL Academy (25Q294)",
+            "kind": "program",
+            "lat": 40.78238,
+            "lon": -73.77836
+          },
+          {
+            "id": "prg:nyc:5ea86b98",
+            "name": "BJCC",
+            "kind": "program",
+            "lat": 40.71981,
+            "lon": -73.84487
+          },
+          {
+            "id": "prg:nyc:9c13c769",
+            "name": "Boys & Girls Club of Metro Queens",
+            "kind": "program",
+            "lat": 40.69164,
+            "lon": -73.83552
+          },
+          {
+            "id": "prg:nyc:36178fd2",
+            "name": "Boys & Girls Club of Metro Queens - Learning Lab",
+            "kind": "program",
+            "lat": 40.69164,
+            "lon": -73.83552
+          },
+          {
+            "id": "prg:nyc:63dbd98f",
+            "name": "Bryant High School",
+            "kind": "program",
+            "lat": 40.75769,
+            "lon": -73.91038
+          },
+          {
+            "id": "prg:nyc:aab6be05",
+            "name": "Bukharian Jewish Community Center",
+            "kind": "program",
+            "lat": 40.72127,
+            "lon": -73.84631
+          },
+          {
+            "id": "prg:nyc:9e7f56df",
+            "name": "Catherine & Count Basie Middle School 72",
+            "kind": "program",
+            "lat": 40.67493,
+            "lon": -73.77578
+          },
+          {
+            "id": "prg:nyc:297478e8",
+            "name": "Catherine & Count Basie Middle School 72 - Summer Rising Middle School Only (28Q072) Associated Schools: P.S. Q993 (75Q993)",
+            "kind": "program",
+            "lat": 40.67493,
+            "lon": -73.77578
+          },
+          {
+            "id": "prg:nyc:e90611d2",
+            "name": "Catherine & Count Basie Middle School 72 (28Q072)",
+            "kind": "program",
+            "lat": 40.67493,
+            "lon": -73.77578
+          },
+          {
+            "id": "prg:nyc:bc7f663b",
+            "name": "Catholic Charities",
+            "kind": "program",
+            "lat": 40.77158,
+            "lon": -73.92375
+          },
+          {
+            "id": "prg:nyc:35d55637",
+            "name": "Catholic Charities Neighborhood Services, Inc.",
+            "kind": "program",
+            "lat": 40.69324,
+            "lon": -73.80434
+          },
+          {
+            "id": "prg:nyc:754366a0",
+            "name": "Catholic Charities Neighborhood Services, Inc.",
+            "kind": "program",
+            "lat": 40.77339,
+            "lon": -73.93073
+          },
+          {
+            "id": "prg:nyc:91b261ca",
+            "name": "Catholic Charities Neighborhood Services, Inc.",
+            "kind": "program",
+            "lat": 40.77158,
+            "lon": -73.92375
+          },
+          {
+            "id": "prg:nyc:e95479ae",
+            "name": "Catholic Charities Senior Center",
+            "kind": "program",
+            "lat": 40.75155,
+            "lon": -73.8837
+          },
+          {
+            "id": "prg:nyc:c37265c5",
+            "name": "CCNS Peter J Dellamonica Older Adult Ctr",
+            "kind": "program",
+            "lat": 40.76595,
+            "lon": -73.92854
+          },
+          {
+            "id": "prg:nyc:e9dac73d",
+            "name": "Central Annex - Jamaica AM",
+            "kind": "program",
+            "lat": 40.70779,
+            "lon": -73.79471
+          },
+          {
+            "id": "prg:nyc:2e8da152",
+            "name": "Central Library",
+            "kind": "program",
+            "lat": 40.70779,
+            "lon": -73.79471
+          },
+          {
+            "id": "prg:nyc:c2e3e086",
+            "name": "Central Queens Academy Charter School",
+            "kind": "program",
+            "lat": 40.70259,
+            "lon": -73.85757
+          },
+          {
+            "id": "prg:nyc:f7526028",
+            "name": "Central Queens Academy Charter School (24Q083)",
+            "kind": "program",
+            "lat": 40.7367,
+            "lon": -73.87518
+          },
+          {
+            "id": "prg:nyc:4210aeb9",
+            "name": "Central Queens Y - Learning Lab",
+            "kind": "program",
+            "lat": 40.73893,
+            "lon": -73.88652
+          },
+          {
+            "id": "prg:nyc:f8930b5d",
+            "name": "Central Queens YM & YWHA",
+            "kind": "program",
+            "lat": 40.73893,
+            "lon": -73.88652
+          },
+          {
+            "id": "prg:nyc:5d2d3b03",
+            "name": "Central Queens YM&YHA",
+            "kind": "program",
+            "lat": 40.72873,
+            "lon": -73.8471
+          },
+          {
+            "id": "prg:nyc:8e5855df",
+            "name": "Central Queens YM&YHA",
+            "kind": "program",
+            "lat": 40.73893,
+            "lon": -73.88652
+          },
+          {
+            "id": "prg:nyc:4f6ce821",
+            "name": "Channel View School for Research",
+            "kind": "program",
+            "lat": 40.58658,
+            "lon": -73.82344
+          },
+          {
+            "id": "prg:nyc:e9aaca2e",
+            "name": "Chinese American Planning Council",
+            "kind": "program",
+            "lat": 40.75719,
+            "lon": -73.83129
+          },
+          {
+            "id": "prg:nyc:f2d631da",
+            "name": "Chinese American Planning Council",
+            "kind": "program",
+            "lat": 40.76033,
+            "lon": -73.82983
+          },
+          {
+            "id": "prg:nyc:26172ddd",
+            "name": "Chinese-American Planning Council Inc. - Queens",
+            "kind": "program",
+            "lat": 40.75719,
+            "lon": -73.83129
+          },
+          {
+            "id": "prg:nyc:32f057de",
+            "name": "Church of God Christian Academy",
+            "kind": "program",
+            "lat": 40.60876,
+            "lon": -73.74762
+          },
+          {
+            "id": "prg:nyc:ea999cfd",
+            "name": "Clubhouse Center",
+            "kind": "program",
+            "lat": 40.69164,
+            "lon": -73.83552
+          },
+          {
+            "id": "prg:nyc:3432d2c9",
+            "name": "Collaborative Arts Middle School",
+            "kind": "program",
+            "lat": 40.66497,
+            "lon": -73.75911
+          },
+          {
+            "id": "prg:nyc:ae81d488",
+            "name": "College Point Collaborative",
+            "kind": "program",
+            "lat": 40.7851,
+            "lon": -73.84352
+          },
+          {
+            "id": "prg:nyc:398941f5",
+            "name": "Community Voices Middle School",
+            "kind": "program",
+            "lat": 40.66497,
+            "lon": -73.75911
+          },
+          {
+            "id": "prg:nyc:282c15bf",
+            "name": "Corona - NTA QN0402",
+            "kind": "program",
+            "lat": 40.7491,
+            "lon": -73.86637
+          },
+          {
+            "id": "prg:nyc:34fb49f2",
+            "name": "Corona - NTA QN0402",
+            "kind": "program",
+            "lat": 40.74593,
+            "lon": -73.86509
+          },
+          {
+            "id": "prg:nyc:12d6b1b1",
+            "name": "Corona - QN0402",
+            "kind": "program",
+            "lat": 40.75805,
+            "lon": -73.81879
+          },
+          {
+            "id": "prg:nyc:c7615ae7",
+            "name": "Corona Arts & Sciences Academy",
+            "kind": "program",
+            "lat": 40.74593,
+            "lon": -73.86509
+          },
+          {
+            "id": "prg:nyc:d7c48914",
+            "name": "Corona Arts and Sciences Academy",
+            "kind": "program",
+            "lat": 40.74593,
+            "lon": -73.86509
+          },
+          {
+            "id": "prg:nyc:55341026",
+            "name": "Corpus Christi Roman Catholic Church",
+            "kind": "program",
+            "lat": 40.75653,
+            "lon": -73.90194
+          },
+          {
+            "id": "prg:nyc:bb552626",
+            "name": "CPC Queens Communty Center",
+            "kind": "program",
+            "lat": 40.75719,
+            "lon": -73.83129
+          },
+          {
+            "id": "prg:nyc:e6c88462",
+            "name": "CPC Queens Services for Families with Special Needs",
+            "kind": "program",
+            "lat": 40.75719,
+            "lon": -73.83129
+          },
+          {
+            "id": "prg:nyc:9fc267b3",
+            "name": "Cross Island YMCA",
+            "kind": "program",
+            "lat": 40.7326,
+            "lon": -73.72774
+          },
+          {
+            "id": "prg:nyc:a26d8379",
+            "name": "Cross Island YMCA - Learning Lab",
+            "kind": "program",
+            "lat": 40.7326,
+            "lon": -73.72774
+          },
+          {
+            "id": "prg:nyc:d5a1b434",
+            "name": "CYCS - Springfield Blvd - LEARNING LAB",
+            "kind": "program",
+            "lat": 40.6905,
+            "lon": -73.74678
+          },
+          {
+            "id": "prg:nyc:5e22a177",
+            "name": "Cynthia Jenkins School",
+            "kind": "program",
+            "lat": 40.67618,
+            "lon": -73.75859
+          },
+          {
+            "id": "prg:nyc:b5ff0c98",
+            "name": "David N. Dinkins",
+            "kind": "program",
+            "lat": 40.69362,
+            "lon": -73.79609
+          },
+          {
+            "id": "prg:nyc:ff8629be",
+            "name": "Della Monica-Steinway Senior Center",
+            "kind": "program",
+            "lat": 40.76428,
+            "lon": -73.93001
+          },
+          {
+            "id": "prg:nyc:1948a2bd",
+            "name": "Detective Keith Williams Field House",
+            "kind": "program",
+            "lat": 40.7016,
+            "lon": -73.78341
+          },
+          {
+            "id": "prg:nyc:01c1562e",
+            "name": "Divine Mercy Catholic Academy",
+            "kind": "program",
+            "lat": 40.68317,
+            "lon": -73.84837
+          },
+          {
+            "id": "prg:nyc:06e80592",
+            "name": "DKW",
+            "kind": "program",
+            "lat": 40.7016,
+            "lon": -73.78341
+          },
+          {
+            "id": "prg:nyc:8655be7d",
+            "name": "Dominico American Society of Queens",
+            "kind": "program",
+            "lat": 40.74843,
+            "lon": -73.86795
+          },
+          {
+            "id": "prg:nyc:4d29f5b5",
+            "name": "Eagle Academy for Young Men III",
+            "kind": "program",
+            "lat": 40.69154,
+            "lon": -73.77835
+          },
+          {
+            "id": "prg:nyc:da3885b8",
+            "name": "Eagle Academy for Young Men III (29Q327)",
+            "kind": "program",
+            "lat": 40.69154,
+            "lon": -73.77835
+          },
+          {
+            "id": "prg:nyc:b7c78526",
+            "name": "East-West School of International Studies",
+            "kind": "program",
+            "lat": 40.74923,
+            "lon": -73.82123
+          },
+          {
+            "id": "prg:nyc:1a6ff911",
+            "name": "Edward Byrne Center",
+            "kind": "program",
+            "lat": 40.6859,
+            "lon": -73.78336
+          },
+          {
+            "id": "prg:nyc:33de0fe5",
+            "name": "Elementary School Only - Summer Rising : P.S. 182 Samantha Smith (28Q182)",
+            "kind": "program",
+            "lat": 40.70643,
+            "lon": -73.80344
+          },
+          {
+            "id": "prg:nyc:575370ca",
+            "name": "Elite Infant Care - LEARNING LAB",
+            "kind": "program",
+            "lat": 40.71602,
+            "lon": -73.74543
+          },
+          {
+            "id": "prg:nyc:1261ea41",
+            "name": "Elmhurst",
+            "kind": "program",
+            "lat": 40.73893,
+            "lon": -73.88652
+          },
+          {
+            "id": "prg:nyc:968f8061",
+            "name": "Elmhurst - NTA QN0401",
+            "kind": "program",
+            "lat": 40.73893,
+            "lon": -73.88652
+          },
+          {
+            "id": "prg:nyc:bf7ca341",
+            "name": "Elmhurst Adult Learning Center",
+            "kind": "program",
+            "lat": 40.73862,
+            "lon": -73.87678
+          },
+          {
+            "id": "prg:nyc:8f34be3a",
+            "name": "Elmhurst Library",
+            "kind": "program",
+            "lat": 40.73862,
+            "lon": -73.87678
+          },
+          {
+            "id": "prg:nyc:3f324dd1",
+            "name": "Elmhurst Library NDA 4",
+            "kind": "program",
+            "lat": 40.73862,
+            "lon": -73.87678
+          },
+          {
+            "id": "prg:nyc:75d0357e",
+            "name": "Emerald Isle Immigration Center",
+            "kind": "program",
+            "lat": 40.74529,
+            "lon": -73.90522
+          },
+          {
+            "id": "prg:nyc:3956084f",
+            "name": "Emerald Isle Immigration Center, Woodside office",
+            "kind": "program",
+            "lat": 40.74529,
+            "lon": -73.90522
+          }
+        ],
+        "followUps": [
+          "Which Queens ZIPs with high educational need have no library within a mile?",
+          "Which Queens ZIPs have the highest share of adults without a high school diploma?",
+          "How many program sites are in Brooklyn compared with Queens?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_012DWamBUpj1ZeZ8ErXo4yTs",
+            "input": {
+              "kind": "program",
+              "regions": [
+                "Queens"
+              ],
+              "limit": 100
+            },
+            "ok": true,
+            "matchCount": 678,
+            "ms": 2
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 20509,
+          "outputTokens": 1157,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 7470
+        },
+        "costUsd": 0.002704,
+        "latencyMs": 5664,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G65",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_places; states the count)"
+      }
+    }
+  ]
+}
