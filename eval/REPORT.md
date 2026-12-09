@@ -5,21 +5,21 @@ Data snapshots: miami 2026-12-09, nyc 2026-12-09
 
 | Metric | Result |
 |---|---|
-| **Correct** (right data and the written answer states it) | **96%** (95/99) |
-| Right data retrieved (tool level) | 96% |
-| Written answer states the result | 97% |
-| Grounded (no unverified ZIPs or dropped citations) | 99% |
+| **Correct** (right data and the written answer states it) | **99%** (98/99) |
+| Right data retrieved (tool level) | 99% |
+| Written answer states the result | 100% |
+| Grounded (no unverified ZIPs or dropped citations) | 100% |
 | Unsupported geography claims (e.g. "western ZIPs") | 0% |
-| Server fixes: leaked markup repaired / answer sent back for a rewrite | 9% / 0% |
-| Latency p50 / p95 | 4.2 s / 8.1 s |
-| Cost | $0.1091 total · $0.0011 per question |
+| Server fixes: leaked markup repaired / answer sent back for a rewrite | 10% / 0% |
+| Latency p50 / p95 | 4.3 s / 6.8 s |
+| Cost | $0.1069 total · $0.0011 per question |
 
 ## By category
 
 | Category | Questions | Correct | Data | Text |
 |---|---|---|---|---|
-| filter_rank | 8 | 88% | 88% | 88% |
-| lookup | 7 | 95% | 95% | 100% |
+| filter_rank | 8 | 96% | 96% | 100% |
+| lookup | 7 | 100% | 100% | 100% |
 | spatial | 6 | 100% | 100% | 100% |
 | compound | 4 | 100% | 100% | 100% |
 | compare | 4 | 100% | 100% | 100% |
@@ -28,10 +28,10 @@ Data snapshots: miami 2026-12-09, nyc 2026-12-09
 
 ## Consistency across 3 runs
 
-- Correct in 3/3 runs: 31 questions
+- Correct in 3/3 runs: 32 questions
 - Correct in 2/3 runs: 1 questions
 - Correct in 1/3 runs: 0 questions
-- Correct in 0/3 runs: 1 questions
+- Correct in 0/3 runs: 0 questions
 
 ## Can the scorer catch wrong answers?
 
@@ -51,16 +51,8 @@ Known blind spot: if an answer states the right figure and also a contradicting 
 ## Failures and flags
 
 - **G64** run 1 [filter_rank] "Which Brooklyn high schools have the best graduation rates?": data: no tool call produced the expected answer (find_places)
-  > Of the 110 Brooklyn schools with a graduation rate on record (mostly high schools), the top 10 by graduation rate are: 1. Young Women's Leadership School of Brooklyn (11206): 100% 2. All City Leadership Secondary School (11237): 100% 3. Bedford Academy High School (11216): 98% 4. Millennium Brooklyn
-- **G28** run 2 [spatial] "What's the closest library to 11236?": ok (matched via find_places; names the place); warnings: Dropped citations not found in tool results: zip:11236.
-  > The closest library to ZIP 11236 (Brooklyn) is Jamaica Bay, at 9727 Seaview Avenue, which is inside that ZIP, so its distance is 0.0 miles.
-- **G64** run 2 [filter_rank] "Which Brooklyn high schools have the best graduation rates?": data: no tool call produced the expected answer (find_places, describe_data)
-  > Ranked by the 2018–19 four-year graduation rate, the top Brooklyn schools are: 1. Young Women's Leadership School of Brooklyn, 11206: 100% 2. All City Leadership Secondary School, 11237: 100% 3. Bedford Academy High School, 11216: 98% 4. Millennium Brooklyn High School, 11215: 98% 5. Brooklyn Techni
-- **G64** run 3 [filter_rank] "Which Brooklyn high schools have the best graduation rates?": data: no tool call produced the expected answer (find_places)
-  > Of the 110 Brooklyn schools with a graduation rate on file, these 10 have the highest. Listed from highest to lowest: - Young Women's Leadership School of Brooklyn (ZIP 11206): 100% - All City Leadership Secondary School (ZIP 11237): 100% - Bedford Academy High School (ZIP 11216): 98% - Millennium B
-- **G65** run 3 [lookup] "Are there any after-school tutoring programs in Queens?": data: status out_of_scope
-  > The map does not record which programs offer tutoring, so I can't confirm any after-school tutoring programs in Queens. A search for "tutor" in program names found none. The closest thing in the data is the set of 678 Queens program sites from city-funded youth and adult programs, which include afte
+  > The top Brooklyn high schools by graduation rate are below. I'm listing the top 10 of 110 Brooklyn schools with a graduation rate on file, ranked from highest to lowest. The figures come from the 2018–19 School Report Card dataset. 1. Young Women's Leadership School of Brooklyn (11206): 100% 2. All 
 
 Scoring: "data" re-runs each tool call the agent made (tools are deterministic) and compares with the answer key, which `eval/ground_truth.py` computes independently in Python. "Text" checks that the written answer states the expected figure, ZIPs (in order for rankings), place, or count; ambiguous questions must also state their interpretation; out-of-scope questions must be declined and name what's missing.
 
-Raw results: `eval/results/2026-12-09T04-35-53-743Z-claude-haiku-5-5.json`
+Raw results: `eval/results/2026-12-09T04-42-10-185Z-claude-haiku-5-5.json`
