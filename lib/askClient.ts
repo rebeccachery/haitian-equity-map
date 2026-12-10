@@ -40,9 +40,9 @@ export const EXAMPLE_QUESTIONS: Record<MetroId, string[]> = {
     "What's the closest library to 33034?",
   ],
   nyc: [
-    "Which 3 Brooklyn ZIPs have the most residents of Haitian ancestry?",
-    "Which high-need Queens ZIPs have the most households without internet?",
-    "How many libraries are within a mile of 11226?",
-    "Compare Brooklyn and Queens on limited English speakers",
+    "Which schools offer a Haitian Creole bilingual program?",
+    "Where in Flatbush is Haitian ancestry highest?",
+    "Which Brooklyn high schools have the best graduation rates?",
+    "Are there any after-school tutoring programs in Queens?",
   ],
 };
