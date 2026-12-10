@@ -31,6 +31,18 @@ export const SOURCES_BY_METRO: Record<MetroId, SourceRef[]> = {
       usedFor: "School locations and performance (graduation, attendance, ELL programs)",
     },
     {
+      id: "nyc-school-quality",
+      name: "NYC Open Data, School Quality Reports Data",
+      url: "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+      usedFor: "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only",
+    },
+    {
+      id: "nyc-bilingual-programs",
+      name: "NYC DOE InfoHub, Bilingual Program List",
+      url: "https://infohub.nyced.org/in-our-schools/programs/english-language-learners-programs-and-services",
+      usedFor: "Current (2025-26) bilingual/dual-language program offerings by school",
+    },
+    {
       id: "nyc-dycd-programs",
       name: "NYC Open Data, DYCD Program Sites",
       url: "https://data.cityofnewyork.us/Social-Services/DYCD-Program-Sites/ebkm-iyma",

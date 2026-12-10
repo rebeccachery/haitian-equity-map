@@ -76,6 +76,8 @@ export type PlaceRecord = {
   lon: number;
   lat: number;
   sourceId: string;
+  /** Extra sources behind specific attrs (e.g. a current-performance join), beyond sourceId. */
+  extraSourceIds?: string[];
   /** Kind-specific fields, e.g. graduation_rate or grades for schools. */
   attrs: Record<string, string | number | null>;
 };

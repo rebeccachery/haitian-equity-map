@@ -38,6 +38,8 @@ export type SnapshotInput = {
   neighborhoods?: FeatureCollection;
   /** NYC only: current per-school performance (NYC DOE School Quality Reports), joined by DBN. */
   schoolQuality?: { dbn: string; attrs: Record<string, number>; year: number }[];
+  /** NYC only: current bilingual/dual-language program offerings (DOE InfoHub), joined by DBN. */
+  bilingualPrograms?: { dbn: string; attrs: Record<string, string> }[];
   createdAt: string;
 };
 
@@ -237,7 +239,7 @@ export function buildPlaceRecords(
   kind: PlaceKind,
   collection: FeatureCollection,
   zipIndex: ZipIndexEntry[],
-  schoolQualityByDbn?: Map<string, Record<string, number>>
+  extraSchoolAttrsByDbn?: Map<string, { attrs: Record<string, string | number>; sourceIds: string[] }>
 ): { records: PlaceRecord[]; dropped: number; outsideZips: number; outsideMetro: number } {
   const records: PlaceRecord[] = [];
   const seen = new Map<string, number>();
@@ -291,9 +293,13 @@ export function buildPlaceRecords(
     if (kind === "library" && str(p.system)) attrs.system = String(p.system);
     if (kind === "library" && str(p.branchType)) attrs.branch_type = String(p.branchType);
     if (str(p.url)) attrs.url = String(p.url);
-    if (kind === "school" && schoolQualityByDbn) {
-      const current = typeof attrs.dbn === "string" ? schoolQualityByDbn.get(attrs.dbn) : undefined;
-      if (current) Object.assign(attrs, current);
+    let extraSourceIds: string[] | undefined;
+    if (kind === "school" && extraSchoolAttrsByDbn) {
+      const extra = typeof attrs.dbn === "string" ? extraSchoolAttrsByDbn.get(attrs.dbn) : undefined;
+      if (extra) {
+        Object.assign(attrs, extra.attrs);
+        extraSourceIds = extra.sourceIds;
+      }
     }
 
     let id = placeId(kind, metro, name, lon, lat);
@@ -317,6 +323,7 @@ export function buildPlaceRecords(
       lon,
       lat,
       sourceId,
+      ...(extraSourceIds ? { extraSourceIds } : {}),
       attrs,
     });
   }
@@ -339,10 +346,22 @@ export function buildSnapshot(input: SnapshotInput): Snapshot {
   const zips = buildZipCollection(metro, input.zcta, input.neighborhoods);
   const index = buildZipIndex(zips);
   const libraries = buildPlaceRecords(metro, "library", input.libraries, index);
-  const schoolQualityByDbn = input.schoolQuality
-    ? new Map(input.schoolQuality.map((q) => [q.dbn, q.attrs]))
-    : undefined;
-  const schools = buildPlaceRecords(metro, "school", input.schools, index, schoolQualityByDbn);
+  const extraSchoolAttrsByDbn = new Map<string, { attrs: Record<string, string | number>; sourceIds: string[] }>();
+  const mergeExtra = (dbn: string, attrs: Record<string, string | number>, sourceId: string) => {
+    const entry = extraSchoolAttrsByDbn.get(dbn) ?? { attrs: {}, sourceIds: [] };
+    Object.assign(entry.attrs, attrs);
+    if (!entry.sourceIds.includes(sourceId)) entry.sourceIds.push(sourceId);
+    extraSchoolAttrsByDbn.set(dbn, entry);
+  };
+  for (const q of input.schoolQuality ?? []) mergeExtra(q.dbn, q.attrs, "nyc-school-quality");
+  for (const b of input.bilingualPrograms ?? []) mergeExtra(b.dbn, b.attrs, "nyc-bilingual-programs");
+  const schools = buildPlaceRecords(
+    metro,
+    "school",
+    input.schools,
+    index,
+    extraSchoolAttrsByDbn.size ? extraSchoolAttrsByDbn : undefined
+  );
   const programs = input.programs
     ? buildPlaceRecords(metro, "program", input.programs, index)
     : { records: [], dropped: 0, outsideZips: 0, outsideMetro: 0 };
@@ -386,6 +405,12 @@ export function buildSnapshot(input: SnapshotInput): Snapshot {
       const withCurrent = schools.records.filter((r) => "graduation_rate_current" in r.attrs).length;
       warnings.push(
         `graduation_rate_current and attendance_rate_current are from the ${qualityYear} School Quality Report (high schools only, ${withCurrent} of ${schools.records.length} schools); graduation_rate and attendance_rate are the location dataset's own 2018-19 figures.`
+      );
+    }
+    if (input.bilingualPrograms?.length) {
+      const withBilingual = schools.records.filter((r) => "bilingual_languages" in r.attrs).length;
+      warnings.push(
+        `bilingual_languages and bilingual_program_types are from the current (2025-26) DOE bilingual program list, ${withBilingual} of ${schools.records.length} schools; a school missing them offers no bilingual program on that list, not unreported data.`
       );
     }
   }

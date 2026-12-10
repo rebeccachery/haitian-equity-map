@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metro": "nyc",
-  "createdAt": "2026-12-09T04:30:29.066Z",
+  "createdAt": "2026-12-09T19:40:17.648Z",
   "sources": [
     {
       "id": "census-acs5-2022",
@@ -26,6 +26,18 @@
       "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
       "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
       "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+    },
+    {
+      "id": "nyc-school-quality",
+      "name": "NYC Open Data, School Quality Reports Data",
+      "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+      "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+    },
+    {
+      "id": "nyc-bilingual-programs",
+      "name": "NYC DOE InfoHub, Bilingual Program List",
+      "url": "https://infohub.nyced.org/in-our-schools/programs/english-language-learners-programs-and-services",
+      "usedFor": "Current (2025-26) bilingual/dual-language program offerings by school"
     },
     {
       "id": "nyc-dycd-programs",
@@ -69,6 +81,7 @@
     "7 programs fall outside every mapped ZIP (zip = null).",
     "Program sites cover only DYCD's Compass, Beacon, Cornerstone, and Literacy and Immigrant Services areas, not every DYCD-funded service (e.g. summer jobs, discretionary council funding).",
     "graduation_rate_current and attendance_rate_current are from the 2024 School Quality Report (high schools only, 399 of 424 schools); graduation_rate and attendance_rate are the location dataset's own 2018-19 figures.",
+    "bilingual_languages and bilingual_program_types are from the current (2025-26) DOE bilingual program list, 54 of 424 schools; a school missing them offers no bilingual program on that list, not unreported data.",
     "ACS figures are 5-year survey estimates with margins of error not shown here."
   ]
 }

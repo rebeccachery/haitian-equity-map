@@ -40,14 +40,18 @@ describe.skipIf(!ready)("tool-level scorer", () => {
     return scoreToolLevel(engine, q, expected!.expected[q.id], await runAgent(engine, model, q.question));
   };
 
-  it("gives full marks to an agent that makes the reference call", async () => {
-    // knownGap questions document a gap on current code, so even the reference call isn't expected
-    // to score correctly yet (see golden.crosscheck.test.ts, which runs them as expected failures).
-    for (const q of golden.questions.filter((q) => !q.knownGap)) {
-      const s = await score(q, new OneCallModel(q.reference, q.answer.type === "refusal" ? "out_of_scope" : "answered"));
-      expect(s.correct, `${q.id}: ${s.reason}`).toBe(true);
-    }
-  });
+  it(
+    "gives full marks to an agent that makes the reference call",
+    async () => {
+      // knownGap questions document a gap on current code, so even the reference call isn't expected
+      // to score correctly yet (see golden.crosscheck.test.ts, which runs them as expected failures).
+      for (const q of golden.questions.filter((q) => !q.knownGap)) {
+        const s = await score(q, new OneCallModel(q.reference, q.answer.type === "refusal" ? "out_of_scope" : "answered"));
+        expect(s.correct, `${q.id}: ${s.reason}`).toBe(true);
+      }
+    },
+    20_000 // the golden set keeps growing; scales past vitest's 5s default well before it's slow in absolute terms
+  );
 
   it("fails an agent that answers without tools, or with the wrong filter", async () => {
     const g07 = golden.questions.find((q) => q.id === "G07")!;

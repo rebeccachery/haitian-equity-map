@@ -142,6 +142,12 @@ export const findPlacesInput = z.object({
   regions: regionsField,
   inZips: z.array(zipCode).min(1).optional().describe("Only places located inside these ZIPs."),
   nameContains: z.string().min(2).optional().describe("Case-insensitive name match."),
+  librarySystem: z
+    .enum(["NYPL", "BPL", "QPL"])
+    .optional()
+    .describe(
+      "Library kind only (NYC): restrict to one library system. NYPL = New York Public Library (Manhattan, Bronx, Staten Island), BPL = Brooklyn Public Library, QPL = Queens Public Library. Useful for a system total across its boroughs, e.g. all NYPL branches."
+    ),
   nearZip: zipCode.optional().describe("Sort by distance from this ZIP and report distances."),
   withinMiles: z
     .number()
@@ -164,6 +170,15 @@ export const findPlacesInput = z.object({
     .object({ metric: placeMetricEnum, order: z.enum(["asc", "desc"]).optional() })
     .optional()
     .describe("School kind only (NYC): rank schools by a numeric attr instead of by name or distance. A school missing that attr is excluded."),
+  offersBilingual: z
+    .boolean()
+    .optional()
+    .describe('School kind only (NYC): true for schools with any bilingual/dual-language program on the current DOE list, false for schools with none. Use bilingualLanguage instead for a specific language.'),
+  bilingualLanguage: z
+    .string()
+    .min(2)
+    .optional()
+    .describe('School kind only (NYC): schools offering a bilingual/dual-language program in this language, e.g. "Haitian Creole" or "Spanish". Case-insensitive substring match; implies offersBilingual.'),
   limit: z.number().int().min(1).max(100).optional().describe("Default 10."),
 });
 
@@ -241,7 +256,10 @@ function sourcesFor(engine: QueryEngine, ids: string[]): string[] {
       z?.properties.sourceIds.forEach((s) => out.add(s));
     } else {
       const p = engine.getPlace(id);
-      if (p) out.add(p.sourceId);
+      if (p) {
+        out.add(p.sourceId);
+        p.extraSourceIds?.forEach((s) => out.add(s));
+      }
     }
   }
   return [...out].sort();
@@ -395,12 +413,19 @@ function findPlaces(engine: QueryEngine, input: z.infer<typeof findPlacesInput>)
     const needle = input.nameContains.toLowerCase();
     places = places.filter((p) => p.name.toLowerCase().includes(needle));
   }
+  if (input.librarySystem) places = places.filter((p) => p.attrs.system === input.librarySystem);
   for (const m of input.metrics ?? []) {
     places = places.filter((p) => {
       const v = p.attrs[m.metric];
       if (typeof v !== "number") return false;
       return (m.min === undefined || v >= m.min) && (m.max === undefined || v <= m.max);
     });
+  }
+  if (input.bilingualLanguage) {
+    const needle = input.bilingualLanguage.toLowerCase();
+    places = places.filter((p) => String(p.attrs.bilingual_languages ?? "").toLowerCase().includes(needle));
+  } else if (input.offersBilingual !== undefined) {
+    places = places.filter((p) => Boolean(p.attrs.bilingual_languages) === input.offersBilingual);
   }
 
   type Row = ReturnType<typeof placeSummary> & { distanceMiles?: number };
@@ -432,6 +457,11 @@ function findPlaces(engine: QueryEngine, input: z.infer<typeof findPlacesInput>)
   const assumptions = [placeScopeAssumption(engine, input.kind)];
   if (input.metrics?.length || input.sortBy) {
     assumptions.push("A place missing the filtered or sorted attr (e.g. an elementary school with no graduation rate) is excluded.");
+  }
+  if (input.bilingualLanguage || input.offersBilingual !== undefined) {
+    assumptions.push(
+      "Bilingual program offerings are from the current (2025-26) DOE bilingual program list; a school not on it has no bilingual program listed there, which may differ from what it actually offers."
+    );
   }
   if (input.nearZip) assumptions.unshift(measureAssumption(measure, input.kind));
   if (input.nearZip && input.withinMiles === undefined) {

@@ -1494,6 +1494,42 @@
         "field": "haitianPopPct",
         "tolerance": 0.6
       }
+    },
+    {
+      "id": "G67",
+      "metro": "nyc",
+      "category": "lookup",
+      "question": "How many NYC schools offer a Haitian Creole bilingual program?",
+      "interpretation": "Count of school-kind places whose current (2025-26) DOE bilingual program list includes Haitian Creole.",
+      "reference": {
+        "tool": "find_places",
+        "input": {
+          "kind": "school",
+          "bilingualLanguage": "Haitian Creole",
+          "limit": 50
+        }
+      },
+      "answer": {
+        "type": "count"
+      }
+    },
+    {
+      "id": "G68",
+      "metro": "nyc",
+      "category": "lookup",
+      "question": "How many libraries are in the Queens Public Library system?",
+      "interpretation": "Count of library-kind places with librarySystem QPL (a system total, not a borough filter, though QPL happens to be entirely within Queens).",
+      "reference": {
+        "tool": "find_places",
+        "input": {
+          "kind": "library",
+          "librarySystem": "QPL",
+          "limit": 100
+        }
+      },
+      "answer": {
+        "type": "count"
+      }
     }
   ]
 }

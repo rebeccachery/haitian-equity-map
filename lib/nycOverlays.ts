@@ -252,3 +252,86 @@ export async function fetchNycPrograms(): Promise<FeatureCollection> {
     longitudeKey: "longitude",
   });
 }
+
+const BILINGUAL_PROGRAM_LIST_URL =
+  "https://infohub.nyced.org/docs/default-source/default-document-library/bilingual-program-list.csv?download=true";
+
+/** Minimal RFC-4180 CSV line splitter: handles quoted fields with embedded commas and "" escapes. */
+function parseCsv(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQuotes) {
+      if (c === '"' && text[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else if (c === '"') {
+        inQuotes = false;
+      } else {
+        field += c;
+      }
+    } else if (c === '"') {
+      inQuotes = true;
+    } else if (c === ",") {
+      row.push(field);
+      field = "";
+    } else if (c === "\n" || c === "\r") {
+      if (field !== "" || row.length > 0) {
+        row.push(field);
+        rows.push(row);
+      }
+      row = [];
+      field = "";
+      if (c === "\r" && text[i + 1] === "\n") i++;
+    } else {
+      field += c;
+    }
+  }
+  if (field !== "" || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows;
+}
+
+export type BilingualPrograms = { dbn: string; attrs: { bilingual_languages: string; bilingual_program_types: string } };
+
+/**
+ * Current (2025-26) DOE bilingual/dual-language program offerings, by DBN. One row per
+ * (school, program type, language); folded here into one record per school listing every
+ * language and program type it offers, since find_places' attrs are per-place, not per-program.
+ */
+export async function fetchNycBilingualPrograms(): Promise<BilingualPrograms[]> {
+  const res = await fetch(BILINGUAL_PROGRAM_LIST_URL, { next: { revalidate: 86400 } });
+  if (!res.ok) throw new Error(`InfoHub returned status ${res.status}`);
+  const rows = parseCsv(await res.text());
+  const header = rows[0]?.map((h) => h.trim());
+  const col = (name: string) => header?.indexOf(name) ?? -1;
+  const dbnCol = col("School");
+  const languageCol = col("Language");
+  const programCol = col("Program");
+  if (dbnCol < 0 || languageCol < 0 || programCol < 0) {
+    throw new Error("InfoHub bilingual program list columns changed; expected School, Language, Program.");
+  }
+
+  const byDbn = new Map<string, { languages: Set<string>; programs: Set<string> }>();
+  for (const r of rows.slice(1)) {
+    const dbn = r[dbnCol]?.trim();
+    if (!dbn) continue;
+    const entry = byDbn.get(dbn) ?? { languages: new Set(), programs: new Set() };
+    if (r[languageCol]?.trim()) entry.languages.add(r[languageCol].trim());
+    if (r[programCol]?.trim()) entry.programs.add(r[programCol].trim());
+    byDbn.set(dbn, entry);
+  }
+
+  return [...byDbn.entries()].map(([dbn, { languages, programs }]) => ({
+    dbn,
+    attrs: {
+      bilingual_languages: [...languages].sort().join(", "),
+      bilingual_program_types: [...programs].sort().join(", "),
+    },
+  }));
+}

@@ -233,6 +233,22 @@ class Metro:
         return out
 
 
+def place_matches(p: dict, i: dict, regions: list[str] | None) -> bool:
+    """find_places' region/bilingual/library-system filters, independently reimplemented."""
+    if regions and p.get("region") not in regions:
+        return False
+    languages = str(p.get("attrs", {}).get("bilingual_languages") or "")
+    if i.get("bilingualLanguage"):
+        if i["bilingualLanguage"].lower() not in languages.lower():
+            return False
+    elif i.get("offersBilingual") is not None:
+        if bool(languages) != i["offersBilingual"]:
+            return False
+    if i.get("librarySystem") and p.get("attrs", {}).get("system") != i["librarySystem"]:
+        return False
+    return True
+
+
 def expected_for(q: dict, m: Metro):
     """Expected answer; questions with `alternatives` accept any of several readings."""
     alts = q["answer"].get("alternatives")
@@ -268,9 +284,9 @@ def expected_one(ref: dict, ans: dict, m: Metro):
             return len(m.find_zips({**i, "limit": 10_000}))
         if i.get("nearZip"):
             return len(m.nearby(i["nearZip"], i["kind"], i.get("withinMiles")))
-        # find_places filtered by region/kind only, no distance involved.
+        # find_places filtered by region/kind/attrs only, no distance involved.
         regions = [resolve_region(m.metro, r) for r in i["regions"]] if i.get("regions") else None
-        return sum(1 for p in m.places[i["kind"]] if not regions or p.get("region") in regions)
+        return sum(1 for p in m.places[i["kind"]] if place_matches(p, i, regions))
     if t == "ranked_places":
         # Ties are common on rounded rates, so this is compared as a set (see matchesOne/overlap),
         # not an exact order.
