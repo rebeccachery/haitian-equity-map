@@ -1,0 +1,2267 @@
+{
+  "model": "claude-haiku-5-5",
+  "runs": 3,
+  "total": 6,
+  "costUsd": 0.010476,
+  "rows": [
+    {
+      "run": 1,
+      "question": {
+        "id": "G67",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "How many NYC schools offer a Haitian Creole bilingual program?",
+        "interpretation": "Count of school-kind places whose current (2025-26) DOE bilingual program list includes Haitian Creole.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "school",
+            "bilingualLanguage": "Haitian Creole",
+            "limit": 50
+          }
+        },
+        "answer": {
+          "type": "count"
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "How many NYC schools offer a Haitian Creole bilingual program?",
+        "metro": "nyc",
+        "answer": "One NYC school is listed with a Haitian Creole bilingual program: Clara Barton High School at 901 Classon Avenue in Brooklyn (ZIP 11225). Its program type is transitional bilingual education. This comes from the current city bilingual program list, which may not match every school's actual offerings.",
+        "interpretation": "Read \"Haitian Creole bilingual program\" as schools listed with a Haitian Creole bilingual or dual-language program on the current DOE list.",
+        "assumptions": [
+          "Schools are from the NYC 2018–19 School Report Card dataset (mostly high schools), with graduation and attendance rates.",
+          "Bilingual program offerings are from the current (2025-26) DOE bilingual program list; a school not on it has no bilingual program listed there, which may differ from what it actually offers."
+        ],
+        "citations": [
+          {
+            "id": "sch:nyc:9146fa66",
+            "label": "Clara Barton High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          },
+          {
+            "id": "nyc-bilingual-programs",
+            "name": "NYC DOE InfoHub, Bilingual Program List",
+            "url": "https://infohub.nyced.org/in-our-schools/programs/english-language-learners-programs-and-services",
+            "usedFor": "Current (2025-26) bilingual/dual-language program offerings by school"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": null,
+          "layers": {
+            "libraries": false,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "sch:nyc:9146fa66"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "sch:nyc:9146fa66",
+            "name": "Clara Barton High School",
+            "kind": "school",
+            "lat": 40.6698,
+            "lon": -73.96069
+          }
+        ],
+        "followUps": [
+          "Which schools offer Spanish bilingual programs?",
+          "Which ZIPs have high educational need and no library within a mile?",
+          "Which Brooklyn schools have the highest graduation rates?"
+        ],
+        "warnings": [],
+        "diagnostics": [
+          "Asked the model to rewrite an answer: a mid-answer self-correction."
+        ],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_01FwBtE43J7t5x35SrV53Bee",
+            "input": {
+              "kind": "school",
+              "bilingualLanguage": "Haitian Creole",
+              "limit": 100
+            },
+            "ok": true,
+            "matchCount": 1,
+            "ms": 2
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 8471,
+          "outputTokens": 940,
+          "cacheWriteTokens": 4064,
+          "cacheReadTokens": 8128
+        },
+        "costUsd": 0.001906,
+        "latencyMs": 5738,
+        "modelTurns": 3
+      },
+      "score": {
+        "id": "G67",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_places; states the count)"
+      }
+    },
+    {
+      "run": 1,
+      "question": {
+        "id": "G68",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "How many libraries are in the Queens Public Library system?",
+        "interpretation": "Count of library-kind places with librarySystem QPL (a system total, not a borough filter, though QPL happens to be entirely within Queens).",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "library",
+            "librarySystem": "QPL",
+            "limit": 100
+          }
+        },
+        "answer": {
+          "type": "count"
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "How many libraries are in the Queens Public Library system?",
+        "metro": "nyc",
+        "answer": "The Queens Public Library system has 65 library locations on the map. Some are temporary or closed for renovations (for example, Elmhurst, Kew Gardens Hills, and Ozone Park), and several are now family literacy centers (Queensbridge and Ravenswood).",
+        "interpretation": "Read \"Queens Public Library system\" as the QPL library system, which covers Queens locations on the map.",
+        "assumptions": [
+          "Libraries are public library locations from county and city GIS data (NYC Open Data); tutoring centers and school libraries are not included."
+        ],
+        "citations": [
+          {
+            "id": "lib:nyc:c47180ae",
+            "label": "Elmhurst <br> (Temporary location due to renovations), Elmhurst (library)",
+            "sourceId": "nyc-libraries"
+          },
+          {
+            "id": "lib:nyc:69a1ca28",
+            "label": "Kew Gardens Hills <br> (Temporary location), Flushing (library)",
+            "sourceId": "nyc-libraries"
+          },
+          {
+            "id": "lib:nyc:e8a12b77",
+            "label": "Ozone Park <br> (Closed for renovations), Ozone Park (library)",
+            "sourceId": "nyc-libraries"
+          },
+          {
+            "id": "lib:nyc:4701dc72",
+            "label": "Queensbridge <br> Now a Family Literacy Center, LIC (library)",
+            "sourceId": "nyc-libraries"
+          },
+          {
+            "id": "lib:nyc:41ae9216",
+            "label": "Ravenswood <br> Now a Family Literacy Center, LIC (library)",
+            "sourceId": "nyc-libraries"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": null,
+          "layers": {
+            "libraries": true,
+            "schools": false
+          },
+          "focusPlaceIds": [
+            "lib:nyc:78b80612",
+            "lib:nyc:6abd7e42",
+            "lib:nyc:9f698942",
+            "lib:nyc:50590edb",
+            "lib:nyc:0302d04e",
+            "lib:nyc:c7e6b744",
+            "lib:nyc:7764e922",
+            "lib:nyc:31b5f7bd",
+            "lib:nyc:31e8266f",
+            "lib:nyc:2ee8aea1",
+            "lib:nyc:b6d424dc",
+            "lib:nyc:92039979",
+            "lib:nyc:754e06e9",
+            "lib:nyc:00a245f4",
+            "lib:nyc:40bf5f0a",
+            "lib:nyc:6aabf4d7",
+            "lib:nyc:c47180ae",
+            "lib:nyc:261f9dd3",
+            "lib:nyc:b3a4e027",
+            "lib:nyc:d5af9737",
+            "lib:nyc:f2b2fe71",
+            "lib:nyc:c5b7e73b",
+            "lib:nyc:ed1558ee",
+            "lib:nyc:6893da0e",
+            "lib:nyc:537713dc",
+            "lib:nyc:086a714c",
+            "lib:nyc:362dd849",
+            "lib:nyc:69a1ca28",
+            "lib:nyc:186b5c06",
+            "lib:nyc:ec5f51cf",
+            "lib:nyc:3531678f",
+            "lib:nyc:001d30d1",
+            "lib:nyc:c08b6a39",
+            "lib:nyc:7da32f74",
+            "lib:nyc:5ef448ae",
+            "lib:nyc:f2defc76",
+            "lib:nyc:19bc206e",
+            "lib:nyc:8f304822",
+            "lib:nyc:b74dc38d",
+            "lib:nyc:e8a12b77",
+            "lib:nyc:837a6ad2",
+            "lib:nyc:738733ee",
+            "lib:nyc:0ecab48a",
+            "lib:nyc:1135bda9",
+            "lib:nyc:09152c07",
+            "lib:nyc:5d1c82dd",
+            "lib:nyc:f8431883",
+            "lib:nyc:4701dc72",
+            "lib:nyc:41ae9216",
+            "lib:nyc:aa88b54f",
+            "lib:nyc:117a4442",
+            "lib:nyc:1ee81c32",
+            "lib:nyc:cbebc900",
+            "lib:nyc:ee36cb70",
+            "lib:nyc:89d536f6",
+            "lib:nyc:a48dd5a1",
+            "lib:nyc:9cc3b3e5",
+            "lib:nyc:e0d348b0",
+            "lib:nyc:00824f3b",
+            "lib:nyc:46781373",
+            "lib:nyc:332174de",
+            "lib:nyc:3123a40d",
+            "lib:nyc:ba2ae03b",
+            "lib:nyc:3b8ef8b4",
+            "lib:nyc:3fc85ede"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "lib:nyc:78b80612",
+            "name": "Arverne",
+            "kind": "library",
+            "lat": 40.59315,
+            "lon": -73.78404
+          },
+          {
+            "id": "lib:nyc:6abd7e42",
+            "name": "Astoria",
+            "kind": "library",
+            "lat": 40.77238,
+            "lon": -73.92874
+          },
+          {
+            "id": "lib:nyc:9f698942",
+            "name": "Auburndale",
+            "kind": "library",
+            "lat": 40.77375,
+            "lon": -73.79634
+          },
+          {
+            "id": "lib:nyc:50590edb",
+            "name": "Baisley Park",
+            "kind": "library",
+            "lat": 40.68031,
+            "lon": -73.79168
+          },
+          {
+            "id": "lib:nyc:0302d04e",
+            "name": "Bay Terrace",
+            "kind": "library",
+            "lat": 40.78252,
+            "lon": -73.77701
+          },
+          {
+            "id": "lib:nyc:c7e6b744",
+            "name": "Bayside",
+            "kind": "library",
+            "lat": 40.76013,
+            "lon": -73.76836
+          },
+          {
+            "id": "lib:nyc:7764e922",
+            "name": "Bellerose",
+            "kind": "library",
+            "lat": 40.73516,
+            "lon": -73.7171
+          },
+          {
+            "id": "lib:nyc:31b5f7bd",
+            "name": "Briarwood",
+            "kind": "library",
+            "lat": 40.71003,
+            "lon": -73.81945
+          },
+          {
+            "id": "lib:nyc:31e8266f",
+            "name": "Broad Channel",
+            "kind": "library",
+            "lat": 40.60073,
+            "lon": -73.82005
+          },
+          {
+            "id": "lib:nyc:2ee8aea1",
+            "name": "Broadway",
+            "kind": "library",
+            "lat": 40.75853,
+            "lon": -73.91862
+          },
+          {
+            "id": "lib:nyc:b6d424dc",
+            "name": "Cambria Heights",
+            "kind": "library",
+            "lat": 40.69572,
+            "lon": -73.74116
+          },
+          {
+            "id": "lib:nyc:92039979",
+            "name": "Corona",
+            "kind": "library",
+            "lat": 40.75089,
+            "lon": -73.86198
+          },
+          {
+            "id": "lib:nyc:754e06e9",
+            "name": "Court Square",
+            "kind": "library",
+            "lat": 40.7469,
+            "lon": -73.94442
+          },
+          {
+            "id": "lib:nyc:00a245f4",
+            "name": "Douglaston/Little Neck",
+            "kind": "library",
+            "lat": 40.76823,
+            "lon": -73.73823
+          },
+          {
+            "id": "lib:nyc:40bf5f0a",
+            "name": "East Elmhurst",
+            "kind": "library",
+            "lat": 40.76242,
+            "lon": -73.87387
+          },
+          {
+            "id": "lib:nyc:6aabf4d7",
+            "name": "East Flushing",
+            "kind": "library",
+            "lat": 40.75755,
+            "lon": -73.7843
+          },
+          {
+            "id": "lib:nyc:c47180ae",
+            "name": "Elmhurst <br> (Temporary location due to renovations)",
+            "kind": "library",
+            "lat": 40.7383,
+            "lon": -73.87797
+          },
+          {
+            "id": "lib:nyc:261f9dd3",
+            "name": "Far Rockaway",
+            "kind": "library",
+            "lat": 40.60431,
+            "lon": -73.75248
+          },
+          {
+            "id": "lib:nyc:b3a4e027",
+            "name": "Flushing",
+            "kind": "library",
+            "lat": 40.75777,
+            "lon": -73.82888
+          },
+          {
+            "id": "lib:nyc:d5af9737",
+            "name": "Forest Hills",
+            "kind": "library",
+            "lat": 40.72215,
+            "lon": -73.84301
+          },
+          {
+            "id": "lib:nyc:f2b2fe71",
+            "name": "Fresh Meadows",
+            "kind": "library",
+            "lat": 40.74158,
+            "lon": -73.78228
+          },
+          {
+            "id": "lib:nyc:c5b7e73b",
+            "name": "Glen Oaks",
+            "kind": "library",
+            "lat": 40.74517,
+            "lon": -73.71485
+          },
+          {
+            "id": "lib:nyc:ed1558ee",
+            "name": "Glendale",
+            "kind": "library",
+            "lat": 40.70259,
+            "lon": -73.87574
+          },
+          {
+            "id": "lib:nyc:6893da0e",
+            "name": "Hillcrest",
+            "kind": "library",
+            "lat": 40.72925,
+            "lon": -73.78192
+          },
+          {
+            "id": "lib:nyc:537713dc",
+            "name": "Hollis",
+            "kind": "library",
+            "lat": 40.72017,
+            "lon": -73.76232
+          },
+          {
+            "id": "lib:nyc:086a714c",
+            "name": "Howard Beach",
+            "kind": "library",
+            "lat": 40.66381,
+            "lon": -73.8418
+          },
+          {
+            "id": "lib:nyc:362dd849",
+            "name": "Jackson Heights",
+            "kind": "library",
+            "lat": 40.7502,
+            "lon": -73.88507
+          },
+          {
+            "id": "lib:nyc:69a1ca28",
+            "name": "Kew Gardens Hills <br> (Temporary location)",
+            "kind": "library",
+            "lat": 40.72694,
+            "lon": -73.82227
+          },
+          {
+            "id": "lib:nyc:186b5c06",
+            "name": "Langston Hughes",
+            "kind": "library",
+            "lat": 40.75758,
+            "lon": -73.8682
+          },
+          {
+            "id": "lib:nyc:ec5f51cf",
+            "name": "Laurelton",
+            "kind": "library",
+            "lat": 40.67695,
+            "lon": -73.74567
+          },
+          {
+            "id": "lib:nyc:3531678f",
+            "name": "Lefferts",
+            "kind": "library",
+            "lat": 40.68691,
+            "lon": -73.82483
+          },
+          {
+            "id": "lib:nyc:001d30d1",
+            "name": "Lefrak City",
+            "kind": "library",
+            "lat": 40.73743,
+            "lon": -73.86166
+          },
+          {
+            "id": "lib:nyc:c08b6a39",
+            "name": "Long Island City",
+            "kind": "library",
+            "lat": 40.7578,
+            "lon": -73.93931
+          },
+          {
+            "id": "lib:nyc:7da32f74",
+            "name": "Maspeth",
+            "kind": "library",
+            "lat": 40.727,
+            "lon": -73.8931
+          },
+          {
+            "id": "lib:nyc:5ef448ae",
+            "name": "McGoldrick",
+            "kind": "library",
+            "lat": 40.76375,
+            "lon": -73.80983
+          },
+          {
+            "id": "lib:nyc:f2defc76",
+            "name": "Middle Village",
+            "kind": "library",
+            "lat": 40.71293,
+            "lon": -73.88086
+          },
+          {
+            "id": "lib:nyc:19bc206e",
+            "name": "Mitchell-Linden",
+            "kind": "library",
+            "lat": 40.76914,
+            "lon": -73.82694
+          },
+          {
+            "id": "lib:nyc:8f304822",
+            "name": "North Forest Park",
+            "kind": "library",
+            "lat": 40.71116,
+            "lon": -73.85367
+          },
+          {
+            "id": "lib:nyc:b74dc38d",
+            "name": "North Hills",
+            "kind": "library",
+            "lat": 40.75925,
+            "lon": -73.73184
+          },
+          {
+            "id": "lib:nyc:e8a12b77",
+            "name": "Ozone Park <br> (Closed for renovations)",
+            "kind": "library",
+            "lat": 40.68087,
+            "lon": -73.84649
+          },
+          {
+            "id": "lib:nyc:837a6ad2",
+            "name": "Peninsula",
+            "kind": "library",
+            "lat": 40.58586,
+            "lon": -73.81607
+          },
+          {
+            "id": "lib:nyc:738733ee",
+            "name": "Pomonok",
+            "kind": "library",
+            "lat": 40.73293,
+            "lon": -73.81009
+          },
+          {
+            "id": "lib:nyc:0ecab48a",
+            "name": "Poppenhusen",
+            "kind": "library",
+            "lat": 40.78621,
+            "lon": -73.84602
+          },
+          {
+            "id": "lib:nyc:1135bda9",
+            "name": "Queens Central Library",
+            "kind": "library",
+            "lat": 40.70787,
+            "lon": -73.79468
+          },
+          {
+            "id": "lib:nyc:09152c07",
+            "name": "Queens Library for Teens",
+            "kind": "library",
+            "lat": 40.60239,
+            "lon": -73.75351
+          },
+          {
+            "id": "lib:nyc:5d1c82dd",
+            "name": "Queens Village",
+            "kind": "library",
+            "lat": 40.71989,
+            "lon": -73.73905
+          },
+          {
+            "id": "lib:nyc:f8431883",
+            "name": "Queensboro Hill",
+            "kind": "library",
+            "lat": 40.74293,
+            "lon": -73.82517
+          },
+          {
+            "id": "lib:nyc:4701dc72",
+            "name": "Queensbridge <br> Now a Family Literacy Center",
+            "kind": "library",
+            "lat": 40.75507,
+            "lon": -73.94424
+          },
+          {
+            "id": "lib:nyc:41ae9216",
+            "name": "Ravenswood <br> Now a Family Literacy Center",
+            "kind": "library",
+            "lat": 40.76068,
+            "lon": -73.9364
+          },
+          {
+            "id": "lib:nyc:aa88b54f",
+            "name": "Rego Park",
+            "kind": "library",
+            "lat": 40.72732,
+            "lon": -73.8645
+          },
+          {
+            "id": "lib:nyc:117a4442",
+            "name": "Richmond Hill",
+            "kind": "library",
+            "lat": 40.7008,
+            "lon": -73.83164
+          },
+          {
+            "id": "lib:nyc:1ee81c32",
+            "name": "Ridgewood",
+            "kind": "library",
+            "lat": 40.70523,
+            "lon": -73.90259
+          },
+          {
+            "id": "lib:nyc:cbebc900",
+            "name": "Rochdale Village",
+            "kind": "library",
+            "lat": 40.67288,
+            "lon": -73.77059
+          },
+          {
+            "id": "lib:nyc:ee36cb70",
+            "name": "Rosedale",
+            "kind": "library",
+            "lat": 40.65996,
+            "lon": -73.73991
+          },
+          {
+            "id": "lib:nyc:89d536f6",
+            "name": "Seaside",
+            "kind": "library",
+            "lat": 40.5794,
+            "lon": -73.83775
+          },
+          {
+            "id": "lib:nyc:a48dd5a1",
+            "name": "South Hollis",
+            "kind": "library",
+            "lat": 40.707,
+            "lon": -73.7538
+          },
+          {
+            "id": "lib:nyc:9cc3b3e5",
+            "name": "South Jamaica",
+            "kind": "library",
+            "lat": 40.69561,
+            "lon": -73.79021
+          },
+          {
+            "id": "lib:nyc:e0d348b0",
+            "name": "South Ozone Park",
+            "kind": "library",
+            "lat": 40.67478,
+            "lon": -73.80926
+          },
+          {
+            "id": "lib:nyc:00824f3b",
+            "name": "St.Albans",
+            "kind": "library",
+            "lat": 40.6925,
+            "lon": -73.76007
+          },
+          {
+            "id": "lib:nyc:46781373",
+            "name": "Steinway",
+            "kind": "library",
+            "lat": 40.77683,
+            "lon": -73.90946
+          },
+          {
+            "id": "lib:nyc:332174de",
+            "name": "Sunnyside",
+            "kind": "library",
+            "lat": 40.74085,
+            "lon": -73.92167
+          },
+          {
+            "id": "lib:nyc:3123a40d",
+            "name": "Whitestone",
+            "kind": "library",
+            "lat": 40.78854,
+            "lon": -73.8107
+          },
+          {
+            "id": "lib:nyc:ba2ae03b",
+            "name": "Windsor Park",
+            "kind": "library",
+            "lat": 40.7345,
+            "lon": -73.75562
+          },
+          {
+            "id": "lib:nyc:3b8ef8b4",
+            "name": "Woodhaven",
+            "kind": "library",
+            "lat": 40.69453,
+            "lon": -73.86146
+          },
+          {
+            "id": "lib:nyc:3fc85ede",
+            "name": "Woodside",
+            "kind": "library",
+            "lat": 40.74534,
+            "lon": -73.90979
+          }
+        ],
+        "followUps": [
+          "How many Brooklyn Public Library locations are on the map?",
+          "Which Queens ZIP codes have high educational need?",
+          "Which high-need ZIP codes in Queens have no library within 1 mile?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_01Dz3QVW4b7s7iEaX2kyHj1F",
+            "input": {
+              "kind": "library",
+              "librarySystem": "QPL",
+              "limit": 100
+            },
+            "ok": true,
+            "matchCount": 65,
+            "ms": 1
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 14814,
+          "outputTokens": 516,
+          "cacheWriteTokens": 4064,
+          "cacheReadTokens": 4064
+        },
+        "costUsd": 0.002288,
+        "latencyMs": 3472,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G68",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_places; states the count)"
+      }
+    },
+    {
+      "run": 2,
+      "question": {
+        "id": "G67",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "How many NYC schools offer a Haitian Creole bilingual program?",
+        "interpretation": "Count of school-kind places whose current (2025-26) DOE bilingual program list includes Haitian Creole.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "school",
+            "bilingualLanguage": "Haitian Creole",
+            "limit": 50
+          }
+        },
+        "answer": {
+          "type": "count"
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "How many NYC schools offer a Haitian Creole bilingual program?",
+        "metro": "nyc",
+        "answer": "One NYC school offers a Haitian Creole bilingual program: Clara Barton High School at 901 Classon Avenue in Brooklyn (ZIP 11225). Its program is listed as Transitional Bilingual Education in Haitian Creole, and it also lists a Haitian Creole and Russian dual language program. This comes from the current DOE bilingual program list, so a school not on that list may still offer something not shown here.",
+        "interpretation": "Read \"Haitian Creole bilingual program\" as a school listing Haitian Creole in its bilingual or dual-language programs on the current DOE list.",
+        "assumptions": [
+          "Schools are from the NYC 2018–19 School Report Card dataset (mostly high schools), with graduation and attendance rates.",
+          "Bilingual program offerings are from the current (2025-26) DOE bilingual program list; a school not on it has no bilingual program listed there, which may differ from what it actually offers."
+        ],
+        "citations": [
+          {
+            "id": "sch:nyc:9146fa66",
+            "label": "Clara Barton High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          },
+          {
+            "id": "nyc-bilingual-programs",
+            "name": "NYC DOE InfoHub, Bilingual Program List",
+            "url": "https://infohub.nyced.org/in-our-schools/programs/english-language-learners-programs-and-services",
+            "usedFor": "Current (2025-26) bilingual/dual-language program offerings by school"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": null,
+          "layers": {
+            "libraries": false,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "sch:nyc:9146fa66"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "sch:nyc:9146fa66",
+            "name": "Clara Barton High School",
+            "kind": "school",
+            "lat": 40.6698,
+            "lon": -73.96069
+          }
+        ],
+        "followUps": [
+          "Which schools offer Spanish bilingual programs?",
+          "Which ZIPs have the highest need for educational support?",
+          "Which libraries are closest to Clara Barton High School?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_011fXc4o8inXnmGKuT2PWJLQ",
+            "input": {
+              "kind": "school",
+              "bilingualLanguage": "Haitian Creole",
+              "limit": 100
+            },
+            "ok": true,
+            "matchCount": 1,
+            "ms": 0
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 5170,
+          "outputTokens": 527,
+          "cacheWriteTokens": 4064,
+          "cacheReadTokens": 4064
+        },
+        "costUsd": 0.001329,
+        "latencyMs": 3845,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G67",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_places; states the count)"
+      }
+    },
+    {
+      "run": 2,
+      "question": {
+        "id": "G68",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "How many libraries are in the Queens Public Library system?",
+        "interpretation": "Count of library-kind places with librarySystem QPL (a system total, not a borough filter, though QPL happens to be entirely within Queens).",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "library",
+            "librarySystem": "QPL",
+            "limit": 100
+          }
+        },
+        "answer": {
+          "type": "count"
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "How many libraries are in the Queens Public Library system?",
+        "metro": "nyc",
+        "answer": "The Queens Public Library system has 65 library locations on the map. Some of these are temporary locations, closed for renovations, or converted to family literacy centers, such as Ozone Park (closed for renovations) and Queensbridge (now a Family Literacy Center).",
+        "interpretation": "Read \"Queens Public Library system\" as the library locations tagged QPL in the map data, counting all of them including temporary or closed sites.",
+        "assumptions": [
+          "Libraries are public library locations from county and city GIS data (NYC Open Data); tutoring centers and school libraries are not included."
+        ],
+        "citations": [
+          {
+            "id": "lib:nyc:e8a12b77",
+            "label": "Ozone Park <br> (Closed for renovations), Ozone Park (library)",
+            "sourceId": "nyc-libraries"
+          },
+          {
+            "id": "lib:nyc:4701dc72",
+            "label": "Queensbridge <br> Now a Family Literacy Center, LIC (library)",
+            "sourceId": "nyc-libraries"
+          },
+          {
+            "id": "lib:nyc:1135bda9",
+            "label": "Queens Central Library, Jamaica (library)",
+            "sourceId": "nyc-libraries"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": null,
+          "layers": {
+            "libraries": true,
+            "schools": false
+          },
+          "focusPlaceIds": [
+            "lib:nyc:78b80612",
+            "lib:nyc:6abd7e42",
+            "lib:nyc:9f698942",
+            "lib:nyc:50590edb",
+            "lib:nyc:0302d04e",
+            "lib:nyc:c7e6b744",
+            "lib:nyc:7764e922",
+            "lib:nyc:31b5f7bd",
+            "lib:nyc:31e8266f",
+            "lib:nyc:2ee8aea1",
+            "lib:nyc:b6d424dc",
+            "lib:nyc:92039979",
+            "lib:nyc:754e06e9",
+            "lib:nyc:00a245f4",
+            "lib:nyc:40bf5f0a",
+            "lib:nyc:6aabf4d7",
+            "lib:nyc:c47180ae",
+            "lib:nyc:261f9dd3",
+            "lib:nyc:b3a4e027",
+            "lib:nyc:d5af9737",
+            "lib:nyc:f2b2fe71",
+            "lib:nyc:c5b7e73b",
+            "lib:nyc:ed1558ee",
+            "lib:nyc:6893da0e",
+            "lib:nyc:537713dc",
+            "lib:nyc:086a714c",
+            "lib:nyc:362dd849",
+            "lib:nyc:69a1ca28",
+            "lib:nyc:186b5c06",
+            "lib:nyc:ec5f51cf",
+            "lib:nyc:3531678f",
+            "lib:nyc:001d30d1",
+            "lib:nyc:c08b6a39",
+            "lib:nyc:7da32f74",
+            "lib:nyc:5ef448ae",
+            "lib:nyc:f2defc76",
+            "lib:nyc:19bc206e",
+            "lib:nyc:8f304822",
+            "lib:nyc:b74dc38d",
+            "lib:nyc:e8a12b77",
+            "lib:nyc:837a6ad2",
+            "lib:nyc:738733ee",
+            "lib:nyc:0ecab48a",
+            "lib:nyc:1135bda9",
+            "lib:nyc:09152c07",
+            "lib:nyc:5d1c82dd",
+            "lib:nyc:f8431883",
+            "lib:nyc:4701dc72",
+            "lib:nyc:41ae9216",
+            "lib:nyc:aa88b54f",
+            "lib:nyc:117a4442",
+            "lib:nyc:1ee81c32",
+            "lib:nyc:cbebc900",
+            "lib:nyc:ee36cb70",
+            "lib:nyc:89d536f6",
+            "lib:nyc:a48dd5a1",
+            "lib:nyc:9cc3b3e5",
+            "lib:nyc:e0d348b0",
+            "lib:nyc:00824f3b",
+            "lib:nyc:46781373",
+            "lib:nyc:332174de",
+            "lib:nyc:3123a40d",
+            "lib:nyc:ba2ae03b",
+            "lib:nyc:3b8ef8b4",
+            "lib:nyc:3fc85ede"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "lib:nyc:78b80612",
+            "name": "Arverne",
+            "kind": "library",
+            "lat": 40.59315,
+            "lon": -73.78404
+          },
+          {
+            "id": "lib:nyc:6abd7e42",
+            "name": "Astoria",
+            "kind": "library",
+            "lat": 40.77238,
+            "lon": -73.92874
+          },
+          {
+            "id": "lib:nyc:9f698942",
+            "name": "Auburndale",
+            "kind": "library",
+            "lat": 40.77375,
+            "lon": -73.79634
+          },
+          {
+            "id": "lib:nyc:50590edb",
+            "name": "Baisley Park",
+            "kind": "library",
+            "lat": 40.68031,
+            "lon": -73.79168
+          },
+          {
+            "id": "lib:nyc:0302d04e",
+            "name": "Bay Terrace",
+            "kind": "library",
+            "lat": 40.78252,
+            "lon": -73.77701
+          },
+          {
+            "id": "lib:nyc:c7e6b744",
+            "name": "Bayside",
+            "kind": "library",
+            "lat": 40.76013,
+            "lon": -73.76836
+          },
+          {
+            "id": "lib:nyc:7764e922",
+            "name": "Bellerose",
+            "kind": "library",
+            "lat": 40.73516,
+            "lon": -73.7171
+          },
+          {
+            "id": "lib:nyc:31b5f7bd",
+            "name": "Briarwood",
+            "kind": "library",
+            "lat": 40.71003,
+            "lon": -73.81945
+          },
+          {
+            "id": "lib:nyc:31e8266f",
+            "name": "Broad Channel",
+            "kind": "library",
+            "lat": 40.60073,
+            "lon": -73.82005
+          },
+          {
+            "id": "lib:nyc:2ee8aea1",
+            "name": "Broadway",
+            "kind": "library",
+            "lat": 40.75853,
+            "lon": -73.91862
+          },
+          {
+            "id": "lib:nyc:b6d424dc",
+            "name": "Cambria Heights",
+            "kind": "library",
+            "lat": 40.69572,
+            "lon": -73.74116
+          },
+          {
+            "id": "lib:nyc:92039979",
+            "name": "Corona",
+            "kind": "library",
+            "lat": 40.75089,
+            "lon": -73.86198
+          },
+          {
+            "id": "lib:nyc:754e06e9",
+            "name": "Court Square",
+            "kind": "library",
+            "lat": 40.7469,
+            "lon": -73.94442
+          },
+          {
+            "id": "lib:nyc:00a245f4",
+            "name": "Douglaston/Little Neck",
+            "kind": "library",
+            "lat": 40.76823,
+            "lon": -73.73823
+          },
+          {
+            "id": "lib:nyc:40bf5f0a",
+            "name": "East Elmhurst",
+            "kind": "library",
+            "lat": 40.76242,
+            "lon": -73.87387
+          },
+          {
+            "id": "lib:nyc:6aabf4d7",
+            "name": "East Flushing",
+            "kind": "library",
+            "lat": 40.75755,
+            "lon": -73.7843
+          },
+          {
+            "id": "lib:nyc:c47180ae",
+            "name": "Elmhurst <br> (Temporary location due to renovations)",
+            "kind": "library",
+            "lat": 40.7383,
+            "lon": -73.87797
+          },
+          {
+            "id": "lib:nyc:261f9dd3",
+            "name": "Far Rockaway",
+            "kind": "library",
+            "lat": 40.60431,
+            "lon": -73.75248
+          },
+          {
+            "id": "lib:nyc:b3a4e027",
+            "name": "Flushing",
+            "kind": "library",
+            "lat": 40.75777,
+            "lon": -73.82888
+          },
+          {
+            "id": "lib:nyc:d5af9737",
+            "name": "Forest Hills",
+            "kind": "library",
+            "lat": 40.72215,
+            "lon": -73.84301
+          },
+          {
+            "id": "lib:nyc:f2b2fe71",
+            "name": "Fresh Meadows",
+            "kind": "library",
+            "lat": 40.74158,
+            "lon": -73.78228
+          },
+          {
+            "id": "lib:nyc:c5b7e73b",
+            "name": "Glen Oaks",
+            "kind": "library",
+            "lat": 40.74517,
+            "lon": -73.71485
+          },
+          {
+            "id": "lib:nyc:ed1558ee",
+            "name": "Glendale",
+            "kind": "library",
+            "lat": 40.70259,
+            "lon": -73.87574
+          },
+          {
+            "id": "lib:nyc:6893da0e",
+            "name": "Hillcrest",
+            "kind": "library",
+            "lat": 40.72925,
+            "lon": -73.78192
+          },
+          {
+            "id": "lib:nyc:537713dc",
+            "name": "Hollis",
+            "kind": "library",
+            "lat": 40.72017,
+            "lon": -73.76232
+          },
+          {
+            "id": "lib:nyc:086a714c",
+            "name": "Howard Beach",
+            "kind": "library",
+            "lat": 40.66381,
+            "lon": -73.8418
+          },
+          {
+            "id": "lib:nyc:362dd849",
+            "name": "Jackson Heights",
+            "kind": "library",
+            "lat": 40.7502,
+            "lon": -73.88507
+          },
+          {
+            "id": "lib:nyc:69a1ca28",
+            "name": "Kew Gardens Hills <br> (Temporary location)",
+            "kind": "library",
+            "lat": 40.72694,
+            "lon": -73.82227
+          },
+          {
+            "id": "lib:nyc:186b5c06",
+            "name": "Langston Hughes",
+            "kind": "library",
+            "lat": 40.75758,
+            "lon": -73.8682
+          },
+          {
+            "id": "lib:nyc:ec5f51cf",
+            "name": "Laurelton",
+            "kind": "library",
+            "lat": 40.67695,
+            "lon": -73.74567
+          },
+          {
+            "id": "lib:nyc:3531678f",
+            "name": "Lefferts",
+            "kind": "library",
+            "lat": 40.68691,
+            "lon": -73.82483
+          },
+          {
+            "id": "lib:nyc:001d30d1",
+            "name": "Lefrak City",
+            "kind": "library",
+            "lat": 40.73743,
+            "lon": -73.86166
+          },
+          {
+            "id": "lib:nyc:c08b6a39",
+            "name": "Long Island City",
+            "kind": "library",
+            "lat": 40.7578,
+            "lon": -73.93931
+          },
+          {
+            "id": "lib:nyc:7da32f74",
+            "name": "Maspeth",
+            "kind": "library",
+            "lat": 40.727,
+            "lon": -73.8931
+          },
+          {
+            "id": "lib:nyc:5ef448ae",
+            "name": "McGoldrick",
+            "kind": "library",
+            "lat": 40.76375,
+            "lon": -73.80983
+          },
+          {
+            "id": "lib:nyc:f2defc76",
+            "name": "Middle Village",
+            "kind": "library",
+            "lat": 40.71293,
+            "lon": -73.88086
+          },
+          {
+            "id": "lib:nyc:19bc206e",
+            "name": "Mitchell-Linden",
+            "kind": "library",
+            "lat": 40.76914,
+            "lon": -73.82694
+          },
+          {
+            "id": "lib:nyc:8f304822",
+            "name": "North Forest Park",
+            "kind": "library",
+            "lat": 40.71116,
+            "lon": -73.85367
+          },
+          {
+            "id": "lib:nyc:b74dc38d",
+            "name": "North Hills",
+            "kind": "library",
+            "lat": 40.75925,
+            "lon": -73.73184
+          },
+          {
+            "id": "lib:nyc:e8a12b77",
+            "name": "Ozone Park <br> (Closed for renovations)",
+            "kind": "library",
+            "lat": 40.68087,
+            "lon": -73.84649
+          },
+          {
+            "id": "lib:nyc:837a6ad2",
+            "name": "Peninsula",
+            "kind": "library",
+            "lat": 40.58586,
+            "lon": -73.81607
+          },
+          {
+            "id": "lib:nyc:738733ee",
+            "name": "Pomonok",
+            "kind": "library",
+            "lat": 40.73293,
+            "lon": -73.81009
+          },
+          {
+            "id": "lib:nyc:0ecab48a",
+            "name": "Poppenhusen",
+            "kind": "library",
+            "lat": 40.78621,
+            "lon": -73.84602
+          },
+          {
+            "id": "lib:nyc:1135bda9",
+            "name": "Queens Central Library",
+            "kind": "library",
+            "lat": 40.70787,
+            "lon": -73.79468
+          },
+          {
+            "id": "lib:nyc:09152c07",
+            "name": "Queens Library for Teens",
+            "kind": "library",
+            "lat": 40.60239,
+            "lon": -73.75351
+          },
+          {
+            "id": "lib:nyc:5d1c82dd",
+            "name": "Queens Village",
+            "kind": "library",
+            "lat": 40.71989,
+            "lon": -73.73905
+          },
+          {
+            "id": "lib:nyc:f8431883",
+            "name": "Queensboro Hill",
+            "kind": "library",
+            "lat": 40.74293,
+            "lon": -73.82517
+          },
+          {
+            "id": "lib:nyc:4701dc72",
+            "name": "Queensbridge <br> Now a Family Literacy Center",
+            "kind": "library",
+            "lat": 40.75507,
+            "lon": -73.94424
+          },
+          {
+            "id": "lib:nyc:41ae9216",
+            "name": "Ravenswood <br> Now a Family Literacy Center",
+            "kind": "library",
+            "lat": 40.76068,
+            "lon": -73.9364
+          },
+          {
+            "id": "lib:nyc:aa88b54f",
+            "name": "Rego Park",
+            "kind": "library",
+            "lat": 40.72732,
+            "lon": -73.8645
+          },
+          {
+            "id": "lib:nyc:117a4442",
+            "name": "Richmond Hill",
+            "kind": "library",
+            "lat": 40.7008,
+            "lon": -73.83164
+          },
+          {
+            "id": "lib:nyc:1ee81c32",
+            "name": "Ridgewood",
+            "kind": "library",
+            "lat": 40.70523,
+            "lon": -73.90259
+          },
+          {
+            "id": "lib:nyc:cbebc900",
+            "name": "Rochdale Village",
+            "kind": "library",
+            "lat": 40.67288,
+            "lon": -73.77059
+          },
+          {
+            "id": "lib:nyc:ee36cb70",
+            "name": "Rosedale",
+            "kind": "library",
+            "lat": 40.65996,
+            "lon": -73.73991
+          },
+          {
+            "id": "lib:nyc:89d536f6",
+            "name": "Seaside",
+            "kind": "library",
+            "lat": 40.5794,
+            "lon": -73.83775
+          },
+          {
+            "id": "lib:nyc:a48dd5a1",
+            "name": "South Hollis",
+            "kind": "library",
+            "lat": 40.707,
+            "lon": -73.7538
+          },
+          {
+            "id": "lib:nyc:9cc3b3e5",
+            "name": "South Jamaica",
+            "kind": "library",
+            "lat": 40.69561,
+            "lon": -73.79021
+          },
+          {
+            "id": "lib:nyc:e0d348b0",
+            "name": "South Ozone Park",
+            "kind": "library",
+            "lat": 40.67478,
+            "lon": -73.80926
+          },
+          {
+            "id": "lib:nyc:00824f3b",
+            "name": "St.Albans",
+            "kind": "library",
+            "lat": 40.6925,
+            "lon": -73.76007
+          },
+          {
+            "id": "lib:nyc:46781373",
+            "name": "Steinway",
+            "kind": "library",
+            "lat": 40.77683,
+            "lon": -73.90946
+          },
+          {
+            "id": "lib:nyc:332174de",
+            "name": "Sunnyside",
+            "kind": "library",
+            "lat": 40.74085,
+            "lon": -73.92167
+          },
+          {
+            "id": "lib:nyc:3123a40d",
+            "name": "Whitestone",
+            "kind": "library",
+            "lat": 40.78854,
+            "lon": -73.8107
+          },
+          {
+            "id": "lib:nyc:ba2ae03b",
+            "name": "Windsor Park",
+            "kind": "library",
+            "lat": 40.7345,
+            "lon": -73.75562
+          },
+          {
+            "id": "lib:nyc:3b8ef8b4",
+            "name": "Woodhaven",
+            "kind": "library",
+            "lat": 40.69453,
+            "lon": -73.86146
+          },
+          {
+            "id": "lib:nyc:3fc85ede",
+            "name": "Woodside",
+            "kind": "library",
+            "lat": 40.74534,
+            "lon": -73.90979
+          }
+        ],
+        "followUps": [
+          "How many Queens Public Library branches are in the high-need ZIP codes?",
+          "Which ZIP codes in Queens have no library within 1 mile?",
+          "How many libraries are in the Brooklyn Public Library system?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_01HAsJzxYKYLNtQ79LwTk9ab",
+            "input": {
+              "kind": "library",
+              "librarySystem": "QPL",
+              "limit": 100
+            },
+            "ok": true,
+            "matchCount": 65,
+            "ms": 27
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 14814,
+          "outputTokens": 501,
+          "cacheWriteTokens": 4064,
+          "cacheReadTokens": 4064
+        },
+        "costUsd": 0.002281,
+        "latencyMs": 3485,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G68",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_places; states the count)"
+      }
+    },
+    {
+      "run": 3,
+      "question": {
+        "id": "G67",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "How many NYC schools offer a Haitian Creole bilingual program?",
+        "interpretation": "Count of school-kind places whose current (2025-26) DOE bilingual program list includes Haitian Creole.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "school",
+            "bilingualLanguage": "Haitian Creole",
+            "limit": 50
+          }
+        },
+        "answer": {
+          "type": "count"
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "How many NYC schools offer a Haitian Creole bilingual program?",
+        "metro": "nyc",
+        "answer": "One NYC school offers a Haitian Creole bilingual program: Clara Barton High School at 901 Classon Avenue in Brooklyn (ZIP 11225). Its program is Transitional Bilingual Education in Haitian Creole, and it also runs a Haitian Creole dual-language program. This comes from the current DOE bilingual program list, so a school not on that list may still offer support that isn't recorded here.",
+        "interpretation": "Read \"Haitian Creole bilingual program\" as a school with Haitian Creole listed in its bilingual programs on the DOE list.",
+        "assumptions": [
+          "Schools are from the NYC 2018–19 School Report Card dataset (mostly high schools), with graduation and attendance rates.",
+          "Bilingual program offerings are from the current (2025-26) DOE bilingual program list; a school not on it has no bilingual program listed there, which may differ from what it actually offers."
+        ],
+        "citations": [
+          {
+            "id": "sch:nyc:9146fa66",
+            "label": "Clara Barton High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          },
+          {
+            "id": "nyc-bilingual-programs",
+            "name": "NYC DOE InfoHub, Bilingual Program List",
+            "url": "https://infohub.nyced.org/in-our-schools/programs/english-language-learners-programs-and-services",
+            "usedFor": "Current (2025-26) bilingual/dual-language program offerings by school"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": null,
+          "layers": {
+            "libraries": false,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "sch:nyc:9146fa66"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "sch:nyc:9146fa66",
+            "name": "Clara Barton High School",
+            "kind": "school",
+            "lat": 40.6698,
+            "lon": -73.96069
+          }
+        ],
+        "followUps": [
+          "Which NYC schools offer Spanish bilingual programs?",
+          "Which ZIP codes have high educational need but no school within 1 mile?",
+          "Which schools offer any bilingual program?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_015ddAP1uAubgWhKGGiYSKtP",
+            "input": {
+              "kind": "school",
+              "bilingualLanguage": "Haitian Creole",
+              "limit": 100
+            },
+            "ok": true,
+            "matchCount": 1,
+            "ms": 0
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 5170,
+          "outputTokens": 524,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8128
+        },
+        "costUsd": 0.00086,
+        "latencyMs": 2803,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G67",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_places; states the count)"
+      }
+    },
+    {
+      "run": 3,
+      "question": {
+        "id": "G68",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "How many libraries are in the Queens Public Library system?",
+        "interpretation": "Count of library-kind places with librarySystem QPL (a system total, not a borough filter, though QPL happens to be entirely within Queens).",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "library",
+            "librarySystem": "QPL",
+            "limit": 100
+          }
+        },
+        "answer": {
+          "type": "count"
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "How many libraries are in the Queens Public Library system?",
+        "metro": "nyc",
+        "answer": "There are 65 Queens Public Library locations on the map. This includes branches that are temporarily relocated, closed for renovations, or converted to family literacy centers, such as Ozone Park and Queens Library for Teens.",
+        "interpretation": "Read \"Queens Public Library system\" as all library locations in the QPL system within the map (Queens, plus its Manhattan/Bronx/Staten Island-area branches recorded under QPL, if any).",
+        "assumptions": [
+          "Libraries are public library locations from county and city GIS data (NYC Open Data); tutoring centers and school libraries are not included."
+        ],
+        "citations": [
+          {
+            "id": "lib:nyc:1135bda9",
+            "label": "Queens Central Library, Jamaica (library)",
+            "sourceId": "nyc-libraries"
+          },
+          {
+            "id": "lib:nyc:09152c07",
+            "label": "Queens Library for Teens, Far Rockaway (library)",
+            "sourceId": "nyc-libraries"
+          },
+          {
+            "id": "lib:nyc:e8a12b77",
+            "label": "Ozone Park <br> (Closed for renovations), Ozone Park (library)",
+            "sourceId": "nyc-libraries"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": null,
+          "layers": {
+            "libraries": true,
+            "schools": false
+          },
+          "focusPlaceIds": [
+            "lib:nyc:78b80612",
+            "lib:nyc:6abd7e42",
+            "lib:nyc:9f698942",
+            "lib:nyc:50590edb",
+            "lib:nyc:0302d04e",
+            "lib:nyc:c7e6b744",
+            "lib:nyc:7764e922",
+            "lib:nyc:31b5f7bd",
+            "lib:nyc:31e8266f",
+            "lib:nyc:2ee8aea1",
+            "lib:nyc:b6d424dc",
+            "lib:nyc:92039979",
+            "lib:nyc:754e06e9",
+            "lib:nyc:00a245f4",
+            "lib:nyc:40bf5f0a",
+            "lib:nyc:6aabf4d7",
+            "lib:nyc:c47180ae",
+            "lib:nyc:261f9dd3",
+            "lib:nyc:b3a4e027",
+            "lib:nyc:d5af9737",
+            "lib:nyc:f2b2fe71",
+            "lib:nyc:c5b7e73b",
+            "lib:nyc:ed1558ee",
+            "lib:nyc:6893da0e",
+            "lib:nyc:537713dc",
+            "lib:nyc:086a714c",
+            "lib:nyc:362dd849",
+            "lib:nyc:69a1ca28",
+            "lib:nyc:186b5c06",
+            "lib:nyc:ec5f51cf",
+            "lib:nyc:3531678f",
+            "lib:nyc:001d30d1",
+            "lib:nyc:c08b6a39",
+            "lib:nyc:7da32f74",
+            "lib:nyc:5ef448ae",
+            "lib:nyc:f2defc76",
+            "lib:nyc:19bc206e",
+            "lib:nyc:8f304822",
+            "lib:nyc:b74dc38d",
+            "lib:nyc:e8a12b77",
+            "lib:nyc:837a6ad2",
+            "lib:nyc:738733ee",
+            "lib:nyc:0ecab48a",
+            "lib:nyc:1135bda9",
+            "lib:nyc:09152c07",
+            "lib:nyc:5d1c82dd",
+            "lib:nyc:f8431883",
+            "lib:nyc:4701dc72",
+            "lib:nyc:41ae9216",
+            "lib:nyc:aa88b54f",
+            "lib:nyc:117a4442",
+            "lib:nyc:1ee81c32",
+            "lib:nyc:cbebc900",
+            "lib:nyc:ee36cb70",
+            "lib:nyc:89d536f6",
+            "lib:nyc:a48dd5a1",
+            "lib:nyc:9cc3b3e5",
+            "lib:nyc:e0d348b0",
+            "lib:nyc:00824f3b",
+            "lib:nyc:46781373",
+            "lib:nyc:332174de",
+            "lib:nyc:3123a40d",
+            "lib:nyc:ba2ae03b",
+            "lib:nyc:3b8ef8b4",
+            "lib:nyc:3fc85ede"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "lib:nyc:78b80612",
+            "name": "Arverne",
+            "kind": "library",
+            "lat": 40.59315,
+            "lon": -73.78404
+          },
+          {
+            "id": "lib:nyc:6abd7e42",
+            "name": "Astoria",
+            "kind": "library",
+            "lat": 40.77238,
+            "lon": -73.92874
+          },
+          {
+            "id": "lib:nyc:9f698942",
+            "name": "Auburndale",
+            "kind": "library",
+            "lat": 40.77375,
+            "lon": -73.79634
+          },
+          {
+            "id": "lib:nyc:50590edb",
+            "name": "Baisley Park",
+            "kind": "library",
+            "lat": 40.68031,
+            "lon": -73.79168
+          },
+          {
+            "id": "lib:nyc:0302d04e",
+            "name": "Bay Terrace",
+            "kind": "library",
+            "lat": 40.78252,
+            "lon": -73.77701
+          },
+          {
+            "id": "lib:nyc:c7e6b744",
+            "name": "Bayside",
+            "kind": "library",
+            "lat": 40.76013,
+            "lon": -73.76836
+          },
+          {
+            "id": "lib:nyc:7764e922",
+            "name": "Bellerose",
+            "kind": "library",
+            "lat": 40.73516,
+            "lon": -73.7171
+          },
+          {
+            "id": "lib:nyc:31b5f7bd",
+            "name": "Briarwood",
+            "kind": "library",
+            "lat": 40.71003,
+            "lon": -73.81945
+          },
+          {
+            "id": "lib:nyc:31e8266f",
+            "name": "Broad Channel",
+            "kind": "library",
+            "lat": 40.60073,
+            "lon": -73.82005
+          },
+          {
+            "id": "lib:nyc:2ee8aea1",
+            "name": "Broadway",
+            "kind": "library",
+            "lat": 40.75853,
+            "lon": -73.91862
+          },
+          {
+            "id": "lib:nyc:b6d424dc",
+            "name": "Cambria Heights",
+            "kind": "library",
+            "lat": 40.69572,
+            "lon": -73.74116
+          },
+          {
+            "id": "lib:nyc:92039979",
+            "name": "Corona",
+            "kind": "library",
+            "lat": 40.75089,
+            "lon": -73.86198
+          },
+          {
+            "id": "lib:nyc:754e06e9",
+            "name": "Court Square",
+            "kind": "library",
+            "lat": 40.7469,
+            "lon": -73.94442
+          },
+          {
+            "id": "lib:nyc:00a245f4",
+            "name": "Douglaston/Little Neck",
+            "kind": "library",
+            "lat": 40.76823,
+            "lon": -73.73823
+          },
+          {
+            "id": "lib:nyc:40bf5f0a",
+            "name": "East Elmhurst",
+            "kind": "library",
+            "lat": 40.76242,
+            "lon": -73.87387
+          },
+          {
+            "id": "lib:nyc:6aabf4d7",
+            "name": "East Flushing",
+            "kind": "library",
+            "lat": 40.75755,
+            "lon": -73.7843
+          },
+          {
+            "id": "lib:nyc:c47180ae",
+            "name": "Elmhurst <br> (Temporary location due to renovations)",
+            "kind": "library",
+            "lat": 40.7383,
+            "lon": -73.87797
+          },
+          {
+            "id": "lib:nyc:261f9dd3",
+            "name": "Far Rockaway",
+            "kind": "library",
+            "lat": 40.60431,
+            "lon": -73.75248
+          },
+          {
+            "id": "lib:nyc:b3a4e027",
+            "name": "Flushing",
+            "kind": "library",
+            "lat": 40.75777,
+            "lon": -73.82888
+          },
+          {
+            "id": "lib:nyc:d5af9737",
+            "name": "Forest Hills",
+            "kind": "library",
+            "lat": 40.72215,
+            "lon": -73.84301
+          },
+          {
+            "id": "lib:nyc:f2b2fe71",
+            "name": "Fresh Meadows",
+            "kind": "library",
+            "lat": 40.74158,
+            "lon": -73.78228
+          },
+          {
+            "id": "lib:nyc:c5b7e73b",
+            "name": "Glen Oaks",
+            "kind": "library",
+            "lat": 40.74517,
+            "lon": -73.71485
+          },
+          {
+            "id": "lib:nyc:ed1558ee",
+            "name": "Glendale",
+            "kind": "library",
+            "lat": 40.70259,
+            "lon": -73.87574
+          },
+          {
+            "id": "lib:nyc:6893da0e",
+            "name": "Hillcrest",
+            "kind": "library",
+            "lat": 40.72925,
+            "lon": -73.78192
+          },
+          {
+            "id": "lib:nyc:537713dc",
+            "name": "Hollis",
+            "kind": "library",
+            "lat": 40.72017,
+            "lon": -73.76232
+          },
+          {
+            "id": "lib:nyc:086a714c",
+            "name": "Howard Beach",
+            "kind": "library",
+            "lat": 40.66381,
+            "lon": -73.8418
+          },
+          {
+            "id": "lib:nyc:362dd849",
+            "name": "Jackson Heights",
+            "kind": "library",
+            "lat": 40.7502,
+            "lon": -73.88507
+          },
+          {
+            "id": "lib:nyc:69a1ca28",
+            "name": "Kew Gardens Hills <br> (Temporary location)",
+            "kind": "library",
+            "lat": 40.72694,
+            "lon": -73.82227
+          },
+          {
+            "id": "lib:nyc:186b5c06",
+            "name": "Langston Hughes",
+            "kind": "library",
+            "lat": 40.75758,
+            "lon": -73.8682
+          },
+          {
+            "id": "lib:nyc:ec5f51cf",
+            "name": "Laurelton",
+            "kind": "library",
+            "lat": 40.67695,
+            "lon": -73.74567
+          },
+          {
+            "id": "lib:nyc:3531678f",
+            "name": "Lefferts",
+            "kind": "library",
+            "lat": 40.68691,
+            "lon": -73.82483
+          },
+          {
+            "id": "lib:nyc:001d30d1",
+            "name": "Lefrak City",
+            "kind": "library",
+            "lat": 40.73743,
+            "lon": -73.86166
+          },
+          {
+            "id": "lib:nyc:c08b6a39",
+            "name": "Long Island City",
+            "kind": "library",
+            "lat": 40.7578,
+            "lon": -73.93931
+          },
+          {
+            "id": "lib:nyc:7da32f74",
+            "name": "Maspeth",
+            "kind": "library",
+            "lat": 40.727,
+            "lon": -73.8931
+          },
+          {
+            "id": "lib:nyc:5ef448ae",
+            "name": "McGoldrick",
+            "kind": "library",
+            "lat": 40.76375,
+            "lon": -73.80983
+          },
+          {
+            "id": "lib:nyc:f2defc76",
+            "name": "Middle Village",
+            "kind": "library",
+            "lat": 40.71293,
+            "lon": -73.88086
+          },
+          {
+            "id": "lib:nyc:19bc206e",
+            "name": "Mitchell-Linden",
+            "kind": "library",
+            "lat": 40.76914,
+            "lon": -73.82694
+          },
+          {
+            "id": "lib:nyc:8f304822",
+            "name": "North Forest Park",
+            "kind": "library",
+            "lat": 40.71116,
+            "lon": -73.85367
+          },
+          {
+            "id": "lib:nyc:b74dc38d",
+            "name": "North Hills",
+            "kind": "library",
+            "lat": 40.75925,
+            "lon": -73.73184
+          },
+          {
+            "id": "lib:nyc:e8a12b77",
+            "name": "Ozone Park <br> (Closed for renovations)",
+            "kind": "library",
+            "lat": 40.68087,
+            "lon": -73.84649
+          },
+          {
+            "id": "lib:nyc:837a6ad2",
+            "name": "Peninsula",
+            "kind": "library",
+            "lat": 40.58586,
+            "lon": -73.81607
+          },
+          {
+            "id": "lib:nyc:738733ee",
+            "name": "Pomonok",
+            "kind": "library",
+            "lat": 40.73293,
+            "lon": -73.81009
+          },
+          {
+            "id": "lib:nyc:0ecab48a",
+            "name": "Poppenhusen",
+            "kind": "library",
+            "lat": 40.78621,
+            "lon": -73.84602
+          },
+          {
+            "id": "lib:nyc:1135bda9",
+            "name": "Queens Central Library",
+            "kind": "library",
+            "lat": 40.70787,
+            "lon": -73.79468
+          },
+          {
+            "id": "lib:nyc:09152c07",
+            "name": "Queens Library for Teens",
+            "kind": "library",
+            "lat": 40.60239,
+            "lon": -73.75351
+          },
+          {
+            "id": "lib:nyc:5d1c82dd",
+            "name": "Queens Village",
+            "kind": "library",
+            "lat": 40.71989,
+            "lon": -73.73905
+          },
+          {
+            "id": "lib:nyc:f8431883",
+            "name": "Queensboro Hill",
+            "kind": "library",
+            "lat": 40.74293,
+            "lon": -73.82517
+          },
+          {
+            "id": "lib:nyc:4701dc72",
+            "name": "Queensbridge <br> Now a Family Literacy Center",
+            "kind": "library",
+            "lat": 40.75507,
+            "lon": -73.94424
+          },
+          {
+            "id": "lib:nyc:41ae9216",
+            "name": "Ravenswood <br> Now a Family Literacy Center",
+            "kind": "library",
+            "lat": 40.76068,
+            "lon": -73.9364
+          },
+          {
+            "id": "lib:nyc:aa88b54f",
+            "name": "Rego Park",
+            "kind": "library",
+            "lat": 40.72732,
+            "lon": -73.8645
+          },
+          {
+            "id": "lib:nyc:117a4442",
+            "name": "Richmond Hill",
+            "kind": "library",
+            "lat": 40.7008,
+            "lon": -73.83164
+          },
+          {
+            "id": "lib:nyc:1ee81c32",
+            "name": "Ridgewood",
+            "kind": "library",
+            "lat": 40.70523,
+            "lon": -73.90259
+          },
+          {
+            "id": "lib:nyc:cbebc900",
+            "name": "Rochdale Village",
+            "kind": "library",
+            "lat": 40.67288,
+            "lon": -73.77059
+          },
+          {
+            "id": "lib:nyc:ee36cb70",
+            "name": "Rosedale",
+            "kind": "library",
+            "lat": 40.65996,
+            "lon": -73.73991
+          },
+          {
+            "id": "lib:nyc:89d536f6",
+            "name": "Seaside",
+            "kind": "library",
+            "lat": 40.5794,
+            "lon": -73.83775
+          },
+          {
+            "id": "lib:nyc:a48dd5a1",
+            "name": "South Hollis",
+            "kind": "library",
+            "lat": 40.707,
+            "lon": -73.7538
+          },
+          {
+            "id": "lib:nyc:9cc3b3e5",
+            "name": "South Jamaica",
+            "kind": "library",
+            "lat": 40.69561,
+            "lon": -73.79021
+          },
+          {
+            "id": "lib:nyc:e0d348b0",
+            "name": "South Ozone Park",
+            "kind": "library",
+            "lat": 40.67478,
+            "lon": -73.80926
+          },
+          {
+            "id": "lib:nyc:00824f3b",
+            "name": "St.Albans",
+            "kind": "library",
+            "lat": 40.6925,
+            "lon": -73.76007
+          },
+          {
+            "id": "lib:nyc:46781373",
+            "name": "Steinway",
+            "kind": "library",
+            "lat": 40.77683,
+            "lon": -73.90946
+          },
+          {
+            "id": "lib:nyc:332174de",
+            "name": "Sunnyside",
+            "kind": "library",
+            "lat": 40.74085,
+            "lon": -73.92167
+          },
+          {
+            "id": "lib:nyc:3123a40d",
+            "name": "Whitestone",
+            "kind": "library",
+            "lat": 40.78854,
+            "lon": -73.8107
+          },
+          {
+            "id": "lib:nyc:ba2ae03b",
+            "name": "Windsor Park",
+            "kind": "library",
+            "lat": 40.7345,
+            "lon": -73.75562
+          },
+          {
+            "id": "lib:nyc:3b8ef8b4",
+            "name": "Woodhaven",
+            "kind": "library",
+            "lat": 40.69453,
+            "lon": -73.86146
+          },
+          {
+            "id": "lib:nyc:3fc85ede",
+            "name": "Woodside",
+            "kind": "library",
+            "lat": 40.74534,
+            "lon": -73.90979
+          }
+        ],
+        "followUps": [
+          "Which Queens ZIP codes have high educational need?",
+          "How many libraries are in the Brooklyn Public Library system?",
+          "Which high-need ZIPs have no library within 1 mile?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_01KU19Mq2okBb6n9tQuTp7GL",
+            "input": {
+              "kind": "library",
+              "librarySystem": "QPL",
+              "limit": 100
+            },
+            "ok": true,
+            "matchCount": 65,
+            "ms": 0
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 14814,
+          "outputTokens": 499,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8128
+        },
+        "costUsd": 0.001812,
+        "latencyMs": 2957,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G68",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_places; states the count)"
+      }
+    }
+  ]
+}
