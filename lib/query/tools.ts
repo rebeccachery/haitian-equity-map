@@ -164,12 +164,14 @@ export const findPlacesInput = z.object({
     )
     .optional()
     .describe(
-      "School kind only (NYC): numeric filters on a school's attrs, e.g. graduation_rate_current >= 0.8. A school missing that attr is excluded. Rate fields are 0-1 (0.8 means 80%)."
+      "School kind only (NYC): numeric filters on a school's attrs, e.g. graduation_rate_current >= 0.8. A school missing that attr is excluded. Rate fields are 0-1 (0.8 means 80%). Prefer the \"_current\" graduation/attendance rate over the plain one, which is the old 2018-19 figure."
     ),
   sortBy: z
     .object({ metric: placeMetricEnum, order: z.enum(["asc", "desc"]).optional() })
     .optional()
-    .describe("School kind only (NYC): rank schools by a numeric attr instead of by name or distance. A school missing that attr is excluded."),
+    .describe(
+      "School kind only (NYC): rank schools by a numeric attr instead of by name or distance. A school missing that attr is excluded. Prefer the \"_current\" graduation/attendance rate over the plain one, which is the old 2018-19 figure."
+    ),
   offersBilingual: z
     .boolean()
     .optional()
