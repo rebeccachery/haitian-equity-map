@@ -1,0 +1,1513 @@
+{
+  "model": "claude-haiku-5-5",
+  "runs": 5,
+  "total": 10,
+  "costUsd": 0.013431,
+  "rows": [
+    {
+      "run": 1,
+      "question": {
+        "id": "G43",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "What's the Haitian ancestry share in 11249?",
+        "interpretation": "11249 is one of six ZIPs MODZCTA merges into another (see each zip's `label` on the NYC snapshot, e.g. \"11211, 11249\"); should resolve to 11211's haitianPopPct.",
+        "reference": {
+          "tool": "get_zip",
+          "input": {
+            "zcta": "11249"
+          }
+        },
+        "answer": {
+          "type": "value",
+          "field": "haitianPopPct",
+          "tolerance": 0.6
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "What's the Haitian ancestry share in 11249?",
+        "metro": "nyc",
+        "answer": "About 0% of residents in the 11249 area report Haitian ancestry: 15 of 65,511 people. The data does not list 11249 on its own. It is combined with 11211 (Williamsburg, Brooklyn) into one area, so this figure covers both ZIP codes together.",
+        "interpretation": "Read 11249 as the area the data groups with ZIP 11211, since the map has no separate record for 11249.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Library distances are straight-line miles from the nearest edge of each ZIP (a library inside the ZIP counts as 0 miles), not travel distance.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [
+          {
+            "id": "zip:11211",
+            "label": "ZIP 11211 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          }
+        ],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), speakers of French, Haitian Creole, or Cajun and how well they speak English (C16001), households without internet (B28002), adults 25+ without a high school diploma (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          },
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          },
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          },
+          {
+            "id": "nyc-ntas",
+            "name": "NYC Department of City Planning, 2020 Neighborhood Tabulation Areas (NTA)",
+            "url": "https://data.cityofnewyork.us/City-Government/2020-Neighborhood-Tabulation-Areas-NTAs-/9nt8-h7nd",
+            "usedFor": "Neighborhood name for each ZIP's anchor point"
+          }
+        ],
+        "map": {
+          "highlightZips": [
+            "11211"
+          ],
+          "needMode": "education",
+          "regions": null,
+          "layers": {
+            "libraries": true,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "lib:nyc:0e638e3d",
+            "lib:nyc:a91217f5",
+            "lib:nyc:b091e678",
+            "sch:nyc:06a36a9e",
+            "sch:nyc:4924b053",
+            "sch:nyc:8d4ac36c"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "lib:nyc:0e638e3d",
+            "name": "Williamsburgh",
+            "kind": "library",
+            "lat": 40.70693,
+            "lon": -73.95755
+          },
+          {
+            "id": "lib:nyc:a91217f5",
+            "name": "Leonard",
+            "kind": "library",
+            "lat": 40.71364,
+            "lon": -73.94794
+          },
+          {
+            "id": "lib:nyc:b091e678",
+            "name": "Greenpoint",
+            "kind": "library",
+            "lat": 40.72603,
+            "lon": -73.95069
+          },
+          {
+            "id": "sch:nyc:06a36a9e",
+            "name": "Williamsburg High School for Architecture and Design",
+            "kind": "school",
+            "lat": 40.71556,
+            "lon": -73.95481
+          },
+          {
+            "id": "sch:nyc:4924b053",
+            "name": "Williamsburg Preparatory School",
+            "kind": "school",
+            "lat": 40.71556,
+            "lon": -73.95481
+          },
+          {
+            "id": "sch:nyc:8d4ac36c",
+            "name": "Automotive High School",
+            "kind": "school",
+            "lat": 40.72145,
+            "lon": -73.95333
+          }
+        ],
+        "followUps": [
+          "Which ZIPs in Brooklyn have the highest share of residents with Haitian ancestry?",
+          "How many adults without a high school diploma live in 11211?",
+          "Which libraries are closest to 11211?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "get_zip",
+            "toolUseId": "toolu_01UcpL17CAvR7Lc83jB5C49b",
+            "input": {
+              "zcta": "11249"
+            },
+            "ok": true,
+            "ms": 0
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 6887,
+          "outputTokens": 806,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8284
+        },
+        "costUsd": 0.001175,
+        "latencyMs": 7631,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G43",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via get_zip; states the figure)"
+      }
+    },
+    {
+      "run": 1,
+      "question": {
+        "id": "G66",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "What's the Haitian ancestry share in 10020?",
+        "interpretation": "10020 (Rockefeller Center) is a real MODZCTA merge: NYC Health's crosswalk reports it under 10019, which get_zip should now resolve to.",
+        "reference": {
+          "tool": "get_zip",
+          "input": {
+            "zcta": "10020"
+          }
+        },
+        "answer": {
+          "type": "value",
+          "field": "haitianPopPct",
+          "tolerance": 0.6
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "What's the Haitian ancestry share in 10020?",
+        "metro": "nyc",
+        "answer": "About 0% of residents in ZIP 10020 (Manhattan) report Haitian ancestry: 83 of 42,766 residents, which rounds to 0%. The map does not list 10020 on its own. Its figures are combined with ZIP 10019 in one record (labeled \"10019, 10020\", Hell's Kitchen), so this is the combined figure for both ZIPs. That share is in the lowest third for education need.",
+        "interpretation": "Read the question as asking for the share of residents reporting Haitian ancestry in ZIP 10020, which the map reports together with ZIP 10019.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Library distances are straight-line miles from the nearest edge of each ZIP (a library inside the ZIP counts as 0 miles), not travel distance.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [
+          {
+            "id": "zip:10019",
+            "label": "ZIP 10019 (Manhattan)",
+            "sourceId": "census-acs5-2022"
+          }
+        ],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), speakers of French, Haitian Creole, or Cajun and how well they speak English (C16001), households without internet (B28002), adults 25+ without a high school diploma (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          },
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          },
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          },
+          {
+            "id": "nyc-ntas",
+            "name": "NYC Department of City Planning, 2020 Neighborhood Tabulation Areas (NTA)",
+            "url": "https://data.cityofnewyork.us/City-Government/2020-Neighborhood-Tabulation-Areas-NTAs-/9nt8-h7nd",
+            "usedFor": "Neighborhood name for each ZIP's anchor point"
+          }
+        ],
+        "map": null,
+        "focusPlaces": [],
+        "followUps": [
+          "Which ZIPs in Manhattan have the highest share of residents with Haitian ancestry?",
+          "Which ZIPs in the whole map have the highest educational need?",
+          "What libraries are near ZIP 10019?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "get_zip",
+            "toolUseId": "toolu_014MJAwEWekxXTkeZjkRWrgo",
+            "input": {
+              "zcta": "10020"
+            },
+            "ok": true,
+            "ms": 2001
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 6879,
+          "outputTokens": 672,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8284
+        },
+        "costUsd": 0.001107,
+        "latencyMs": 6929,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G66",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via get_zip; states the figure)"
+      }
+    },
+    {
+      "run": 2,
+      "question": {
+        "id": "G43",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "What's the Haitian ancestry share in 11249?",
+        "interpretation": "11249 is one of six ZIPs MODZCTA merges into another (see each zip's `label` on the NYC snapshot, e.g. \"11211, 11249\"); should resolve to 11211's haitianPopPct.",
+        "reference": {
+          "tool": "get_zip",
+          "input": {
+            "zcta": "11249"
+          }
+        },
+        "answer": {
+          "type": "value",
+          "field": "haitianPopPct",
+          "tolerance": 0.6
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "What's the Haitian ancestry share in 11249?",
+        "metro": "nyc",
+        "answer": "11249 is not listed as its own ZIP in the data. It is combined with 11211 (Williamsburg, Brooklyn) in one record, so the figure below covers both. About 0% of residents report Haitian ancestry: 15 of 65,511. That places the combined area in the medium educational-need tier.",
+        "interpretation": "Read 11249 as the ZIP asked about; the data reports it combined with 11211 in one record.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Library distances are straight-line miles from the nearest edge of each ZIP (a library inside the ZIP counts as 0 miles), not travel distance.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [
+          {
+            "id": "zip:11211",
+            "label": "ZIP 11211 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          }
+        ],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), speakers of French, Haitian Creole, or Cajun and how well they speak English (C16001), households without internet (B28002), adults 25+ without a high school diploma (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          },
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          },
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          },
+          {
+            "id": "nyc-ntas",
+            "name": "NYC Department of City Planning, 2020 Neighborhood Tabulation Areas (NTA)",
+            "url": "https://data.cityofnewyork.us/City-Government/2020-Neighborhood-Tabulation-Areas-NTAs-/9nt8-h7nd",
+            "usedFor": "Neighborhood name for each ZIP's anchor point"
+          }
+        ],
+        "map": {
+          "highlightZips": [
+            "11211"
+          ],
+          "needMode": "education",
+          "regions": null,
+          "layers": {
+            "libraries": false,
+            "schools": false
+          }
+        },
+        "focusPlaces": [],
+        "followUps": [
+          "Which ZIPs in Brooklyn have the highest share of residents with Haitian ancestry?",
+          "Which high-need ZIPs in Brooklyn have no library within 1 mile?",
+          "What is the share of adults without a high school diploma in Brooklyn overall?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "get_zip",
+            "toolUseId": "toolu_018yr5inxtFHXJGiBcdcMzzU",
+            "input": {
+              "zcta": "11249"
+            },
+            "ok": true,
+            "ms": 0
+          },
+          {
+            "tool": "find_zips",
+            "toolUseId": "toolu_01AWUE9q9PrHR4YhpisXHJZp",
+            "input": {
+              "zips": [
+                "11249"
+              ]
+            },
+            "ok": true,
+            "matchCount": 1,
+            "ms": 2
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 11807,
+          "outputTokens": 831,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 12426
+        },
+        "costUsd": 0.00172,
+        "latencyMs": 8260,
+        "modelTurns": 3
+      },
+      "score": {
+        "id": "G43",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via get_zip; states the figure)"
+      }
+    },
+    {
+      "run": 2,
+      "question": {
+        "id": "G66",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "What's the Haitian ancestry share in 10020?",
+        "interpretation": "10020 (Rockefeller Center) is a real MODZCTA merge: NYC Health's crosswalk reports it under 10019, which get_zip should now resolve to.",
+        "reference": {
+          "tool": "get_zip",
+          "input": {
+            "zcta": "10020"
+          }
+        },
+        "answer": {
+          "type": "value",
+          "field": "haitianPopPct",
+          "tolerance": 0.6
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "What's the Haitian ancestry share in 10020?",
+        "metro": "nyc",
+        "answer": "About 0% of residents in 10020 report Haitian ancestry: 83 of 42,766 people, which rounds to 0%. The map does not list 10020 on its own. It appears combined with 10019 in Hell's Kitchen, Manhattan, so these figures cover both ZIPs together.",
+        "interpretation": "Read 10020 as the ZIP record the map labels \"10019, 10020\", the only match for that code.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Library distances are straight-line miles from the nearest edge of each ZIP (a library inside the ZIP counts as 0 miles), not travel distance.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [
+          {
+            "id": "zip:10019",
+            "label": "ZIP 10019 (Manhattan)",
+            "sourceId": "census-acs5-2022"
+          }
+        ],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), speakers of French, Haitian Creole, or Cajun and how well they speak English (C16001), households without internet (B28002), adults 25+ without a high school diploma (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          },
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          },
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          },
+          {
+            "id": "nyc-ntas",
+            "name": "NYC Department of City Planning, 2020 Neighborhood Tabulation Areas (NTA)",
+            "url": "https://data.cityofnewyork.us/City-Government/2020-Neighborhood-Tabulation-Areas-NTAs-/9nt8-h7nd",
+            "usedFor": "Neighborhood name for each ZIP's anchor point"
+          }
+        ],
+        "map": {
+          "highlightZips": [
+            "10019"
+          ],
+          "needMode": "education",
+          "regions": null,
+          "layers": {
+            "libraries": false,
+            "schools": false
+          }
+        },
+        "focusPlaces": [],
+        "followUps": [
+          "Which ZIPs in Manhattan have the highest Haitian ancestry share?",
+          "Which ZIPs in NYC have the highest educational need?",
+          "Which libraries are closest to 10019?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "get_zip",
+            "toolUseId": "toolu_01EPadMbE2Gvec3p2cP99qcE",
+            "input": {
+              "zcta": "10020"
+            },
+            "ok": true,
+            "ms": 0
+          },
+          {
+            "tool": "find_zips",
+            "toolUseId": "toolu_01R9i3kbvriAkMsHERSaZHd9",
+            "input": {
+              "zips": [
+                "10020"
+              ],
+              "includeUnreliable": true
+            },
+            "ok": true,
+            "matchCount": 1,
+            "ms": 0
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 11842,
+          "outputTokens": 657,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 12426
+        },
+        "costUsd": 0.001637,
+        "latencyMs": 8249,
+        "modelTurns": 3
+      },
+      "score": {
+        "id": "G66",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via get_zip; states the figure)"
+      }
+    },
+    {
+      "run": 3,
+      "question": {
+        "id": "G43",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "What's the Haitian ancestry share in 11249?",
+        "interpretation": "11249 is one of six ZIPs MODZCTA merges into another (see each zip's `label` on the NYC snapshot, e.g. \"11211, 11249\"); should resolve to 11211's haitianPopPct.",
+        "reference": {
+          "tool": "get_zip",
+          "input": {
+            "zcta": "11249"
+          }
+        },
+        "answer": {
+          "type": "value",
+          "field": "haitianPopPct",
+          "tolerance": 0.6
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "What's the Haitian ancestry share in 11249?",
+        "metro": "nyc",
+        "answer": "About 0% of residents in 11249 report Haitian ancestry: 15 of 65,511 people in the combined area. The map lists 11249 together with 11211 (Williamsburg, Brooklyn) as one area, so this figure covers both ZIP codes rather than 11249 alone. Its educational need is medium, not high.",
+        "interpretation": "The 11249 lookup returned a record labeled \"11211, 11249\", so I reported the Haitian ancestry share for that combined area.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Library distances are straight-line miles from the nearest edge of each ZIP (a library inside the ZIP counts as 0 miles), not travel distance.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [
+          {
+            "id": "zip:11211",
+            "label": "ZIP 11211 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          }
+        ],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), speakers of French, Haitian Creole, or Cajun and how well they speak English (C16001), households without internet (B28002), adults 25+ without a high school diploma (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          },
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          },
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          },
+          {
+            "id": "nyc-ntas",
+            "name": "NYC Department of City Planning, 2020 Neighborhood Tabulation Areas (NTA)",
+            "url": "https://data.cityofnewyork.us/City-Government/2020-Neighborhood-Tabulation-Areas-NTAs-/9nt8-h7nd",
+            "usedFor": "Neighborhood name for each ZIP's anchor point"
+          }
+        ],
+        "map": null,
+        "focusPlaces": [],
+        "followUps": [
+          "Which ZIPs have the highest Haitian ancestry share?",
+          "How many adults without a high school diploma live in 11211?",
+          "Which libraries are closest to 11211?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "get_zip",
+            "toolUseId": "toolu_011vseNWZJNbzFQWjqRMXWFG",
+            "input": {
+              "zcta": "11249"
+            },
+            "ok": true,
+            "ms": 1
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 6887,
+          "outputTokens": 598,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8284
+        },
+        "costUsd": 0.001071,
+        "latencyMs": 5225,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G43",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via get_zip; states the figure)"
+      }
+    },
+    {
+      "run": 3,
+      "question": {
+        "id": "G66",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "What's the Haitian ancestry share in 10020?",
+        "interpretation": "10020 (Rockefeller Center) is a real MODZCTA merge: NYC Health's crosswalk reports it under 10019, which get_zip should now resolve to.",
+        "reference": {
+          "tool": "get_zip",
+          "input": {
+            "zcta": "10020"
+          }
+        },
+        "answer": {
+          "type": "value",
+          "field": "haitianPopPct",
+          "tolerance": 0.6
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "What's the Haitian ancestry share in 10020?",
+        "metro": "nyc",
+        "answer": "About 0.19% of residents in ZIP 10020 report Haitian ancestry: 83 of 42,766 people. The map has no separate record for 10020. It is combined with 10019 (Hell's Kitchen, Manhattan), so these figures cover both ZIPs together. That share falls in the low tier for Haitian-ancestry concentration.",
+        "interpretation": "Read \"Haitian ancestry share\" as the percent of residents reporting Haitian ancestry; 10020 is reported jointly with 10019 in the data.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Library distances are straight-line miles from the nearest edge of each ZIP (a library inside the ZIP counts as 0 miles), not travel distance.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [
+          {
+            "id": "zip:10019",
+            "label": "ZIP 10019 (Manhattan)",
+            "sourceId": "census-acs5-2022"
+          }
+        ],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), speakers of French, Haitian Creole, or Cajun and how well they speak English (C16001), households without internet (B28002), adults 25+ without a high school diploma (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          },
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          },
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          },
+          {
+            "id": "nyc-ntas",
+            "name": "NYC Department of City Planning, 2020 Neighborhood Tabulation Areas (NTA)",
+            "url": "https://data.cityofnewyork.us/City-Government/2020-Neighborhood-Tabulation-Areas-NTAs-/9nt8-h7nd",
+            "usedFor": "Neighborhood name for each ZIP's anchor point"
+          }
+        ],
+        "map": {
+          "highlightZips": [
+            "10019"
+          ],
+          "needMode": "education",
+          "regions": null,
+          "layers": {
+            "libraries": false,
+            "schools": false
+          }
+        },
+        "focusPlaces": [],
+        "followUps": [
+          "Which NYC ZIPs have the highest Haitian-ancestry share?",
+          "How many people in 10019 speak French or Haitian Creole at home?",
+          "What libraries are within a mile of 10019?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "get_zip",
+            "toolUseId": "toolu_01JnixdT1AT5EsVvpLNkJSi2",
+            "input": {
+              "zcta": "10020"
+            },
+            "ok": true,
+            "ms": 0
+          },
+          {
+            "tool": "find_zips",
+            "toolUseId": "toolu_01HPtSvM4L3PP5hZNkcvivzu",
+            "input": {
+              "zips": [
+                "10020"
+              ]
+            },
+            "ok": true,
+            "matchCount": 1,
+            "ms": 0
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 11806,
+          "outputTokens": 660,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 12426
+        },
+        "costUsd": 0.001635,
+        "latencyMs": 5409,
+        "modelTurns": 3
+      },
+      "score": {
+        "id": "G66",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via get_zip; states the figure)"
+      }
+    },
+    {
+      "run": 4,
+      "question": {
+        "id": "G43",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "What's the Haitian ancestry share in 11249?",
+        "interpretation": "11249 is one of six ZIPs MODZCTA merges into another (see each zip's `label` on the NYC snapshot, e.g. \"11211, 11249\"); should resolve to 11211's haitianPopPct.",
+        "reference": {
+          "tool": "get_zip",
+          "input": {
+            "zcta": "11249"
+          }
+        },
+        "answer": {
+          "type": "value",
+          "field": "haitianPopPct",
+          "tolerance": 0.6
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "What's the Haitian ancestry share in 11249?",
+        "metro": "nyc",
+        "answer": "About 0% of residents in 11249 report Haitian ancestry: 15 of 65,511 people. The data does not list 11249 on its own. It is combined with 11211 (Williamsburg, Brooklyn) in one record, so this figure covers both ZIP codes together. That combined area is in the medium educational-need tier.",
+        "interpretation": "Read 11249 as the ZIP asked about; the data reports it combined with 11211 in a single record, so the figure is for both.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Library distances are straight-line miles from the nearest edge of each ZIP (a library inside the ZIP counts as 0 miles), not travel distance.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [
+          {
+            "id": "zip:11211",
+            "label": "ZIP 11211 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          }
+        ],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), speakers of French, Haitian Creole, or Cajun and how well they speak English (C16001), households without internet (B28002), adults 25+ without a high school diploma (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          },
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          },
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          },
+          {
+            "id": "nyc-ntas",
+            "name": "NYC Department of City Planning, 2020 Neighborhood Tabulation Areas (NTA)",
+            "url": "https://data.cityofnewyork.us/City-Government/2020-Neighborhood-Tabulation-Areas-NTAs-/9nt8-h7nd",
+            "usedFor": "Neighborhood name for each ZIP's anchor point"
+          }
+        ],
+        "map": {
+          "highlightZips": [
+            "11211"
+          ],
+          "needMode": "education",
+          "regions": null,
+          "layers": {
+            "libraries": true,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "lib:nyc:0e638e3d",
+            "lib:nyc:a91217f5",
+            "lib:nyc:b091e678",
+            "sch:nyc:06a36a9e",
+            "sch:nyc:4924b053",
+            "sch:nyc:8d4ac36c"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "lib:nyc:0e638e3d",
+            "name": "Williamsburgh",
+            "kind": "library",
+            "lat": 40.70693,
+            "lon": -73.95755
+          },
+          {
+            "id": "lib:nyc:a91217f5",
+            "name": "Leonard",
+            "kind": "library",
+            "lat": 40.71364,
+            "lon": -73.94794
+          },
+          {
+            "id": "lib:nyc:b091e678",
+            "name": "Greenpoint",
+            "kind": "library",
+            "lat": 40.72603,
+            "lon": -73.95069
+          },
+          {
+            "id": "sch:nyc:06a36a9e",
+            "name": "Williamsburg High School for Architecture and Design",
+            "kind": "school",
+            "lat": 40.71556,
+            "lon": -73.95481
+          },
+          {
+            "id": "sch:nyc:4924b053",
+            "name": "Williamsburg Preparatory School",
+            "kind": "school",
+            "lat": 40.71556,
+            "lon": -73.95481
+          },
+          {
+            "id": "sch:nyc:8d4ac36c",
+            "name": "Automotive High School",
+            "kind": "school",
+            "lat": 40.72145,
+            "lon": -73.95333
+          }
+        ],
+        "followUps": [
+          "Which ZIPs in Brooklyn have the highest Haitian ancestry share?",
+          "Which ZIPs have the highest share of adults without a high school diploma?",
+          "Which schools in Brooklyn offer Haitian Creole bilingual programs?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "get_zip",
+            "toolUseId": "toolu_01ATVecHtTyWPPP63REvvrTY",
+            "input": {
+              "zcta": "11249"
+            },
+            "ok": true,
+            "ms": 0
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 6887,
+          "outputTokens": 627,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8284
+        },
+        "costUsd": 0.001085,
+        "latencyMs": 3890,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G43",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via get_zip; states the figure)"
+      }
+    },
+    {
+      "run": 4,
+      "question": {
+        "id": "G66",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "What's the Haitian ancestry share in 10020?",
+        "interpretation": "10020 (Rockefeller Center) is a real MODZCTA merge: NYC Health's crosswalk reports it under 10019, which get_zip should now resolve to.",
+        "reference": {
+          "tool": "get_zip",
+          "input": {
+            "zcta": "10020"
+          }
+        },
+        "answer": {
+          "type": "value",
+          "field": "haitianPopPct",
+          "tolerance": 0.6
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "What's the Haitian ancestry share in 10020?",
+        "metro": "nyc",
+        "answer": "In the data, ZIP 10020 is combined with ZIP 10019 (Hell's Kitchen, Manhattan) into one record, so there is no separate figure for 10020 alone. For that combined area, 0.19% of residents report Haitian ancestry (83 of 42,766 people). That is in the low-need tier.",
+        "interpretation": "Read the question as the Haitian-ancestry share (residents reporting Haitian ancestry) for ZIP 10020, which the data reports jointly with 10019.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Library distances are straight-line miles from the nearest edge of each ZIP (a library inside the ZIP counts as 0 miles), not travel distance.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [
+          {
+            "id": "zip:10019",
+            "label": "ZIP 10019 (Manhattan)",
+            "sourceId": "census-acs5-2022"
+          }
+        ],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), speakers of French, Haitian Creole, or Cajun and how well they speak English (C16001), households without internet (B28002), adults 25+ without a high school diploma (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          },
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          },
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          },
+          {
+            "id": "nyc-ntas",
+            "name": "NYC Department of City Planning, 2020 Neighborhood Tabulation Areas (NTA)",
+            "url": "https://data.cityofnewyork.us/City-Government/2020-Neighborhood-Tabulation-Areas-NTAs-/9nt8-h7nd",
+            "usedFor": "Neighborhood name for each ZIP's anchor point"
+          }
+        ],
+        "map": {
+          "highlightZips": [
+            "10019"
+          ],
+          "needMode": "education",
+          "regions": null,
+          "layers": {
+            "libraries": false,
+            "schools": false
+          }
+        },
+        "focusPlaces": [],
+        "followUps": [
+          "Which ZIPs have the highest Haitian ancestry share in Manhattan?",
+          "Which ZIPs in Brooklyn are high need?",
+          "How many libraries are within 1 mile of ZIP 10019?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "get_zip",
+            "toolUseId": "toolu_01RPUTZZJKNFyQSt7xR8Rkvb",
+            "input": {
+              "zcta": "10020"
+            },
+            "ok": true,
+            "ms": 1
+          },
+          {
+            "tool": "find_zips",
+            "toolUseId": "toolu_01BxKReAdA9j6txckmnjkUMY",
+            "input": {
+              "zips": [
+                "10020"
+              ]
+            },
+            "ok": true,
+            "matchCount": 1,
+            "ms": 1
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 11771,
+          "outputTokens": 714,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 12426
+        },
+        "costUsd": 0.001658,
+        "latencyMs": 6345,
+        "modelTurns": 3
+      },
+      "score": {
+        "id": "G66",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via get_zip; states the figure)"
+      }
+    },
+    {
+      "run": 5,
+      "question": {
+        "id": "G43",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "What's the Haitian ancestry share in 11249?",
+        "interpretation": "11249 is one of six ZIPs MODZCTA merges into another (see each zip's `label` on the NYC snapshot, e.g. \"11211, 11249\"); should resolve to 11211's haitianPopPct.",
+        "reference": {
+          "tool": "get_zip",
+          "input": {
+            "zcta": "11249"
+          }
+        },
+        "answer": {
+          "type": "value",
+          "field": "haitianPopPct",
+          "tolerance": 0.6
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "What's the Haitian ancestry share in 11249?",
+        "metro": "nyc",
+        "answer": "About 0% of residents in 11249 report Haitian ancestry: 15 of 65,511 people. In the map's data, 11249 is combined with 11211 (Williamsburg, Brooklyn) into one area, so this figure covers both ZIP codes together. That share falls in the low tier for Haitian ancestry, and the area's overall educational-need rating is medium.",
+        "interpretation": "Read 11249 as the ZIP asked about; the data records it combined with 11211 under one area, so the figures reflect both.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Library distances are straight-line miles from the nearest edge of each ZIP (a library inside the ZIP counts as 0 miles), not travel distance.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [
+          {
+            "id": "zip:11211",
+            "label": "ZIP 11211 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          }
+        ],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), speakers of French, Haitian Creole, or Cajun and how well they speak English (C16001), households without internet (B28002), adults 25+ without a high school diploma (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          },
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          },
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          },
+          {
+            "id": "nyc-ntas",
+            "name": "NYC Department of City Planning, 2020 Neighborhood Tabulation Areas (NTA)",
+            "url": "https://data.cityofnewyork.us/City-Government/2020-Neighborhood-Tabulation-Areas-NTAs-/9nt8-h7nd",
+            "usedFor": "Neighborhood name for each ZIP's anchor point"
+          }
+        ],
+        "map": {
+          "highlightZips": [
+            "11211"
+          ],
+          "needMode": "education",
+          "regions": null,
+          "layers": {
+            "libraries": true,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "lib:nyc:0e638e3d",
+            "lib:nyc:a91217f5",
+            "lib:nyc:b091e678",
+            "sch:nyc:06a36a9e",
+            "sch:nyc:4924b053",
+            "sch:nyc:8d4ac36c"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "lib:nyc:0e638e3d",
+            "name": "Williamsburgh",
+            "kind": "library",
+            "lat": 40.70693,
+            "lon": -73.95755
+          },
+          {
+            "id": "lib:nyc:a91217f5",
+            "name": "Leonard",
+            "kind": "library",
+            "lat": 40.71364,
+            "lon": -73.94794
+          },
+          {
+            "id": "lib:nyc:b091e678",
+            "name": "Greenpoint",
+            "kind": "library",
+            "lat": 40.72603,
+            "lon": -73.95069
+          },
+          {
+            "id": "sch:nyc:06a36a9e",
+            "name": "Williamsburg High School for Architecture and Design",
+            "kind": "school",
+            "lat": 40.71556,
+            "lon": -73.95481
+          },
+          {
+            "id": "sch:nyc:4924b053",
+            "name": "Williamsburg Preparatory School",
+            "kind": "school",
+            "lat": 40.71556,
+            "lon": -73.95481
+          },
+          {
+            "id": "sch:nyc:8d4ac36c",
+            "name": "Automotive High School",
+            "kind": "school",
+            "lat": 40.72145,
+            "lon": -73.95333
+          }
+        ],
+        "followUps": [
+          "Which ZIPs have the highest Haitian ancestry share in New York City?",
+          "Which high-need ZIPs in Brooklyn have no library within 1 mile?",
+          "How many residents of Haitian ancestry live in Brooklyn overall?"
+        ],
+        "warnings": [],
+        "diagnostics": [
+          "Repaired leaked markup in submit_answer: answer."
+        ],
+        "trace": [
+          {
+            "tool": "get_zip",
+            "toolUseId": "toolu_01HQ61RncAZg9ArJxYMrM2tD",
+            "input": {
+              "zcta": "11249"
+            },
+            "ok": true,
+            "ms": 0
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 6887,
+          "outputTokens": 791,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8284
+        },
+        "costUsd": 0.001167,
+        "latencyMs": 5939,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G43",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via get_zip; states the figure)"
+      }
+    },
+    {
+      "run": 5,
+      "question": {
+        "id": "G66",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "What's the Haitian ancestry share in 10020?",
+        "interpretation": "10020 (Rockefeller Center) is a real MODZCTA merge: NYC Health's crosswalk reports it under 10019, which get_zip should now resolve to.",
+        "reference": {
+          "tool": "get_zip",
+          "input": {
+            "zcta": "10020"
+          }
+        },
+        "answer": {
+          "type": "value",
+          "field": "haitianPopPct",
+          "tolerance": 0.6
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "What's the Haitian ancestry share in 10020?",
+        "metro": "nyc",
+        "answer": "The Haitian ancestry share for ZIP 10020 is 0%: 83 of 42,766 residents report Haitian ancestry. The map has no separate profile for 10020. It appears combined with 10019 (labeled \"10019, 10020\", Hell's Kitchen area in Manhattan), so these figures are for that combined area. That share is low, and the combined area is in the low educational-need tier.",
+        "interpretation": "The map has no separate 10020 profile; I used the record labeled \"10019, 10020\", which is the only record covering 10020.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Library distances are straight-line miles from the nearest edge of each ZIP (a library inside the ZIP counts as 0 miles), not travel distance.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [
+          {
+            "id": "zip:10019",
+            "label": "ZIP 10019 (Manhattan)",
+            "sourceId": "census-acs5-2022"
+          }
+        ],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), speakers of French, Haitian Creole, or Cajun and how well they speak English (C16001), households without internet (B28002), adults 25+ without a high school diploma (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          },
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          },
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          },
+          {
+            "id": "nyc-ntas",
+            "name": "NYC Department of City Planning, 2020 Neighborhood Tabulation Areas (NTA)",
+            "url": "https://data.cityofnewyork.us/City-Government/2020-Neighborhood-Tabulation-Areas-NTAs-/9nt8-h7nd",
+            "usedFor": "Neighborhood name for each ZIP's anchor point"
+          }
+        ],
+        "map": {
+          "highlightZips": [
+            "10019"
+          ],
+          "needMode": "education",
+          "regions": null,
+          "layers": {
+            "libraries": true,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "lib:nyc:614099e5",
+            "lib:nyc:bfb94c79",
+            "lib:nyc:b977d9bc",
+            "sch:nyc:3fff238b",
+            "sch:nyc:5824f85d",
+            "sch:nyc:6e5b568f"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "lib:nyc:614099e5",
+            "name": "Columbus",
+            "kind": "library",
+            "lat": 40.76493,
+            "lon": -73.99122
+          },
+          {
+            "id": "lib:nyc:bfb94c79",
+            "name": "53rd Street",
+            "kind": "library",
+            "lat": 40.76081,
+            "lon": -73.97736
+          },
+          {
+            "id": "lib:nyc:b977d9bc",
+            "name": "Library for the Performing Arts, Dorothy and Lewis B. Cullman Center",
+            "kind": "library",
+            "lat": 40.77351,
+            "lon": -73.98455
+          },
+          {
+            "id": "sch:nyc:3fff238b",
+            "name": "High School for Environmental Studies",
+            "kind": "school",
+            "lat": 40.76784,
+            "lon": -73.98861
+          },
+          {
+            "id": "sch:nyc:5824f85d",
+            "name": "Urban Assembly Gateway School for Technology",
+            "kind": "school",
+            "lat": 40.76365,
+            "lon": -73.99032
+          },
+          {
+            "id": "sch:nyc:6e5b568f",
+            "name": "Business of Sports School (BOSS)",
+            "kind": "school",
+            "lat": 40.76365,
+            "lon": -73.99032
+          }
+        ],
+        "followUps": [
+          "Which Manhattan ZIPs have the highest Haitian ancestry share?",
+          "How many libraries are within 1 mile of ZIP 10019?",
+          "Which ZIPs in Brooklyn are in the high educational-need tier?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "get_zip",
+            "toolUseId": "toolu_01JuoPrs4hGqLx32FGGDZ7JK",
+            "input": {
+              "zcta": "10020"
+            },
+            "ok": true,
+            "ms": 1
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 6879,
+          "outputTokens": 811,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8284
+        },
+        "costUsd": 0.001176,
+        "latencyMs": 5565,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G66",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via get_zip; states the figure)"
+      }
+    }
+  ]
+}

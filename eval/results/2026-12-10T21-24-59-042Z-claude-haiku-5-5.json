@@ -1,0 +1,1243 @@
+{
+  "model": "claude-haiku-5-5",
+  "runs": 5,
+  "total": 5,
+  "costUsd": 0.009501,
+  "rows": [
+    {
+      "run": 1,
+      "question": {
+        "id": "G64",
+        "metro": "nyc",
+        "category": "filter_rank",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "interpretation": "graduation_rate_current (from the latest NYC DOE School Quality Report, high schools only) is now filterable and sortable via find_places. Ranked desc; ties at the cutoff are common on rounded rates, so this is scored as a set, not an exact order.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "school",
+            "regions": [
+              "Brooklyn"
+            ],
+            "sortBy": {
+              "metric": "graduation_rate_current",
+              "order": "desc"
+            },
+            "limit": 5
+          }
+        },
+        "answer": {
+          "type": "ranked_places",
+          "field": "graduation_rate_current",
+          "n": 5
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "metro": "nyc",
+        "answer": "Seven Brooklyn high schools report a 100% current graduation rate: Millennium Brooklyn High School (11215), Digital Arts and Cinema Technology High School (11201), Urban Assembly High School of Music and Art (11201), Brooklyn College Academy (11218), All City Leadership Secondary School (11237), Urban Assembly Institute of Math and Science for Young Women (11201), and Benjamin Banneker Academy (11205). Next come The Brooklyn Latin School (just under 100%), Medgar Evers College Preparatory School (99%), and Bedford Academy High School (99%). These are the top 10 of 110 Brooklyn schools with a graduation rate on file, so I've listed only the first 10 in ranked order.",
+        "interpretation": "Read \"best graduation rates\" as the current graduation rate for Brooklyn schools, ranked highest first.",
+        "assumptions": [
+          "Schools are from the NYC 2018–19 School Report Card dataset (mostly high schools), with graduation and attendance rates.",
+          "A place missing the filtered or sorted attr (e.g. an elementary school with no graduation rate) is excluded."
+        ],
+        "citations": [
+          {
+            "id": "sch:nyc:a64550b0",
+            "label": "Millennium Brooklyn High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:baa166e6",
+            "label": "Digital Arts and Cinema Technology High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:c0444b4d",
+            "label": "Urban Assembly High School of Music and Art, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "label": "Brooklyn College Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "label": "All City Leadership Secondary School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:ed594fb9",
+            "label": "Urban Assembly Institute of Math and Science for Young Women, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "label": "Benjamin Banneker Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "label": "Brooklyn Latin School, The, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "label": "Medgar Evers College Preparatory School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "label": "Bedford Academy High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": [
+            "Brooklyn"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "sch:nyc:a64550b0",
+            "sch:nyc:baa166e6",
+            "sch:nyc:c0444b4d",
+            "sch:nyc:e31b8998",
+            "sch:nyc:e49c252a",
+            "sch:nyc:ed594fb9",
+            "sch:nyc:f4f80ef1",
+            "sch:nyc:1841d141",
+            "sch:nyc:339d3a8b",
+            "sch:nyc:2b40e0dc"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "sch:nyc:a64550b0",
+            "name": "Millennium Brooklyn High School",
+            "kind": "school",
+            "lat": 40.66925,
+            "lon": -73.97858
+          },
+          {
+            "id": "sch:nyc:baa166e6",
+            "name": "Digital Arts and Cinema Technology High School",
+            "kind": "school",
+            "lat": 40.68501,
+            "lon": -73.99329
+          },
+          {
+            "id": "sch:nyc:c0444b4d",
+            "name": "Urban Assembly High School of Music and Art",
+            "kind": "school",
+            "lat": 40.69733,
+            "lon": -73.98453
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "name": "Brooklyn College Academy",
+            "kind": "school",
+            "lat": 40.64905,
+            "lon": -73.97231
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "name": "All City Leadership Secondary School",
+            "kind": "school",
+            "lat": 40.69738,
+            "lon": -73.91317
+          },
+          {
+            "id": "sch:nyc:ed594fb9",
+            "name": "Urban Assembly Institute of Math and Science for Young Women",
+            "kind": "school",
+            "lat": 40.69463,
+            "lon": -73.98832
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "name": "Benjamin Banneker Academy",
+            "kind": "school",
+            "lat": 40.69539,
+            "lon": -73.96876
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "name": "Brooklyn Latin School, The",
+            "kind": "school",
+            "lat": 40.70976,
+            "lon": -73.94446
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "name": "Medgar Evers College Preparatory School",
+            "kind": "school",
+            "lat": 40.66679,
+            "lon": -73.95182
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "name": "Bedford Academy High School",
+            "kind": "school",
+            "lat": 40.68549,
+            "lon": -73.95369
+          }
+        ],
+        "followUps": [
+          "Which Brooklyn high schools have the best attendance rates?",
+          "Which Brooklyn high schools offer Haitian Creole bilingual programs?",
+          "Which Brooklyn ZIP codes have the highest educational need?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_011ceQqRu9pmdW3qQUNFzDBX",
+            "input": {
+              "kind": "school",
+              "regions": [
+                "Brooklyn"
+              ],
+              "sortBy": {
+                "metric": "graduation_rate_current",
+                "order": "desc"
+              },
+              "limit": 10
+            },
+            "ok": true,
+            "matchCount": 110,
+            "ms": 0
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 7662,
+          "outputTokens": 1449,
+          "cacheWriteTokens": 4142,
+          "cacheReadTokens": 4142
+        },
+        "costUsd": 0.00205,
+        "latencyMs": 7513,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G64",
+        "category": "filter_rank",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_places; names 5/5)"
+      }
+    },
+    {
+      "run": 2,
+      "question": {
+        "id": "G64",
+        "metro": "nyc",
+        "category": "filter_rank",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "interpretation": "graduation_rate_current (from the latest NYC DOE School Quality Report, high schools only) is now filterable and sortable via find_places. Ranked desc; ties at the cutoff are common on rounded rates, so this is scored as a set, not an exact order.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "school",
+            "regions": [
+              "Brooklyn"
+            ],
+            "sortBy": {
+              "metric": "graduation_rate_current",
+              "order": "desc"
+            },
+            "limit": 5
+          }
+        },
+        "answer": {
+          "type": "ranked_places",
+          "field": "graduation_rate_current",
+          "n": 5
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "metro": "nyc",
+        "answer": "Seven Brooklyn high schools tie for the top graduation rate at 100%: Millennium Brooklyn High School (11215), Digital Arts and Cinema Technology High School (11201), Urban Assembly High School of Music and Art (11201), Brooklyn College Academy (11218), All City Leadership Secondary School (11237), Urban Assembly Institute of Math and Science for Young Women (11201), and Benjamin Banneker Academy (11205). Next are Brooklyn Latin School at 99.5%, Medgar Evers College Preparatory School at 99%, and Bedford Academy High School at 99%. I listed the top 10 of 110 Brooklyn schools in the ranking. The figures are the current graduation rates from the school report card data.",
+        "interpretation": "Read \"best graduation rates\" as the current graduation rate, ranked from highest to lowest, for schools in the Brooklyn borough.",
+        "assumptions": [
+          "Schools are from the NYC 2018–19 School Report Card dataset (mostly high schools), with graduation and attendance rates.",
+          "A place missing the filtered or sorted attr (e.g. an elementary school with no graduation rate) is excluded."
+        ],
+        "citations": [
+          {
+            "id": "sch:nyc:a64550b0",
+            "label": "Millennium Brooklyn High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:baa166e6",
+            "label": "Digital Arts and Cinema Technology High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:c0444b4d",
+            "label": "Urban Assembly High School of Music and Art, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "label": "Brooklyn College Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "label": "All City Leadership Secondary School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:ed594fb9",
+            "label": "Urban Assembly Institute of Math and Science for Young Women, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "label": "Benjamin Banneker Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "label": "Brooklyn Latin School, The, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "label": "Medgar Evers College Preparatory School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "label": "Bedford Academy High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": [
+            "Brooklyn"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "sch:nyc:a64550b0",
+            "sch:nyc:baa166e6",
+            "sch:nyc:c0444b4d",
+            "sch:nyc:e31b8998",
+            "sch:nyc:e49c252a",
+            "sch:nyc:ed594fb9",
+            "sch:nyc:f4f80ef1",
+            "sch:nyc:1841d141",
+            "sch:nyc:339d3a8b",
+            "sch:nyc:2b40e0dc"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "sch:nyc:a64550b0",
+            "name": "Millennium Brooklyn High School",
+            "kind": "school",
+            "lat": 40.66925,
+            "lon": -73.97858
+          },
+          {
+            "id": "sch:nyc:baa166e6",
+            "name": "Digital Arts and Cinema Technology High School",
+            "kind": "school",
+            "lat": 40.68501,
+            "lon": -73.99329
+          },
+          {
+            "id": "sch:nyc:c0444b4d",
+            "name": "Urban Assembly High School of Music and Art",
+            "kind": "school",
+            "lat": 40.69733,
+            "lon": -73.98453
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "name": "Brooklyn College Academy",
+            "kind": "school",
+            "lat": 40.64905,
+            "lon": -73.97231
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "name": "All City Leadership Secondary School",
+            "kind": "school",
+            "lat": 40.69738,
+            "lon": -73.91317
+          },
+          {
+            "id": "sch:nyc:ed594fb9",
+            "name": "Urban Assembly Institute of Math and Science for Young Women",
+            "kind": "school",
+            "lat": 40.69463,
+            "lon": -73.98832
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "name": "Benjamin Banneker Academy",
+            "kind": "school",
+            "lat": 40.69539,
+            "lon": -73.96876
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "name": "Brooklyn Latin School, The",
+            "kind": "school",
+            "lat": 40.70976,
+            "lon": -73.94446
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "name": "Medgar Evers College Preparatory School",
+            "kind": "school",
+            "lat": 40.66679,
+            "lon": -73.95182
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "name": "Bedford Academy High School",
+            "kind": "school",
+            "lat": 40.68549,
+            "lon": -73.95369
+          }
+        ],
+        "followUps": [
+          "Which Brooklyn high schools have the best attendance rates?",
+          "Which Brooklyn high schools offer Haitian Creole bilingual programs?",
+          "Which high-need Brooklyn ZIP codes have no library within a mile?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_01FPckHXhgamfbwhvon1gYkk",
+            "input": {
+              "kind": "school",
+              "regions": [
+                "Brooklyn"
+              ],
+              "sortBy": {
+                "metric": "graduation_rate_current",
+                "order": "desc"
+              },
+              "limit": 10
+            },
+            "ok": true,
+            "matchCount": 110,
+            "ms": 0
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 7655,
+          "outputTokens": 1348,
+          "cacheWriteTokens": 4142,
+          "cacheReadTokens": 4142
+        },
+        "costUsd": 0.001999,
+        "latencyMs": 6817,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G64",
+        "category": "filter_rank",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_places; names 5/5)"
+      }
+    },
+    {
+      "run": 3,
+      "question": {
+        "id": "G64",
+        "metro": "nyc",
+        "category": "filter_rank",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "interpretation": "graduation_rate_current (from the latest NYC DOE School Quality Report, high schools only) is now filterable and sortable via find_places. Ranked desc; ties at the cutoff are common on rounded rates, so this is scored as a set, not an exact order.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "school",
+            "regions": [
+              "Brooklyn"
+            ],
+            "sortBy": {
+              "metric": "graduation_rate_current",
+              "order": "desc"
+            },
+            "limit": 5
+          }
+        },
+        "answer": {
+          "type": "ranked_places",
+          "field": "graduation_rate_current",
+          "n": 5
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "metro": "nyc",
+        "answer": "Seven Brooklyn high schools report a 100% graduation rate, the highest in the borough: Millennium Brooklyn High School (11215), Digital Arts and Cinema Technology High School (11201), Urban Assembly High School of Music and Art (11201), Brooklyn College Academy (11218), All City Leadership Secondary School (11237), Urban Assembly Institute of Math and Science for Young Women (11201), and Benjamin Banneker Academy (11205). Brooklyn Latin School (11206), Medgar Evers College Preparatory School (11225), and Bedford Academy High School (11216) follow at 99% or just under. I am listing the top 10 of 110 Brooklyn schools that have a graduation rate on file.",
+        "interpretation": "Read \"best graduation rates\" as the current graduation rate, ranked highest first, among schools in Brooklyn.",
+        "assumptions": [
+          "Schools are from the NYC 2018–19 School Report Card dataset (mostly high schools), with graduation and attendance rates.",
+          "A place missing the filtered or sorted attr (e.g. an elementary school with no graduation rate) is excluded."
+        ],
+        "citations": [
+          {
+            "id": "sch:nyc:a64550b0",
+            "label": "Millennium Brooklyn High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:baa166e6",
+            "label": "Digital Arts and Cinema Technology High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:c0444b4d",
+            "label": "Urban Assembly High School of Music and Art, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "label": "Brooklyn College Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "label": "All City Leadership Secondary School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:ed594fb9",
+            "label": "Urban Assembly Institute of Math and Science for Young Women, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "label": "Benjamin Banneker Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "label": "Brooklyn Latin School, The, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "label": "Medgar Evers College Preparatory School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "label": "Bedford Academy High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": [
+            "Brooklyn"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "sch:nyc:a64550b0",
+            "sch:nyc:baa166e6",
+            "sch:nyc:c0444b4d",
+            "sch:nyc:e31b8998",
+            "sch:nyc:e49c252a",
+            "sch:nyc:ed594fb9",
+            "sch:nyc:f4f80ef1",
+            "sch:nyc:1841d141",
+            "sch:nyc:339d3a8b",
+            "sch:nyc:2b40e0dc"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "sch:nyc:a64550b0",
+            "name": "Millennium Brooklyn High School",
+            "kind": "school",
+            "lat": 40.66925,
+            "lon": -73.97858
+          },
+          {
+            "id": "sch:nyc:baa166e6",
+            "name": "Digital Arts and Cinema Technology High School",
+            "kind": "school",
+            "lat": 40.68501,
+            "lon": -73.99329
+          },
+          {
+            "id": "sch:nyc:c0444b4d",
+            "name": "Urban Assembly High School of Music and Art",
+            "kind": "school",
+            "lat": 40.69733,
+            "lon": -73.98453
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "name": "Brooklyn College Academy",
+            "kind": "school",
+            "lat": 40.64905,
+            "lon": -73.97231
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "name": "All City Leadership Secondary School",
+            "kind": "school",
+            "lat": 40.69738,
+            "lon": -73.91317
+          },
+          {
+            "id": "sch:nyc:ed594fb9",
+            "name": "Urban Assembly Institute of Math and Science for Young Women",
+            "kind": "school",
+            "lat": 40.69463,
+            "lon": -73.98832
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "name": "Benjamin Banneker Academy",
+            "kind": "school",
+            "lat": 40.69539,
+            "lon": -73.96876
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "name": "Brooklyn Latin School, The",
+            "kind": "school",
+            "lat": 40.70976,
+            "lon": -73.94446
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "name": "Medgar Evers College Preparatory School",
+            "kind": "school",
+            "lat": 40.66679,
+            "lon": -73.95182
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "name": "Bedford Academy High School",
+            "kind": "school",
+            "lat": 40.68549,
+            "lon": -73.95369
+          }
+        ],
+        "followUps": [
+          "Which Brooklyn high schools have the best attendance rates?",
+          "Which Brooklyn schools offer Haitian Creole bilingual programs?",
+          "Which Brooklyn ZIP codes have the highest educational need?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_0195vZmhxKJQLQz9mW8Ma7P3",
+            "input": {
+              "kind": "school",
+              "regions": [
+                "Brooklyn"
+              ],
+              "sortBy": {
+                "metric": "graduation_rate_current",
+                "order": "desc"
+              },
+              "limit": 10
+            },
+            "ok": true,
+            "matchCount": 110,
+            "ms": 0
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 7650,
+          "outputTokens": 1444,
+          "cacheWriteTokens": 4142,
+          "cacheReadTokens": 4142
+        },
+        "costUsd": 0.002046,
+        "latencyMs": 7417,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G64",
+        "category": "filter_rank",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_places; names 5/5)"
+      }
+    },
+    {
+      "run": 4,
+      "question": {
+        "id": "G64",
+        "metro": "nyc",
+        "category": "filter_rank",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "interpretation": "graduation_rate_current (from the latest NYC DOE School Quality Report, high schools only) is now filterable and sortable via find_places. Ranked desc; ties at the cutoff are common on rounded rates, so this is scored as a set, not an exact order.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "school",
+            "regions": [
+              "Brooklyn"
+            ],
+            "sortBy": {
+              "metric": "graduation_rate_current",
+              "order": "desc"
+            },
+            "limit": 5
+          }
+        },
+        "answer": {
+          "type": "ranked_places",
+          "field": "graduation_rate_current",
+          "n": 5
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "metro": "nyc",
+        "answer": "Seven Brooklyn high schools report a current graduation rate of 100%: Millennium Brooklyn High School, Digital Arts and Cinema Technology High School, Urban Assembly High School of Music and Art, Brooklyn College Academy, All City Leadership Secondary School, Urban Assembly Institute of Math and Science for Young Women, and Benjamin Banneker Academy. The next three on the list are Brooklyn Latin School (99.5%), Medgar Evers College Preparatory School (99%), and Bedford Academy High School (98.9%). These are the top 10 of 110 Brooklyn schools in the data, ranked by current graduation rate.",
+        "interpretation": "Read \"best graduation rates\" as the current (most recent) graduation rate, ranked highest first, across Brooklyn schools in the data.",
+        "assumptions": [
+          "Schools are from the NYC 2018–19 School Report Card dataset (mostly high schools), with graduation and attendance rates.",
+          "A place missing the filtered or sorted attr (e.g. an elementary school with no graduation rate) is excluded."
+        ],
+        "citations": [
+          {
+            "id": "sch:nyc:a64550b0",
+            "label": "Millennium Brooklyn High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:baa166e6",
+            "label": "Digital Arts and Cinema Technology High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:c0444b4d",
+            "label": "Urban Assembly High School of Music and Art, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "label": "Brooklyn College Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "label": "All City Leadership Secondary School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:ed594fb9",
+            "label": "Urban Assembly Institute of Math and Science for Young Women, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "label": "Benjamin Banneker Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "label": "Brooklyn Latin School, The, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "label": "Medgar Evers College Preparatory School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "label": "Bedford Academy High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": [
+            "Brooklyn"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "sch:nyc:a64550b0",
+            "sch:nyc:baa166e6",
+            "sch:nyc:c0444b4d",
+            "sch:nyc:e31b8998",
+            "sch:nyc:e49c252a",
+            "sch:nyc:ed594fb9",
+            "sch:nyc:f4f80ef1",
+            "sch:nyc:1841d141",
+            "sch:nyc:339d3a8b",
+            "sch:nyc:2b40e0dc"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "sch:nyc:a64550b0",
+            "name": "Millennium Brooklyn High School",
+            "kind": "school",
+            "lat": 40.66925,
+            "lon": -73.97858
+          },
+          {
+            "id": "sch:nyc:baa166e6",
+            "name": "Digital Arts and Cinema Technology High School",
+            "kind": "school",
+            "lat": 40.68501,
+            "lon": -73.99329
+          },
+          {
+            "id": "sch:nyc:c0444b4d",
+            "name": "Urban Assembly High School of Music and Art",
+            "kind": "school",
+            "lat": 40.69733,
+            "lon": -73.98453
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "name": "Brooklyn College Academy",
+            "kind": "school",
+            "lat": 40.64905,
+            "lon": -73.97231
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "name": "All City Leadership Secondary School",
+            "kind": "school",
+            "lat": 40.69738,
+            "lon": -73.91317
+          },
+          {
+            "id": "sch:nyc:ed594fb9",
+            "name": "Urban Assembly Institute of Math and Science for Young Women",
+            "kind": "school",
+            "lat": 40.69463,
+            "lon": -73.98832
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "name": "Benjamin Banneker Academy",
+            "kind": "school",
+            "lat": 40.69539,
+            "lon": -73.96876
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "name": "Brooklyn Latin School, The",
+            "kind": "school",
+            "lat": 40.70976,
+            "lon": -73.94446
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "name": "Medgar Evers College Preparatory School",
+            "kind": "school",
+            "lat": 40.66679,
+            "lon": -73.95182
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "name": "Bedford Academy High School",
+            "kind": "school",
+            "lat": 40.68549,
+            "lon": -73.95369
+          }
+        ],
+        "followUps": [
+          "Which Brooklyn high schools have the best attendance rates?",
+          "Which Brooklyn schools offer Haitian Creole bilingual programs?",
+          "Which Brooklyn ZIP codes have high educational need?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_01U9V6ZbGbVanDry3CxrcV7W",
+            "input": {
+              "kind": "school",
+              "regions": [
+                "Brooklyn"
+              ],
+              "sortBy": {
+                "metric": "graduation_rate_current",
+                "order": "desc"
+              },
+              "limit": 10
+            },
+            "ok": true,
+            "matchCount": 110,
+            "ms": 21
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 7635,
+          "outputTokens": 1126,
+          "cacheWriteTokens": 4142,
+          "cacheReadTokens": 4142
+        },
+        "costUsd": 0.001886,
+        "latencyMs": 5898,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G64",
+        "category": "filter_rank",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_places; names 5/5)"
+      }
+    },
+    {
+      "run": 5,
+      "question": {
+        "id": "G64",
+        "metro": "nyc",
+        "category": "filter_rank",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "interpretation": "graduation_rate_current (from the latest NYC DOE School Quality Report, high schools only) is now filterable and sortable via find_places. Ranked desc; ties at the cutoff are common on rounded rates, so this is scored as a set, not an exact order.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "school",
+            "regions": [
+              "Brooklyn"
+            ],
+            "sortBy": {
+              "metric": "graduation_rate_current",
+              "order": "desc"
+            },
+            "limit": 5
+          }
+        },
+        "answer": {
+          "type": "ranked_places",
+          "field": "graduation_rate_current",
+          "n": 5
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "metro": "nyc",
+        "answer": "Seven Brooklyn schools tie for the top current graduation rate of 100%. They are Millennium Brooklyn High School (11215), Digital Arts and Cinema Technology High School (11201), Urban Assembly High School of Music and Art (11201), Brooklyn College Academy (11218), All City Leadership Secondary School (11237), Urban Assembly Institute of Math and Science for Young Women (11201), and Benjamin Banneker Academy (11205). The next three on the ranked list are Brooklyn Latin School at 99.5%, Medgar Evers College Preparatory School at 99%, and Bedford Academy High School at 98.9%. Of the 110 Brooklyn schools in the data, I am showing only the top 10 by this rate.",
+        "interpretation": "Read \"best graduation rates\" as the highest current graduation rate among Brooklyn schools, using the current rate figure rather than the older 2018-19 one.",
+        "assumptions": [
+          "Schools are from the NYC 2018–19 School Report Card dataset (mostly high schools), with graduation and attendance rates.",
+          "A place missing the filtered or sorted attr (e.g. an elementary school with no graduation rate) is excluded."
+        ],
+        "citations": [
+          {
+            "id": "sch:nyc:a64550b0",
+            "label": "Millennium Brooklyn High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:baa166e6",
+            "label": "Digital Arts and Cinema Technology High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:c0444b4d",
+            "label": "Urban Assembly High School of Music and Art, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "label": "Brooklyn College Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "label": "All City Leadership Secondary School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:ed594fb9",
+            "label": "Urban Assembly Institute of Math and Science for Young Women, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "label": "Benjamin Banneker Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "label": "Brooklyn Latin School, The, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "label": "Medgar Evers College Preparatory School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "label": "Bedford Academy High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": [
+            "Brooklyn"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "sch:nyc:a64550b0",
+            "sch:nyc:baa166e6",
+            "sch:nyc:c0444b4d",
+            "sch:nyc:e31b8998",
+            "sch:nyc:e49c252a",
+            "sch:nyc:ed594fb9",
+            "sch:nyc:f4f80ef1",
+            "sch:nyc:1841d141",
+            "sch:nyc:339d3a8b",
+            "sch:nyc:2b40e0dc"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "sch:nyc:a64550b0",
+            "name": "Millennium Brooklyn High School",
+            "kind": "school",
+            "lat": 40.66925,
+            "lon": -73.97858
+          },
+          {
+            "id": "sch:nyc:baa166e6",
+            "name": "Digital Arts and Cinema Technology High School",
+            "kind": "school",
+            "lat": 40.68501,
+            "lon": -73.99329
+          },
+          {
+            "id": "sch:nyc:c0444b4d",
+            "name": "Urban Assembly High School of Music and Art",
+            "kind": "school",
+            "lat": 40.69733,
+            "lon": -73.98453
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "name": "Brooklyn College Academy",
+            "kind": "school",
+            "lat": 40.64905,
+            "lon": -73.97231
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "name": "All City Leadership Secondary School",
+            "kind": "school",
+            "lat": 40.69738,
+            "lon": -73.91317
+          },
+          {
+            "id": "sch:nyc:ed594fb9",
+            "name": "Urban Assembly Institute of Math and Science for Young Women",
+            "kind": "school",
+            "lat": 40.69463,
+            "lon": -73.98832
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "name": "Benjamin Banneker Academy",
+            "kind": "school",
+            "lat": 40.69539,
+            "lon": -73.96876
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "name": "Brooklyn Latin School, The",
+            "kind": "school",
+            "lat": 40.70976,
+            "lon": -73.94446
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "name": "Medgar Evers College Preparatory School",
+            "kind": "school",
+            "lat": 40.66679,
+            "lon": -73.95182
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "name": "Bedford Academy High School",
+            "kind": "school",
+            "lat": 40.68549,
+            "lon": -73.95369
+          }
+        ],
+        "followUps": [
+          "Which Brooklyn high schools have the best attendance rates?",
+          "Which Brooklyn schools offer Haitian Creole bilingual programs?",
+          "Which Brooklyn ZIP codes have high educational need?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_01Y2T9yNcnt54GdGkQhg7fbC",
+            "input": {
+              "kind": "school",
+              "regions": [
+                "Brooklyn"
+              ],
+              "sortBy": {
+                "metric": "graduation_rate_current",
+                "order": "desc"
+              },
+              "limit": 10
+            },
+            "ok": true,
+            "matchCount": 110,
+            "ms": 0
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 7657,
+          "outputTokens": 1342,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8284
+        },
+        "costUsd": 0.00152,
+        "latencyMs": 7560,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G64",
+        "category": "filter_rank",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_places; names 5/5)"
+      }
+    }
+  ]
+}

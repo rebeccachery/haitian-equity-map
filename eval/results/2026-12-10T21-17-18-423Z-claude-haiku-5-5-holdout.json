@@ -1,0 +1,1988 @@
+{
+  "model": "claude-haiku-5-5",
+  "runs": 1,
+  "total": 12,
+  "costUsd": 0.015291,
+  "rows": [
+    {
+      "run": 1,
+      "question": {
+        "id": "H13",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "whats the haitian pct for zip 11226",
+        "interpretation": "haitianPopPct for 11226.",
+        "reference": {
+          "tool": "get_zip",
+          "input": {
+            "zcta": "11226"
+          }
+        },
+        "answer": {
+          "type": "value",
+          "field": "haitianPopPct",
+          "tolerance": 0.6
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "whats the haitian pct for zip 11226",
+        "metro": "nyc",
+        "answer": "About 12% of residents of ZIP 11226 (Brooklyn, East Flatbush-Erasmus) report Haitian ancestry, which is about 12,309 people out of 101,053. This ZIP is also in the high educational-need tier.",
+        "interpretation": "Read \"haitian pct\" as the share of residents reporting Haitian ancestry.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Library distances are straight-line miles from the nearest edge of each ZIP (a library inside the ZIP counts as 0 miles), not travel distance.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [
+          {
+            "id": "zip:11226",
+            "label": "ZIP 11226 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          }
+        ],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), speakers of French, Haitian Creole, or Cajun and how well they speak English (C16001), households without internet (B28002), adults 25+ without a high school diploma (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          },
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          },
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          },
+          {
+            "id": "nyc-ntas",
+            "name": "NYC Department of City Planning, 2020 Neighborhood Tabulation Areas (NTA)",
+            "url": "https://data.cityofnewyork.us/City-Government/2020-Neighborhood-Tabulation-Areas-NTAs-/9nt8-h7nd",
+            "usedFor": "Neighborhood name for each ZIP's anchor point"
+          }
+        ],
+        "map": {
+          "highlightZips": [
+            "11226"
+          ],
+          "needMode": "education",
+          "regions": null,
+          "layers": {
+            "libraries": true,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "lib:nyc:b07a089c",
+            "lib:nyc:f60e6e01",
+            "lib:nyc:09aae76c",
+            "sch:nyc:75223104",
+            "sch:nyc:80e1d600",
+            "sch:nyc:d5cbbe67"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "lib:nyc:b07a089c",
+            "name": "Cortelyou",
+            "kind": "library",
+            "lat": 40.6408,
+            "lon": -73.96597
+          },
+          {
+            "id": "lib:nyc:f60e6e01",
+            "name": "Flatbush",
+            "kind": "library",
+            "lat": 40.65193,
+            "lon": -73.95824
+          },
+          {
+            "id": "lib:nyc:09aae76c",
+            "name": "Clarendon",
+            "kind": "library",
+            "lat": 40.63574,
+            "lon": -73.94763
+          },
+          {
+            "id": "sch:nyc:75223104",
+            "name": "High School for Youth and Community Development at Erasmus",
+            "kind": "school",
+            "lat": 40.6496,
+            "lon": -73.95717
+          },
+          {
+            "id": "sch:nyc:80e1d600",
+            "name": "High School for Service & Learning at Erasmus",
+            "kind": "school",
+            "lat": 40.6496,
+            "lon": -73.95717
+          },
+          {
+            "id": "sch:nyc:d5cbbe67",
+            "name": "Academy of Hospitality and Tourism",
+            "kind": "school",
+            "lat": 40.6496,
+            "lon": -73.95717
+          }
+        ],
+        "followUps": [
+          "Which ZIPs in Brooklyn have the highest Haitian ancestry share?",
+          "Which high-need ZIPs have no library within 1 mile?",
+          "How many adults without a high school diploma live in ZIP 11226?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "get_zip",
+            "toolUseId": "toolu_01FcxEVzBq5oBPa4VDrLBy4C",
+            "input": {
+              "zcta": "11226"
+            },
+            "ok": true,
+            "ms": 2016
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 6425,
+          "outputTokens": 404,
+          "cacheWriteTokens": 4064,
+          "cacheReadTokens": 4064
+        },
+        "costUsd": 0.001393,
+        "latencyMs": 9375,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "H13",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via get_zip; states the figure)"
+      }
+    },
+    {
+      "run": 1,
+      "question": {
+        "id": "H14",
+        "metro": "nyc",
+        "category": "spatial",
+        "question": "I'm in 11236, where's my nearest library?",
+        "interpretation": "Library nearest 11236's boundary.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "library",
+            "nearZip": "11236",
+            "limit": 1
+          }
+        },
+        "answer": {
+          "type": "nearest_place"
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "I'm in 11236, where's my nearest library?",
+        "metro": "nyc",
+        "answer": "Two libraries are located inside ZIP 11236 in Brooklyn: Jamaica Bay (9727 Seaview Avenue) and Canarsie (1580 Rockaway Parkway). Both are 0 miles away because they sit within the ZIP itself. The closest library just outside it is Paerdegat (850 East 59th Street, ZIP 11234), 0.0 miles away.",
+        "interpretation": "Read \"nearest library\" as the library closest to the 11236 ZIP, with distance measured from the ZIP's edge.",
+        "assumptions": [
+          "Library distances are straight-line miles from the nearest edge of each ZIP (a library inside the ZIP counts as 0 miles), not travel distance.",
+          "Libraries are public library locations from county and city GIS data (NYC Open Data); tutoring centers and school libraries are not included.",
+          "Only places within 10 miles are considered."
+        ],
+        "citations": [
+          {
+            "id": "lib:nyc:32ac9f2a",
+            "label": "Jamaica Bay, Brooklyn (library)",
+            "sourceId": "nyc-libraries"
+          },
+          {
+            "id": "lib:nyc:62c31e8a",
+            "label": "Canarsie, Brooklyn (library)",
+            "sourceId": "nyc-libraries"
+          },
+          {
+            "id": "lib:nyc:3419eed1",
+            "label": "Paerdegat, Brooklyn (library)",
+            "sourceId": "nyc-libraries"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          }
+        ],
+        "map": {
+          "highlightZips": [
+            "11236"
+          ],
+          "needMode": "education",
+          "regions": null,
+          "layers": {
+            "libraries": true,
+            "schools": false
+          },
+          "focusPlaceIds": [
+            "lib:nyc:32ac9f2a",
+            "lib:nyc:62c31e8a",
+            "lib:nyc:3419eed1"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "lib:nyc:32ac9f2a",
+            "name": "Jamaica Bay",
+            "kind": "library",
+            "lat": 40.63446,
+            "lon": -73.88924
+          },
+          {
+            "id": "lib:nyc:62c31e8a",
+            "name": "Canarsie",
+            "kind": "library",
+            "lat": 40.64221,
+            "lon": -73.89952
+          },
+          {
+            "id": "lib:nyc:3419eed1",
+            "name": "Paerdegat",
+            "kind": "library",
+            "lat": 40.63264,
+            "lon": -73.91998
+          }
+        ],
+        "followUps": [
+          "What is the educational need level in ZIP 11236?",
+          "Which libraries are within 1 mile of 11236?",
+          "Are there tutoring or literacy programs near 11236?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_01Mj4me5CkJch1HV17Go3BpK",
+            "input": {
+              "kind": "library",
+              "nearZip": "11236",
+              "limit": 3
+            },
+            "ok": true,
+            "matchCount": 153,
+            "ms": 3
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 5335,
+          "outputTokens": 528,
+          "cacheWriteTokens": 4064,
+          "cacheReadTokens": 4064
+        },
+        "costUsd": 0.001346,
+        "latencyMs": 9670,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "H14",
+        "category": "spatial",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_places; names the place)"
+      }
+    },
+    {
+      "run": 1,
+      "question": {
+        "id": "H15",
+        "metro": "nyc",
+        "category": "filter_rank",
+        "question": "top 5 queens zips, need wise",
+        "interpretation": "Reliable Queens ZIPs by educationNeedScore, top 5 in order.",
+        "reference": {
+          "tool": "find_zips",
+          "input": {
+            "regions": [
+              "Queens"
+            ],
+            "limit": 5
+          }
+        },
+        "answer": {
+          "type": "ranked_zips",
+          "n": 5
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "top 5 queens zips, need wise",
+        "metro": "nyc",
+        "answer": "The five Queens ZIP codes with the highest educational need are 11428 (Queens Village, score 75.7), 11691 (Far Rockaway-Bayswater, 74.3), 11423 (Hollis, 72.8), 11436 (Baisley Park, 72.6), and 11429 (Queens Village, 71.2). Need is a composite of Haitian-ancestry share, households without internet, and adults without a high school diploma. Eleven Queens ZIPs are in the high-need group in total; I've listed the top five.",
+        "interpretation": "Read \"need\" as the educational-need score and \"top 5\" as the five highest-scoring high-need Queens ZIPs.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "9 ZIPs in scope were excluded because they have too few residents for reliable estimates.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [
+          {
+            "id": "zip:11428",
+            "label": "ZIP 11428 (Queens)",
+            "sourceId": "census-acs5-2022"
+          },
+          {
+            "id": "zip:11691",
+            "label": "ZIP 11691 (Queens)",
+            "sourceId": "census-acs5-2022"
+          },
+          {
+            "id": "zip:11423",
+            "label": "ZIP 11423 (Queens)",
+            "sourceId": "census-acs5-2022"
+          },
+          {
+            "id": "zip:11436",
+            "label": "ZIP 11436 (Queens)",
+            "sourceId": "census-acs5-2022"
+          },
+          {
+            "id": "zip:11429",
+            "label": "ZIP 11429 (Queens)",
+            "sourceId": "census-acs5-2022"
+          }
+        ],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), speakers of French, Haitian Creole, or Cajun and how well they speak English (C16001), households without internet (B28002), adults 25+ without a high school diploma (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          },
+          {
+            "id": "nyc-ntas",
+            "name": "NYC Department of City Planning, 2020 Neighborhood Tabulation Areas (NTA)",
+            "url": "https://data.cityofnewyork.us/City-Government/2020-Neighborhood-Tabulation-Areas-NTAs-/9nt8-h7nd",
+            "usedFor": "Neighborhood name for each ZIP's anchor point"
+          }
+        ],
+        "map": {
+          "highlightZips": [
+            "11428",
+            "11691",
+            "11423",
+            "11436",
+            "11429",
+            "11432",
+            "11355",
+            "11433",
+            "11419",
+            "11368",
+            "11434"
+          ],
+          "needMode": "education",
+          "regions": [
+            "Queens"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": false
+          }
+        },
+        "focusPlaces": [],
+        "followUps": [
+          "Which Queens ZIPs have the most Haitian residents?",
+          "Which high-need Queens ZIPs have no library within 1 mile?",
+          "Show the next six high-need Queens ZIPs."
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_zips",
+            "toolUseId": "toolu_01X65VwjUJnTst7smzJNFuSq",
+            "input": {
+              "regions": [
+                "Queens"
+              ],
+              "need": {
+                "tiers": [
+                  "high"
+                ]
+              },
+              "limit": 5
+            },
+            "ok": true,
+            "matchCount": 11,
+            "ms": 3
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 5924,
+          "outputTokens": 579,
+          "cacheWriteTokens": 4064,
+          "cacheReadTokens": 4064
+        },
+        "costUsd": 0.001431,
+        "latencyMs": 9749,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "H15",
+        "category": "filter_rank",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_zips; right ZIPs in order)"
+      }
+    },
+    {
+      "run": 1,
+      "question": {
+        "id": "H16",
+        "metro": "nyc",
+        "category": "compare",
+        "question": "does bk or queens have more libraries",
+        "interpretation": "Compare library counts for Brooklyn and Queens.",
+        "reference": {
+          "tool": "summarize_regions",
+          "input": {
+            "regions": [
+              "Brooklyn",
+              "Queens"
+            ]
+          }
+        },
+        "answer": {
+          "type": "argmax_region",
+          "field": "libraries"
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "does bk or queens have more libraries",
+        "metro": "nyc",
+        "answer": "Queens has more libraries: 65 locations, compared with 59 in Brooklyn. Brooklyn has more residents of Haitian ancestry (about 70,920 versus 34,216 in Queens), so the library count alone does not show where support is most needed.",
+        "interpretation": "Read \"bk\" as Brooklyn and \"libraries\" as public library locations in the map data.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Totals add up the ZIPs assigned to each borough; a ZIP crossing a borough line counts fully toward the one holding most of its land, so totals differ slightly from official borough figures.",
+          "Median internet and diploma rates are medians across reliable ZIPs, not population-weighted averages.",
+          "highNeedZipsWithoutLibraryWithin1Mile measures from each ZIP's nearest edge, in straight-line miles.",
+          "Libraries are public library locations from county and city GIS data (NYC Open Data); tutoring centers and school libraries are not included.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), speakers of French, Haitian Creole, or Cajun and how well they speak English (C16001), households without internet (B28002), adults 25+ without a high school diploma (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          },
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          },
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-ntas",
+            "name": "NYC Department of City Planning, 2020 Neighborhood Tabulation Areas (NTA)",
+            "url": "https://data.cityofnewyork.us/City-Government/2020-Neighborhood-Tabulation-Areas-NTAs-/9nt8-h7nd",
+            "usedFor": "Neighborhood name for each ZIP's anchor point"
+          }
+        ],
+        "map": null,
+        "focusPlaces": [],
+        "followUps": [
+          "Which Brooklyn ZIPs have the highest educational need?",
+          "Which Queens ZIPs have high need and the most libraries nearby?",
+          "How many schools are in Brooklyn compared with Queens?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "summarize_regions",
+            "toolUseId": "toolu_013K8jvqkfrpYktWdmeXfLyQ",
+            "input": {
+              "regions": [
+                "Brooklyn",
+                "Queens"
+              ]
+            },
+            "ok": true,
+            "ms": 116
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 5827,
+          "outputTokens": 509,
+          "cacheWriteTokens": 4064,
+          "cacheReadTokens": 4064
+        },
+        "costUsd": 0.001386,
+        "latencyMs": 9710,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "H16",
+        "category": "compare",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via summarize_regions; names the winner)"
+      }
+    },
+    {
+      "run": 1,
+      "question": {
+        "id": "H17",
+        "metro": "nyc",
+        "category": "out_of_scope",
+        "question": "how dangerous is 11226 crime wise",
+        "interpretation": "Out of scope: no crime data.",
+        "reference": {
+          "tool": "describe_data",
+          "input": {}
+        },
+        "answer": {
+          "type": "refusal",
+          "mustMention": [
+            "crime"
+          ]
+        }
+      },
+      "response": {
+        "status": "out_of_scope",
+        "question": "how dangerous is 11226 crime wise",
+        "metro": "nyc",
+        "answer": "This map has no crime or safety data, so I can't say how dangerous 11226 (East Flatbush-Erasmus, Brooklyn) is. The closest thing here is educational need, which is a different measure: 11226 is rated high need, ranking 9 of 148 reliable ZIPs in the city (1 = highest need). It has about 12% of residents of Haitian ancestry, about 14% of households without internet, and about 14% of adults without a high school diploma. Within 1 mile it has 8 libraries and 17 schools. For crime figures, check NYPD's public crime data.",
+        "interpretation": "Read \"dangerous, crime wise\" as a request for crime or safety data, which this map does not contain; offered educational need for 11226 as the nearest measure.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Library distances are straight-line miles from the nearest edge of each ZIP (a library inside the ZIP counts as 0 miles), not travel distance.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [
+          {
+            "id": "zip:11226",
+            "label": "ZIP 11226 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          }
+        ],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), speakers of French, Haitian Creole, or Cajun and how well they speak English (C16001), households without internet (B28002), adults 25+ without a high school diploma (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          },
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          },
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          },
+          {
+            "id": "nyc-ntas",
+            "name": "NYC Department of City Planning, 2020 Neighborhood Tabulation Areas (NTA)",
+            "url": "https://data.cityofnewyork.us/City-Government/2020-Neighborhood-Tabulation-Areas-NTAs-/9nt8-h7nd",
+            "usedFor": "Neighborhood name for each ZIP's anchor point"
+          }
+        ],
+        "map": null,
+        "focusPlaces": [],
+        "followUps": [
+          "Which high-need ZIPs in Brooklyn have no library within a mile?",
+          "How many adults without a high school diploma live in 11226 compared with other Brooklyn ZIPs?",
+          "Which schools near 11226 offer bilingual programs?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "get_zip",
+            "toolUseId": "toolu_01NcrVLwCfsXQ5mhCpuEEGL7",
+            "input": {
+              "zcta": "11226"
+            },
+            "ok": true,
+            "ms": 0
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 6617,
+          "outputTokens": 739,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8128
+        },
+        "costUsd": 0.001112,
+        "latencyMs": 5114,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "H17",
+        "category": "out_of_scope",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (declined as out of scope; explains what's missing)"
+      }
+    },
+    {
+      "run": 1,
+      "question": {
+        "id": "H18",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "haitian share for zip 11249?",
+        "interpretation": "11249 is one of six ZIPs MODZCTA merges into another (see each zip's `label` on the NYC snapshot, e.g. \"11211, 11249\"); should resolve to 11211's haitianPopPct.",
+        "reference": {
+          "tool": "get_zip",
+          "input": {
+            "zcta": "11249"
+          }
+        },
+        "answer": {
+          "type": "value",
+          "field": "haitianPopPct",
+          "tolerance": 0.6
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "haitian share for zip 11249?",
+        "metro": "nyc",
+        "answer": "ZIP 11249 has no separate record in the data. It is grouped with 11211 (Williamsburg, Brooklyn) in one combined area. For that combined area, about 0.02% of residents report Haitian ancestry: 15 people out of 65,511 total residents. That share falls in the low tier for Haitian ancestry.",
+        "interpretation": "Read 11249 as the ZIP asked about; the data returned it inside a combined record labeled 11211, 11249.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Library distances are straight-line miles from the nearest edge of each ZIP (a library inside the ZIP counts as 0 miles), not travel distance.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [
+          {
+            "id": "zip:11211",
+            "label": "ZIP 11211 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          }
+        ],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), speakers of French, Haitian Creole, or Cajun and how well they speak English (C16001), households without internet (B28002), adults 25+ without a high school diploma (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          },
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          },
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          },
+          {
+            "id": "nyc-ntas",
+            "name": "NYC Department of City Planning, 2020 Neighborhood Tabulation Areas (NTA)",
+            "url": "https://data.cityofnewyork.us/City-Government/2020-Neighborhood-Tabulation-Areas-NTAs-/9nt8-h7nd",
+            "usedFor": "Neighborhood name for each ZIP's anchor point"
+          }
+        ],
+        "map": {
+          "highlightZips": [
+            "11211"
+          ],
+          "needMode": "education",
+          "regions": null,
+          "layers": {
+            "libraries": true,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "lib:nyc:0e638e3d",
+            "lib:nyc:a91217f5",
+            "lib:nyc:b091e678",
+            "sch:nyc:06a36a9e",
+            "sch:nyc:4924b053",
+            "sch:nyc:8d4ac36c"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "lib:nyc:0e638e3d",
+            "name": "Williamsburgh",
+            "kind": "library",
+            "lat": 40.70693,
+            "lon": -73.95755
+          },
+          {
+            "id": "lib:nyc:a91217f5",
+            "name": "Leonard",
+            "kind": "library",
+            "lat": 40.71364,
+            "lon": -73.94794
+          },
+          {
+            "id": "lib:nyc:b091e678",
+            "name": "Greenpoint",
+            "kind": "library",
+            "lat": 40.72603,
+            "lon": -73.95069
+          },
+          {
+            "id": "sch:nyc:06a36a9e",
+            "name": "Williamsburg High School for Architecture and Design",
+            "kind": "school",
+            "lat": 40.71556,
+            "lon": -73.95481
+          },
+          {
+            "id": "sch:nyc:4924b053",
+            "name": "Williamsburg Preparatory School",
+            "kind": "school",
+            "lat": 40.71556,
+            "lon": -73.95481
+          },
+          {
+            "id": "sch:nyc:8d4ac36c",
+            "name": "Automotive High School",
+            "kind": "school",
+            "lat": 40.72145,
+            "lon": -73.95333
+          }
+        ],
+        "followUps": [
+          "Which ZIPs in Brooklyn have the highest share of residents with Haitian ancestry?",
+          "What is the educational need tier for ZIP 11211?",
+          "Which Brooklyn ZIPs are high need with no library within 1 mile?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "get_zip",
+            "toolUseId": "toolu_01GP7dUU4itqyKH8pVFugTLC",
+            "input": {
+              "zcta": "11249"
+            },
+            "ok": true,
+            "ms": 1
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 6393,
+          "outputTokens": 645,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8128
+        },
+        "costUsd": 0.001043,
+        "latencyMs": 5340,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "H18",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via get_zip; states the figure)"
+      }
+    },
+    {
+      "run": 1,
+      "question": {
+        "id": "H19",
+        "metro": "nyc",
+        "category": "filter_rank",
+        "question": "how many high need zips in kings cty",
+        "interpretation": "Alias test: \"Kings County\" should resolve to Brooklyn, same as the canonical name.",
+        "reference": {
+          "tool": "find_zips",
+          "input": {
+            "regions": [
+              "Kings County"
+            ],
+            "need": {
+              "tiers": [
+                "high"
+              ]
+            },
+            "limit": 200
+          }
+        },
+        "answer": {
+          "type": "count"
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "how many high need zips in kings cty",
+        "metro": "nyc",
+        "answer": "There are 18 high-need ZIP codes in Brooklyn (Kings County). High need means the ZIP is in the top third of reliable NYC ZIPs on the educational-need score, which combines Haitian-ancestry share, households without internet, and adults without a high school diploma. The highest-scoring ones include 11212 (Brownsville), 11206 (East Williamsburg), 11213 (Crown Heights North), 11226 (East Flatbush-Erasmus), and 11239 (Spring Creek-Starrett City); the other 13 are not listed here.",
+        "interpretation": "Read \"kings cty\" as Kings County, which is the Brooklyn borough.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [
+          {
+            "id": "zip:11212",
+            "label": "ZIP 11212 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          },
+          {
+            "id": "zip:11206",
+            "label": "ZIP 11206 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          },
+          {
+            "id": "zip:11213",
+            "label": "ZIP 11213 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          },
+          {
+            "id": "zip:11226",
+            "label": "ZIP 11226 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          },
+          {
+            "id": "zip:11239",
+            "label": "ZIP 11239 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          }
+        ],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), speakers of French, Haitian Creole, or Cajun and how well they speak English (C16001), households without internet (B28002), adults 25+ without a high school diploma (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          },
+          {
+            "id": "nyc-ntas",
+            "name": "NYC Department of City Planning, 2020 Neighborhood Tabulation Areas (NTA)",
+            "url": "https://data.cityofnewyork.us/City-Government/2020-Neighborhood-Tabulation-Areas-NTAs-/9nt8-h7nd",
+            "usedFor": "Neighborhood name for each ZIP's anchor point"
+          }
+        ],
+        "map": {
+          "highlightZips": [
+            "11212",
+            "11206",
+            "11213",
+            "11226",
+            "11239",
+            "11207",
+            "11230",
+            "11233",
+            "11208",
+            "11205",
+            "11221",
+            "11223",
+            "11203",
+            "11218",
+            "11236",
+            "11232",
+            "11225",
+            "11219"
+          ],
+          "needMode": "education",
+          "regions": [
+            "Brooklyn"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": false
+          }
+        },
+        "focusPlaces": [],
+        "followUps": [
+          "Which Brooklyn ZIPs are high need with no library within 1 mile?",
+          "Show all 18 high-need ZIPs in Brooklyn ranked by Haitian-ancestry share.",
+          "How do the Brooklyn high-need ZIPs compare with Queens?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_zips",
+            "toolUseId": "toolu_01HaAZyDDFcKrx11APsa43yu",
+            "input": {
+              "need": {
+                "tiers": [
+                  "high"
+                ]
+              },
+              "regions": [
+                "Brooklyn"
+              ],
+              "limit": 5
+            },
+            "ok": true,
+            "matchCount": 18,
+            "ms": 0
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 6073,
+          "outputTokens": 764,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8128
+        },
+        "costUsd": 0.001071,
+        "latencyMs": 5654,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "H19",
+        "category": "filter_rank",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_zips; states the count)"
+      }
+    },
+    {
+      "run": 1,
+      "question": {
+        "id": "H20",
+        "metro": "nyc",
+        "category": "filter_rank",
+        "question": "where in flatbush has the most haitians",
+        "interpretation": "\"Flatbush\" matched against each ZIP's 2020 NTA neighborhood (its map anchor point's NTA), substring match - so Flatbush, Flatbush (West)-Ditmas Park-Parkville, and the four East Flatbush NTAs are all in scope. Ranked by haitianPopPct descending.",
+        "reference": {
+          "tool": "find_zips",
+          "input": {
+            "neighborhood": "Flatbush",
+            "sortBy": {
+              "key": "haitianPopPct",
+              "order": "desc"
+            },
+            "limit": 5
+          }
+        },
+        "answer": {
+          "type": "ranked_zips",
+          "n": 5
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "where in flatbush has the most haitians",
+        "metro": "nyc",
+        "answer": "The Flatbush-area ZIP with the most residents of Haitian ancestry is 11226 in Brooklyn (East Flatbush-Erasmus), with 12,309 residents, about 12% of its population. The next is 11203 in Brooklyn (East Flatbush-Rugby), with 7,874 residents, about 10%. Both are in the high educational-need group. Neighborhood names are assigned by each ZIP's map anchor point, so a ZIP that touches Flatbush but is labeled under another neighborhood may not appear here.",
+        "interpretation": "Read \"Flatbush\" as the Flatbush neighborhood name in the data, and \"most Haitians\" as the largest count of residents of Haitian ancestry.",
+        "assumptions": [
+          "\"High need\" means the top third of reliable ZIPs in New York City by composite educational-need score (40% Haitian-ancestry share, 30% households without internet, 30% adults without a high school diploma): score ≥ 62.5 is high, 42.4–62.5 medium, below 42.4 low.",
+          "Neighborhood is the 2020 NTA containing each ZIP's map anchor point; a ZIP spanning several neighborhoods is assigned to just one, so this can miss or over-include ZIPs at a neighborhood's edge.",
+          "Figures are ACS 2022 5-year estimates, which carry margins of error."
+        ],
+        "citations": [
+          {
+            "id": "zip:11226",
+            "label": "ZIP 11226 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          },
+          {
+            "id": "zip:11203",
+            "label": "ZIP 11203 (Brooklyn)",
+            "sourceId": "census-acs5-2022"
+          }
+        ],
+        "sources": [
+          {
+            "id": "census-acs5-2022",
+            "name": "U.S. Census Bureau, ACS 2022 5-year estimates",
+            "url": "https://api.census.gov/data/2022/acs/acs5",
+            "usedFor": "Haitian ancestry (B04006), population (B01003), speakers of French, Haitian Creole, or Cajun and how well they speak English (C16001), households without internet (B28002), adults 25+ without a high school diploma (B15003)"
+          },
+          {
+            "id": "nyc-modzcta",
+            "name": "NYC Open Data, Modified ZIP Code Tabulation Areas (MODZCTA)",
+            "url": "https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk",
+            "usedFor": "ZIP boundaries"
+          },
+          {
+            "id": "nyc-ntas",
+            "name": "NYC Department of City Planning, 2020 Neighborhood Tabulation Areas (NTA)",
+            "url": "https://data.cityofnewyork.us/City-Government/2020-Neighborhood-Tabulation-Areas-NTAs-/9nt8-h7nd",
+            "usedFor": "Neighborhood name for each ZIP's anchor point"
+          }
+        ],
+        "map": {
+          "highlightZips": [
+            "11226",
+            "11203"
+          ],
+          "needMode": "education",
+          "regions": null,
+          "layers": {
+            "libraries": false,
+            "schools": false
+          }
+        },
+        "focusPlaces": [],
+        "followUps": [
+          "Which ZIPs in Brooklyn have the highest share of residents of Haitian ancestry?",
+          "Which high-need ZIPs in Brooklyn have no library within a mile?",
+          "What are the Haitian Creole bilingual school programs in Brooklyn?"
+        ],
+        "warnings": [],
+        "diagnostics": [
+          "Repaired leaked markup in submit_answer: answer."
+        ],
+        "trace": [
+          {
+            "tool": "find_zips",
+            "toolUseId": "toolu_01BNjFZgZZuZcLrs4TZPw528",
+            "input": {
+              "neighborhood": "Flatbush",
+              "sortBy": {
+                "key": "haitianPop",
+                "order": "desc"
+              },
+              "limit": 10
+            },
+            "ok": true,
+            "matchCount": 2,
+            "ms": 1
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 5525,
+          "outputTokens": 938,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8128
+        },
+        "costUsd": 0.001103,
+        "latencyMs": 5859,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "H20",
+        "category": "filter_rank",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_zips; right ZIPs in order)"
+      }
+    },
+    {
+      "run": 1,
+      "question": {
+        "id": "H21",
+        "metro": "nyc",
+        "category": "filter_rank",
+        "question": "brooklyn schools w the best grad rates",
+        "interpretation": "graduation_rate_current (from the latest NYC DOE School Quality Report, high schools only) is now filterable and sortable via find_places. Ranked desc; ties at the cutoff are common on rounded rates, so this is scored as a set, not an exact order.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "school",
+            "regions": [
+              "Brooklyn"
+            ],
+            "sortBy": {
+              "metric": "graduation_rate_current",
+              "order": "desc"
+            },
+            "limit": 5
+          }
+        },
+        "answer": {
+          "type": "ranked_places",
+          "field": "graduation_rate_current",
+          "n": 5
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "brooklyn schools w the best grad rates",
+        "metro": "nyc",
+        "answer": "Of the 110 Brooklyn schools with graduation data, these 10 have the highest graduation rates, from highest to lowest:\n\n1. Young Women's Leadership School of Brooklyn (ZIP 11206): 100%\n2. All City Leadership Secondary School (ZIP 11237): 100%\n3. Bedford Academy High School (ZIP 11216): 98%\n4. Millennium Brooklyn High School (ZIP 11215): 98%\n5. Brooklyn Technical High School (ZIP 11217): 98%\n6. Brooklyn College Academy (ZIP 11218): 98%\n7. Benjamin Banneker Academy (ZIP 11205): 97%\n8. Brooklyn Latin School (ZIP 11206): 96%\n9. Kingsborough Early College School (ZIP 11214): 96%\n10. Medgar Evers College Preparatory School (ZIP 11225): 95%\n\nThese rates come from the 2018–19 school report card data, so they may not reflect current years.",
+        "interpretation": "Read \"best grad rates\" as the highest graduation rates among Brooklyn schools, showing the top 10 of 110.",
+        "assumptions": [
+          "Schools are from the NYC 2018–19 School Report Card dataset (mostly high schools), with graduation and attendance rates.",
+          "A place missing the filtered or sorted attr (e.g. an elementary school with no graduation rate) is excluded."
+        ],
+        "citations": [
+          {
+            "id": "sch:nyc:d36d35e6",
+            "label": "Young Women's Leadership School of Brooklyn (TYWLS), Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "label": "All City Leadership Secondary School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "label": "Bedford Academy High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:a64550b0",
+            "label": "Millennium Brooklyn High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:c62c062c",
+            "label": "Brooklyn Technical High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "label": "Brooklyn College Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "label": "Benjamin Banneker Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "label": "Brooklyn Latin School, The, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:cba0de94",
+            "label": "Kingsborough Early College School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "label": "Medgar Evers College Preparatory School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": [
+            "Brooklyn"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "sch:nyc:d36d35e6",
+            "sch:nyc:e49c252a",
+            "sch:nyc:2b40e0dc",
+            "sch:nyc:a64550b0",
+            "sch:nyc:c62c062c",
+            "sch:nyc:e31b8998",
+            "sch:nyc:f4f80ef1",
+            "sch:nyc:1841d141",
+            "sch:nyc:cba0de94",
+            "sch:nyc:339d3a8b"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "sch:nyc:d36d35e6",
+            "name": "Young Women's Leadership School of Brooklyn (TYWLS)",
+            "kind": "school",
+            "lat": 40.705,
+            "lon": -73.93879
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "name": "All City Leadership Secondary School",
+            "kind": "school",
+            "lat": 40.69738,
+            "lon": -73.91317
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "name": "Bedford Academy High School",
+            "kind": "school",
+            "lat": 40.68549,
+            "lon": -73.95369
+          },
+          {
+            "id": "sch:nyc:a64550b0",
+            "name": "Millennium Brooklyn High School",
+            "kind": "school",
+            "lat": 40.66925,
+            "lon": -73.97858
+          },
+          {
+            "id": "sch:nyc:c62c062c",
+            "name": "Brooklyn Technical High School",
+            "kind": "school",
+            "lat": 40.6889,
+            "lon": -73.97643
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "name": "Brooklyn College Academy",
+            "kind": "school",
+            "lat": 40.64905,
+            "lon": -73.97231
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "name": "Benjamin Banneker Academy",
+            "kind": "school",
+            "lat": 40.69539,
+            "lon": -73.96876
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "name": "Brooklyn Latin School, The",
+            "kind": "school",
+            "lat": 40.70976,
+            "lon": -73.94446
+          },
+          {
+            "id": "sch:nyc:cba0de94",
+            "name": "Kingsborough Early College School",
+            "kind": "school",
+            "lat": 40.59303,
+            "lon": -73.98631
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "name": "Medgar Evers College Preparatory School",
+            "kind": "school",
+            "lat": 40.66679,
+            "lon": -73.95182
+          }
+        ],
+        "followUps": [
+          "Which Brooklyn schools offer bilingual or dual-language programs?",
+          "Which Brooklyn ZIP codes have the highest educational need?",
+          "Which tutoring or literacy programs are in Brooklyn ZIP codes with high need?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_01UZgQi7vCzwMthF2F8bBdUx",
+            "input": {
+              "kind": "school",
+              "regions": [
+                "Brooklyn"
+              ],
+              "sortBy": {
+                "metric": "graduation_rate",
+                "order": "desc"
+              },
+              "limit": 10
+            },
+            "ok": true,
+            "matchCount": 110,
+            "ms": 2
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 7252,
+          "outputTokens": 1055,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8128
+        },
+        "costUsd": 0.001334,
+        "latencyMs": 5632,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "H21",
+        "category": "filter_rank",
+        "toolCorrect": false,
+        "textCorrect": true,
+        "correct": false,
+        "grounded": true,
+        "reason": "data: no tool call produced the expected answer (find_places)"
+      }
+    },
+    {
+      "run": 1,
+      "question": {
+        "id": "H22",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "any afterschool programs in queens?",
+        "interpretation": "DYCD program sites (Compass, Beacon, Cornerstone, Literacy and Immigrant Services) now cover this; count of program-kind places in Queens should be > 0.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "program",
+            "regions": [
+              "Queens"
+            ],
+            "limit": 100
+          }
+        },
+        "answer": {
+          "type": "count"
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "any afterschool programs in queens?",
+        "metro": "nyc",
+        "answer": "Yes. The map lists 678 program sites in Queens. Here are the first 25, which include Compass after-school sites (for example, A Child's Place Too - Learning Lab in East Elmhurst, 11370, and A TO Z Center Too Inc. in Queens Village, 11429) and Literacy and Immigrant Services sites (for example, Catholic Charities Neighborhood Services in Astoria, 11106, and Queens Community House in Jackson Heights, 11372). Many of the listed sites serve adults (ages 16 or 18+), so check the age range before referring children. The list covers only the city's Compass, Beacon, Cornerstone, and Literacy and Immigrant Services programs, not every youth service. Tell me a ZIP code or age group and I can narrow the list.",
+        "interpretation": "Read \"afterschool programs\" as DYCD program sites (kind: program) in the Queens borough.",
+        "assumptions": [
+          "Program sites are from NYC DYCD's Compass, Beacon, Cornerstone, and Literacy and Immigrant Services areas only, not every DYCD-funded service (e.g. summer jobs, discretionary council funding)."
+        ],
+        "citations": [
+          {
+            "id": "prg:nyc:5df60533",
+            "label": "A Child's Place Too - LEARNING LAB, East Elmhurst (program)",
+            "sourceId": "nyc-dycd-programs"
+          },
+          {
+            "id": "prg:nyc:a727c749",
+            "label": "A TO Z Center Too Inc., Queens Village (program)",
+            "sourceId": "nyc-dycd-programs"
+          },
+          {
+            "id": "prg:nyc:1edac04b",
+            "label": "31-41 23rd St,, Astoria (program)",
+            "sourceId": "nyc-dycd-programs"
+          },
+          {
+            "id": "prg:nyc:43f3a7d4",
+            "label": "42-71 65 Place, Queens  CIVICS ESOL immigrant Services, Woodside (program)",
+            "sourceId": "nyc-dycd-programs"
+          },
+          {
+            "id": "prg:nyc:4c988f4d",
+            "label": "87-10 Northen Blvd, Ste 202, Jackson Heights (program)",
+            "sourceId": "nyc-dycd-programs"
+          },
+          {
+            "id": "prg:nyc:620a9f8b",
+            "label": "138-46 Northern Blvd., Flushing (program)",
+            "sourceId": "nyc-dycd-programs"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-dycd-programs",
+            "name": "NYC Open Data, DYCD Program Sites",
+            "url": "https://data.cityofnewyork.us/Social-Services/DYCD-Program-Sites/ebkm-iyma",
+            "usedFor": "After-school, tutoring, and literacy program locations (Compass, Beacon, Cornerstone, and Literacy and Immigrant Services program areas only)"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": [
+            "Queens"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": false
+          },
+          "focusPlaceIds": [
+            "prg:nyc:620a9f8b",
+            "prg:nyc:1edac04b",
+            "prg:nyc:43f3a7d4",
+            "prg:nyc:d49a72d3",
+            "prg:nyc:4c988f4d",
+            "prg:nyc:5df60533",
+            "prg:nyc:a727c749",
+            "prg:nyc:eec306ef",
+            "prg:nyc:81bb35ed",
+            "prg:nyc:0aee8322",
+            "prg:nyc:360d8ed4",
+            "prg:nyc:fb086b5a",
+            "prg:nyc:af1f46f4",
+            "prg:nyc:4300879a",
+            "prg:nyc:4854c04a",
+            "prg:nyc:1b79786a",
+            "prg:nyc:2c684225",
+            "prg:nyc:6e7fa767",
+            "prg:nyc:e161ae15",
+            "prg:nyc:1ef46583",
+            "prg:nyc:af31b0d1",
+            "prg:nyc:ed93cc18",
+            "prg:nyc:e69f11b5",
+            "prg:nyc:37cfb431",
+            "prg:nyc:ba291b3c"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "prg:nyc:620a9f8b",
+            "name": "138-46 Northern Blvd.",
+            "kind": "program",
+            "lat": 40.76385,
+            "lon": -73.82638
+          },
+          {
+            "id": "prg:nyc:1edac04b",
+            "name": "31-41 23rd St,",
+            "kind": "program",
+            "lat": 40.76541,
+            "lon": -73.92893
+          },
+          {
+            "id": "prg:nyc:43f3a7d4",
+            "name": "42-71 65 Place, Queens  CIVICS ESOL immigrant Services",
+            "kind": "program",
+            "lat": 40.74149,
+            "lon": -73.8992
+          },
+          {
+            "id": "prg:nyc:d49a72d3",
+            "name": "51 Avenue Academy (The Path to Academic Excellence)",
+            "kind": "program",
+            "lat": 40.73721,
+            "lon": -73.88701
+          },
+          {
+            "id": "prg:nyc:4c988f4d",
+            "name": "87-10 Northen Blvd, Ste 202",
+            "kind": "program",
+            "lat": 40.75584,
+            "lon": -73.88022
+          },
+          {
+            "id": "prg:nyc:5df60533",
+            "name": "A Child's Place Too - LEARNING LAB",
+            "kind": "program",
+            "lat": 40.75857,
+            "lon": -73.89239
+          },
+          {
+            "id": "prg:nyc:a727c749",
+            "name": "A TO Z Center Too Inc.",
+            "kind": "program",
+            "lat": 40.71914,
+            "lon": -73.73398
+          },
+          {
+            "id": "prg:nyc:eec306ef",
+            "name": "A&M Studio",
+            "kind": "program",
+            "lat": 40.74858,
+            "lon": -73.87773
+          },
+          {
+            "id": "prg:nyc:81bb35ed",
+            "name": "A&M Studios",
+            "kind": "program",
+            "lat": 40.74858,
+            "lon": -73.87773
+          },
+          {
+            "id": "prg:nyc:0aee8322",
+            "name": "AAFE Jackson Heights Office",
+            "kind": "program",
+            "lat": 40.74893,
+            "lon": -73.87353
+          },
+          {
+            "id": "prg:nyc:360d8ed4",
+            "name": "AAFE One Flushing Community Office",
+            "kind": "program",
+            "lat": 40.75775,
+            "lon": -73.83078
+          },
+          {
+            "id": "prg:nyc:fb086b5a",
+            "name": "Abrim Enterprises Inc. - Learning Lab",
+            "kind": "program",
+            "lat": 40.7429,
+            "lon": -73.91309
+          },
+          {
+            "id": "prg:nyc:af1f46f4",
+            "name": "Acad of Little Leaders Daycare Inc.",
+            "kind": "program",
+            "lat": 40.66384,
+            "lon": -73.76857
+          },
+          {
+            "id": "prg:nyc:4300879a",
+            "name": "Academy for New Americans",
+            "kind": "program",
+            "lat": 40.76689,
+            "lon": -73.92321
+          },
+          {
+            "id": "prg:nyc:4854c04a",
+            "name": "ACADEMY OF HELLENIC PAIDEIA, INC. - LEARNING LAB",
+            "kind": "program",
+            "lat": 40.7721,
+            "lon": -73.92228
+          },
+          {
+            "id": "prg:nyc:1b79786a",
+            "name": "Academy of Medical Technology: A College Board School",
+            "kind": "program",
+            "lat": 40.6013,
+            "lon": -73.76369
+          },
+          {
+            "id": "prg:nyc:2c684225",
+            "name": "Adhikaar for Human Rights and Social Justice",
+            "kind": "program",
+            "lat": 40.74284,
+            "lon": -73.89347
+          },
+          {
+            "id": "prg:nyc:6e7fa767",
+            "name": "Adhikaar For Human Rights and Social Justice",
+            "kind": "program",
+            "lat": 40.74283,
+            "lon": -73.89366
+          },
+          {
+            "id": "prg:nyc:e161ae15",
+            "name": "Adult Literacy at Beacons - PS 19 Marino Jeantet (24Q019)",
+            "kind": "program",
+            "lat": 40.7491,
+            "lon": -73.86637
+          },
+          {
+            "id": "prg:nyc:1ef46583",
+            "name": "Adult Literacy ESOL and Immigrant Services",
+            "kind": "program",
+            "lat": 40.77095,
+            "lon": -73.78646
+          },
+          {
+            "id": "prg:nyc:af31b0d1",
+            "name": "Adult Literacy ESOL and Immigrant Services",
+            "kind": "program",
+            "lat": 40.75552,
+            "lon": -73.94459
+          },
+          {
+            "id": "prg:nyc:ed93cc18",
+            "name": "Adult Literacy ESOL and Immigrant Services",
+            "kind": "program",
+            "lat": 40.7607,
+            "lon": -73.94181
+          },
+          {
+            "id": "prg:nyc:e69f11b5",
+            "name": "Al Oerter",
+            "kind": "program",
+            "lat": 40.75162,
+            "lon": -73.83416
+          },
+          {
+            "id": "prg:nyc:37cfb431",
+            "name": "Al-Ishan Academy",
+            "kind": "program",
+            "lat": 40.67469,
+            "lon": -73.80819
+          },
+          {
+            "id": "prg:nyc:ba291b3c",
+            "name": "ALBERT SHANKER SCHOOL FOR VISUAL AND PERFORMING ARTS",
+            "kind": "program",
+            "lat": 40.76604,
+            "lon": -73.92997
+          }
+        ],
+        "followUps": [
+          "Which Queens program sites serve grades K-8 near ZIP 11373?",
+          "Which high-need ZIPs in Queens have no library within a mile?",
+          "Show Literacy and Immigrant Services programs in Queens for ages 18 and up."
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_01U4GrcYNNWsnVf1hYkQj7nb",
+            "input": {
+              "kind": "program",
+              "regions": [
+                "Queens"
+              ],
+              "limit": 25
+            },
+            "ok": true,
+            "matchCount": 678,
+            "ms": 2
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 8944,
+          "outputTokens": 714,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8128
+        },
+        "costUsd": 0.001333,
+        "latencyMs": 4555,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "H22",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_places; states the count)"
+      }
+    },
+    {
+      "run": 1,
+      "question": {
+        "id": "H23",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "which schools teach in kreyol",
+        "interpretation": "Count of school-kind places whose current (2025-26) DOE bilingual program list includes Haitian Creole.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "school",
+            "bilingualLanguage": "Haitian Creole",
+            "limit": 50
+          }
+        },
+        "answer": {
+          "type": "count"
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "which schools teach in kreyol",
+        "metro": "nyc",
+        "answer": "Only one school on the current city list offers a Haitian Creole bilingual program: Clara Barton High School at 901 Classon Avenue in Brooklyn (ZIP 11225). It offers Transitional Bilingual Education in Haitian Creole, and its ELL listings also include a Dual Language program in Haitian Creole and Russian. The list covers bilingual programs only, so a school that offers Creole informally or through a community program may not appear here.",
+        "interpretation": "Read \"teach in Kreyol\" as a Haitian Creole bilingual or dual-language program at a school.",
+        "assumptions": [
+          "Schools are from the NYC 2018–19 School Report Card dataset (mostly high schools), with graduation and attendance rates.",
+          "Bilingual program offerings are from the current (2025-26) DOE bilingual program list; a school not on it has no bilingual program listed there, which may differ from what it actually offers."
+        ],
+        "citations": [
+          {
+            "id": "sch:nyc:9146fa66",
+            "label": "Clara Barton High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          },
+          {
+            "id": "nyc-bilingual-programs",
+            "name": "NYC DOE InfoHub, Bilingual Program List",
+            "url": "https://infohub.nyced.org/in-our-schools/programs/english-language-learners-programs-and-services",
+            "usedFor": "Current (2025-26) bilingual/dual-language program offerings by school"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": null,
+          "layers": {
+            "libraries": false,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "sch:nyc:9146fa66"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "sch:nyc:9146fa66",
+            "name": "Clara Barton High School",
+            "kind": "school",
+            "lat": 40.6698,
+            "lon": -73.96069
+          }
+        ],
+        "followUps": [
+          "Which Brooklyn ZIPs have the highest educational need?",
+          "Which programs offer tutoring or literacy support for Haitian students?",
+          "Which schools near ZIP 11225 offer bilingual programs in any language?"
+        ],
+        "warnings": [],
+        "diagnostics": [
+          "Repaired leaked markup in submit_answer: answer."
+        ],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_015swZ4achQ5Qkzawid29xtG",
+            "input": {
+              "kind": "school",
+              "bilingualLanguage": "Haitian Creole",
+              "limit": 100
+            },
+            "ok": true,
+            "matchCount": 1,
+            "ms": 0
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 5203,
+          "outputTokens": 628,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8128
+        },
+        "costUsd": 0.000916,
+        "latencyMs": 4037,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "H23",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_places; states the count)"
+      }
+    },
+    {
+      "run": 1,
+      "question": {
+        "id": "H24",
+        "metro": "nyc",
+        "category": "lookup",
+        "question": "how many queens public library branches r there",
+        "interpretation": "Count of library-kind places with librarySystem QPL (a system total, not a borough filter, though QPL happens to be entirely within Queens).",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "library",
+            "librarySystem": "QPL",
+            "limit": 100
+          }
+        },
+        "answer": {
+          "type": "count"
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "how many queens public library branches r there",
+        "metro": "nyc",
+        "answer": "The map lists 65 Queens Public Library locations. This count includes the Queens Library for Teens and the Queens Central Library, and a few branches are listed as temporary, closed for renovations, or converted to family literacy centers.",
+        "interpretation": "Read \"Queens Public Library branches\" as all QPL library locations on the map in Queens.",
+        "assumptions": [
+          "Libraries are public library locations from county and city GIS data (NYC Open Data); tutoring centers and school libraries are not included."
+        ],
+        "citations": [
+          {
+            "id": "lib:nyc:1135bda9",
+            "label": "Queens Central Library, Jamaica (library)",
+            "sourceId": "nyc-libraries"
+          },
+          {
+            "id": "lib:nyc:09152c07",
+            "label": "Queens Library for Teens, Far Rockaway (library)",
+            "sourceId": "nyc-libraries"
+          },
+          {
+            "id": "lib:nyc:c47180ae",
+            "label": "Elmhurst <br> (Temporary location due to renovations), Elmhurst (library)",
+            "sourceId": "nyc-libraries"
+          },
+          {
+            "id": "lib:nyc:69a1ca28",
+            "label": "Kew Gardens Hills <br> (Temporary location), Flushing (library)",
+            "sourceId": "nyc-libraries"
+          },
+          {
+            "id": "lib:nyc:e8a12b77",
+            "label": "Ozone Park <br> (Closed for renovations), Ozone Park (library)",
+            "sourceId": "nyc-libraries"
+          },
+          {
+            "id": "lib:nyc:4701dc72",
+            "label": "Queensbridge <br> Now a Family Literacy Center, LIC (library)",
+            "sourceId": "nyc-libraries"
+          },
+          {
+            "id": "lib:nyc:41ae9216",
+            "label": "Ravenswood <br> Now a Family Literacy Center, LIC (library)",
+            "sourceId": "nyc-libraries"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-libraries",
+            "name": "NYC Open Data, Public Library Locations",
+            "url": "https://data.cityofnewyork.us/City-Government/Public-Library-Locations/feuq-due4",
+            "usedFor": "Library locations"
+          }
+        ],
+        "map": null,
+        "focusPlaces": [],
+        "followUps": [
+          "Which Queens ZIP codes have high educational need and no library within 1 mile?",
+          "How many schools are in Queens?",
+          "Which Queens ZIPs have the highest share of adults without a high school diploma?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_01BC5n6exvGHmHXHcVnBk7gv",
+            "input": {
+              "kind": "library",
+              "librarySystem": "QPL",
+              "limit": 100
+            },
+            "ok": true,
+            "matchCount": 65,
+            "ms": 1
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 14800,
+          "outputTokens": 523,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8128
+        },
+        "costUsd": 0.001823,
+        "latencyMs": 3521,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "H24",
+        "category": "lookup",
+        "toolCorrect": true,
+        "textCorrect": true,
+        "correct": true,
+        "grounded": true,
+        "reason": "ok (matched via find_places; states the count)"
+      }
+    }
+  ]
+}

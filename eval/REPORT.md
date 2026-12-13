@@ -1,37 +1,46 @@
 # Ask-the-map evaluation
 
-Model **Claude Haiku 5.5** (`claude-haiku-5-5`) · 35 questions × 3 runs = 105 answers · 2026-12-09
+Model **Claude Haiku 5.5** (`claude-haiku-5-5`) · 68 questions × 3 runs = 204 answers · 2026-12-10
 Data snapshots: miami 2026-12-09, nyc 2026-12-09
 
 | Metric | Result |
 |---|---|
-| **Correct** (right data and the written answer states it) | **96%** (101/105) |
-| Right data retrieved (tool level) | 97% |
-| Written answer states the result | 99% |
-| Grounded (no unverified ZIPs or dropped citations) | 100% |
+| **Correct** (right data and the written answer states it) | **100%** (204/204) |
+| Right data retrieved (tool level) | 100% |
+| Written answer states the result | 100% |
+| Grounded (no unverified ZIPs or dropped citations) | 99% |
 | Unsupported geography claims (e.g. "western ZIPs") | 0% |
-| Server fixes: leaked markup repaired / answer sent back for a rewrite | 7% / 0% |
-| Latency p50 / p95 | 3.7 s / 6.3 s |
-| Cost | $0.1175 total · $0.0011 per question |
+| Server fixes: leaked markup repaired / answer sent back for a rewrite | 8% / 0% |
+| Latency p50 / p95 | 3.8 s / 6.1 s |
+| Cost | $0.2386 total · $0.0012 per question |
+
+## By metro
+
+A combined score can hide a city that's actually behind, so each metro is also broken out on its own.
+
+| Metro | Questions | Correct | Data | Text |
+|---|---|---|---|---|
+| miami | 33 | 100% | 100% | 100% |
+| nyc | 35 | 100% | 100% | 100% |
 
 ## By category
 
 | Category | Questions | Correct | Data | Text |
 |---|---|---|---|---|
-| filter_rank | 8 | 88% | 88% | 100% |
-| lookup | 9 | 96% | 100% | 96% |
-| spatial | 6 | 100% | 100% | 100% |
-| compound | 4 | 100% | 100% | 100% |
-| compare | 4 | 100% | 100% | 100% |
-| out_of_scope | 1 | 100% | 100% | 100% |
-| ambiguous | 3 | 100% | 100% | 100% |
+| lookup | 16 | 100% | 100% | 100% |
+| filter_rank | 14 | 100% | 100% | 100% |
+| spatial | 13 | 100% | 100% | 100% |
+| compound | 9 | 100% | 100% | 100% |
+| compare | 7 | 100% | 100% | 100% |
+| ambiguous | 6 | 100% | 100% | 100% |
+| out_of_scope | 3 | 100% | 100% | 100% |
 
 ## Consistency across 3 runs
 
-- Correct in 3/3 runs: 33 questions
-- Correct in 2/3 runs: 1 questions
+- Correct in 3/3 runs: 68 questions
+- Correct in 2/3 runs: 0 questions
 - Correct in 1/3 runs: 0 questions
-- Correct in 0/3 runs: 1 questions
+- Correct in 0/3 runs: 0 questions
 
 ## Can the scorer catch wrong answers?
 
@@ -39,26 +48,24 @@ Each answer that passed was corrupted the way an LLM plausibly goes wrong, then 
 
 | Corruption | Caught |
 |---|---|
-| Changed a key number | 32/32 (100%) |
-| Dropped a ZIP from a list | 36/36 (100%) |
-| Swapped two ranked ZIPs | 21/21 (100%) |
-| Named the wrong place | 6/6 (100%) |
-| Picked the wrong region | 12/12 (100%) |
-| Flipped a need tier | 3/3 (100%) |
+| Changed a key number | 63/66 (95%) |
+| Dropped a ZIP from a list | 69/69 (100%) |
+| Swapped two ranked ZIPs | 30/30 (100%) |
+| Named the wrong place | 14/15 (93%) |
+| Picked the wrong region | 15/15 (100%) |
+| Flipped a need tier | 9/9 (100%) |
 
 Known blind spot: if an answer states the right figure and also a contradicting one, the text check passes it.
 
 ## Failures and flags
 
-- **G64** run 1 [filter_rank] "Which Brooklyn high schools have the best graduation rates?": data: no tool call produced the expected answer (find_places)
-  > The Brooklyn schools with the highest graduation rates, from the top of the list of 110 Brooklyn schools with a rate on file, are: 1. Young Women's Leadership School of Brooklyn (11206): 100% 2. All City Leadership Secondary School (11237): 100% 3. Bedford Academy High School (11216): 98% 4. Millenn
-- **G43** run 2 [lookup] "What's the Haitian ancestry share in 11249?": text: doesn't state 0.02289691807482713
-  > ZIP 11249 is not reported on its own. It is combined with 11211 (Williamsburg, Brooklyn) in one record, and the Haitian-ancestry share for that combined area is under 1%: 15 residents of 65,511 reported Haitian ancestry. That puts it in the low tier for Haitian-ancestry share.
-- **G64** run 2 [filter_rank] "Which Brooklyn high schools have the best graduation rates?": data: no tool call produced the expected answer (find_places)
-  > The Brooklyn schools with the highest graduation rates (top 10 of 110 Brooklyn schools with graduation data, ranked by the graduation rate in the 2018–19 School Report Card) are: 1. Young Women's Leadership School of Brooklyn (11206): 100% 2. All City Leadership Secondary School (11237): 100% 3. Bed
-- **G64** run 3 [filter_rank] "Which Brooklyn high schools have the best graduation rates?": data: no tool call produced the expected answer (find_places)
-  > The Brooklyn schools with the highest graduation rates, from the 2018–19 School Report Card data, are led by two schools at 100%: Young Women's Leadership School of Brooklyn (11206) and All City Leadership Secondary School (11237). Next come Bedford Academy High School (11216), Millennium Brooklyn H
+- **G13** run 2 [compare] "How many high-need ZIPs does each county have?": ok (matched via summarize_regions; states every value); warnings: Dropped citations not found in tool results: zip:county-summary.
+  > Palm Beach has the most high-need ZIPs... no, by count Miami-Dade has the most: 23 high-need ZIPs. Palm Beach has 19 and Broward has 13. Across the whole metro there are 55 high-need ZIPs out of 165 reliable ZIPs. High need means a ZIP falls in the top third of reliable ZIPs on the composite score, 
+- **G57** run 2 [compare] "How many residents of Haitian ancestry live in each borough?": ok (matched via summarize_regions; states every value); warnings: Dropped citations not found in tool results: zip:summary.
+  > Residents reporting Haitian ancestry by borough: Brooklyn 70,920; Queens 34,216; Manhattan 6,695; Bronx 5,549; Staten Island 1,188. Citywide the total is 118,568. Brooklyn has the most, both in count and share of its population (2.69%). These are ACS 2022 5-year estimates, which carry margins of err
+- **G58** run 3 [compare] "Which borough has the most high-need ZIPs?": ok (matched via summarize_regions; names the winner); warnings: Dropped citations not found in tool results: zip:brooklyn-summary.
+  > Brooklyn has the most high-need ZIP codes, with 18 of its 37 reliable ZIPs in the high tier. The Bronx follows with 12, then Queens with 11, Manhattan with 6, and Staten Island with 2. High need means a ZIP falls in the top third of reliable New York City ZIPs on a combined measure of Haitian-ancest
 
 Scoring: "data" re-runs each tool call the agent made (tools are deterministic) and compares with the answer key, which `eval/ground_truth.py` computes independently in Python. "Text" checks that the written answer states the expected figure, ZIPs (in order for rankings), place, or count; ambiguous questions must also state their interpretation; out-of-scope questions must be declined and name what's missing.
 
-Raw results: `eval/results/2026-12-09T19-47-37-853Z-claude-haiku-5-5.json`
+Raw results: `eval/results/2026-12-10T21-34-15-580Z-claude-haiku-5-5.json`

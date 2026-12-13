@@ -1,0 +1,1243 @@
+{
+  "model": "claude-haiku-5-5",
+  "runs": 5,
+  "total": 5,
+  "costUsd": 0.007427,
+  "rows": [
+    {
+      "run": 1,
+      "question": {
+        "id": "G64",
+        "metro": "nyc",
+        "category": "filter_rank",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "interpretation": "graduation_rate_current (from the latest NYC DOE School Quality Report, high schools only) is now filterable and sortable via find_places. Ranked desc; ties at the cutoff are common on rounded rates, so this is scored as a set, not an exact order.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "school",
+            "regions": [
+              "Brooklyn"
+            ],
+            "sortBy": {
+              "metric": "graduation_rate_current",
+              "order": "desc"
+            },
+            "limit": 5
+          }
+        },
+        "answer": {
+          "type": "ranked_places",
+          "field": "graduation_rate_current",
+          "n": 5
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "metro": "nyc",
+        "answer": "The Brooklyn schools with the highest graduation rates are Young Women's Leadership School of Brooklyn (100%) and All City Leadership Secondary School (100%), followed by Bedford Academy High School (98%), Millennium Brooklyn High School (98%), Brooklyn Technical High School (98%), Brooklyn College Academy (98%), Benjamin Banneker Academy (97%), Brooklyn Latin School (96%), Kingsborough Early College School (96%), and Medgar Evers College Preparatory School (95%). I am listing the top 10 of 110 Brooklyn schools with a graduation rate on file. These rates come from the older 2018–19 School Report Card dataset, and that dataset is mostly high schools, so a few listed schools may not be high schools.",
+        "interpretation": "Read \"high schools\" as the Brooklyn school records in the dataset, ranked by graduation rate from highest to lowest; the list shows the top 10 of 110.",
+        "assumptions": [
+          "Schools are from the NYC 2018–19 School Report Card dataset (mostly high schools), with graduation and attendance rates.",
+          "A place missing the filtered or sorted attr (e.g. an elementary school with no graduation rate) is excluded."
+        ],
+        "citations": [
+          {
+            "id": "sch:nyc:d36d35e6",
+            "label": "Young Women's Leadership School of Brooklyn (TYWLS), Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "label": "All City Leadership Secondary School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "label": "Bedford Academy High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:a64550b0",
+            "label": "Millennium Brooklyn High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:c62c062c",
+            "label": "Brooklyn Technical High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "label": "Brooklyn College Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "label": "Benjamin Banneker Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "label": "Brooklyn Latin School, The, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:cba0de94",
+            "label": "Kingsborough Early College School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "label": "Medgar Evers College Preparatory School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": [
+            "Brooklyn"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "sch:nyc:d36d35e6",
+            "sch:nyc:e49c252a",
+            "sch:nyc:2b40e0dc",
+            "sch:nyc:a64550b0",
+            "sch:nyc:c62c062c",
+            "sch:nyc:e31b8998",
+            "sch:nyc:f4f80ef1",
+            "sch:nyc:1841d141",
+            "sch:nyc:cba0de94",
+            "sch:nyc:339d3a8b"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "sch:nyc:d36d35e6",
+            "name": "Young Women's Leadership School of Brooklyn (TYWLS)",
+            "kind": "school",
+            "lat": 40.705,
+            "lon": -73.93879
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "name": "All City Leadership Secondary School",
+            "kind": "school",
+            "lat": 40.69738,
+            "lon": -73.91317
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "name": "Bedford Academy High School",
+            "kind": "school",
+            "lat": 40.68549,
+            "lon": -73.95369
+          },
+          {
+            "id": "sch:nyc:a64550b0",
+            "name": "Millennium Brooklyn High School",
+            "kind": "school",
+            "lat": 40.66925,
+            "lon": -73.97858
+          },
+          {
+            "id": "sch:nyc:c62c062c",
+            "name": "Brooklyn Technical High School",
+            "kind": "school",
+            "lat": 40.6889,
+            "lon": -73.97643
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "name": "Brooklyn College Academy",
+            "kind": "school",
+            "lat": 40.64905,
+            "lon": -73.97231
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "name": "Benjamin Banneker Academy",
+            "kind": "school",
+            "lat": 40.69539,
+            "lon": -73.96876
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "name": "Brooklyn Latin School, The",
+            "kind": "school",
+            "lat": 40.70976,
+            "lon": -73.94446
+          },
+          {
+            "id": "sch:nyc:cba0de94",
+            "name": "Kingsborough Early College School",
+            "kind": "school",
+            "lat": 40.59303,
+            "lon": -73.98631
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "name": "Medgar Evers College Preparatory School",
+            "kind": "school",
+            "lat": 40.66679,
+            "lon": -73.95182
+          }
+        ],
+        "followUps": [
+          "Which Brooklyn schools have the best attendance rates?",
+          "Which Brooklyn schools offer bilingual or dual-language programs?",
+          "Which high-need ZIP codes in Brooklyn have no library within a mile?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_01UrwEyUdQGaLNFxiSeQiDnx",
+            "input": {
+              "kind": "school",
+              "regions": [
+                "Brooklyn"
+              ],
+              "sortBy": {
+                "metric": "graduation_rate",
+                "order": "desc"
+              },
+              "limit": 10
+            },
+            "ok": true,
+            "matchCount": 110,
+            "ms": 0
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 7464,
+          "outputTokens": 1160,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8128
+        },
+        "costUsd": 0.001408,
+        "latencyMs": 5987,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G64",
+        "category": "filter_rank",
+        "toolCorrect": false,
+        "textCorrect": true,
+        "correct": false,
+        "grounded": true,
+        "reason": "data: no tool call produced the expected answer (find_places)"
+      }
+    },
+    {
+      "run": 2,
+      "question": {
+        "id": "G64",
+        "metro": "nyc",
+        "category": "filter_rank",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "interpretation": "graduation_rate_current (from the latest NYC DOE School Quality Report, high schools only) is now filterable and sortable via find_places. Ranked desc; ties at the cutoff are common on rounded rates, so this is scored as a set, not an exact order.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "school",
+            "regions": [
+              "Brooklyn"
+            ],
+            "sortBy": {
+              "metric": "graduation_rate_current",
+              "order": "desc"
+            },
+            "limit": 5
+          }
+        },
+        "answer": {
+          "type": "ranked_places",
+          "field": "graduation_rate_current",
+          "n": 5
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "metro": "nyc",
+        "answer": "The Brooklyn schools with the highest graduation rates are, in order: Young Women's Leadership School of Brooklyn (ZIP 11206) and All City Leadership Secondary School (ZIP 11237), both at 100%; Bedford Academy High School (11216) at 98%; Millennium Brooklyn High School (11215) at 98%; Brooklyn Technical High School (11217) at 98%; Brooklyn College Academy (11218) at 98%; Benjamin Banneker Academy (11205) at 97%; Brooklyn Latin School (11206) at 96%; Kingsborough Early College School (11214) at 96%; and Medgar Evers College Preparatory School (11225) at 95%. These are the top 10 of 110 Brooklyn schools that have a graduation rate on file. The rates come from the 2018–19 school report card data, so they are older than the other figures on the map.",
+        "interpretation": "Read \"high schools\" as Brooklyn schools with a graduation rate on file, ranked by graduation rate from highest to lowest, since the school data does not separate high schools from other school types.",
+        "assumptions": [
+          "Schools are from the NYC 2018–19 School Report Card dataset (mostly high schools), with graduation and attendance rates.",
+          "A place missing the filtered or sorted attr (e.g. an elementary school with no graduation rate) is excluded."
+        ],
+        "citations": [
+          {
+            "id": "sch:nyc:d36d35e6",
+            "label": "Young Women's Leadership School of Brooklyn (TYWLS), Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "label": "All City Leadership Secondary School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "label": "Bedford Academy High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:a64550b0",
+            "label": "Millennium Brooklyn High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:c62c062c",
+            "label": "Brooklyn Technical High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "label": "Brooklyn College Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "label": "Benjamin Banneker Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "label": "Brooklyn Latin School, The, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:cba0de94",
+            "label": "Kingsborough Early College School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "label": "Medgar Evers College Preparatory School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": [
+            "Brooklyn"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "sch:nyc:d36d35e6",
+            "sch:nyc:e49c252a",
+            "sch:nyc:2b40e0dc",
+            "sch:nyc:a64550b0",
+            "sch:nyc:c62c062c",
+            "sch:nyc:e31b8998",
+            "sch:nyc:f4f80ef1",
+            "sch:nyc:1841d141",
+            "sch:nyc:cba0de94",
+            "sch:nyc:339d3a8b"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "sch:nyc:d36d35e6",
+            "name": "Young Women's Leadership School of Brooklyn (TYWLS)",
+            "kind": "school",
+            "lat": 40.705,
+            "lon": -73.93879
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "name": "All City Leadership Secondary School",
+            "kind": "school",
+            "lat": 40.69738,
+            "lon": -73.91317
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "name": "Bedford Academy High School",
+            "kind": "school",
+            "lat": 40.68549,
+            "lon": -73.95369
+          },
+          {
+            "id": "sch:nyc:a64550b0",
+            "name": "Millennium Brooklyn High School",
+            "kind": "school",
+            "lat": 40.66925,
+            "lon": -73.97858
+          },
+          {
+            "id": "sch:nyc:c62c062c",
+            "name": "Brooklyn Technical High School",
+            "kind": "school",
+            "lat": 40.6889,
+            "lon": -73.97643
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "name": "Brooklyn College Academy",
+            "kind": "school",
+            "lat": 40.64905,
+            "lon": -73.97231
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "name": "Benjamin Banneker Academy",
+            "kind": "school",
+            "lat": 40.69539,
+            "lon": -73.96876
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "name": "Brooklyn Latin School, The",
+            "kind": "school",
+            "lat": 40.70976,
+            "lon": -73.94446
+          },
+          {
+            "id": "sch:nyc:cba0de94",
+            "name": "Kingsborough Early College School",
+            "kind": "school",
+            "lat": 40.59303,
+            "lon": -73.98631
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "name": "Medgar Evers College Preparatory School",
+            "kind": "school",
+            "lat": 40.66679,
+            "lon": -73.95182
+          }
+        ],
+        "followUps": [
+          "Which Brooklyn schools offer bilingual or dual-language programs?",
+          "Which Brooklyn ZIP codes have the highest educational need?",
+          "Which Brooklyn schools have the highest attendance rates?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_01FKSRYY6N1YChQdwLQ35Y8y",
+            "input": {
+              "kind": "school",
+              "regions": [
+                "Brooklyn"
+              ],
+              "sortBy": {
+                "metric": "graduation_rate",
+                "order": "desc"
+              },
+              "limit": 10
+            },
+            "ok": true,
+            "matchCount": 110,
+            "ms": 28
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 7435,
+          "outputTokens": 1163,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8128
+        },
+        "costUsd": 0.001406,
+        "latencyMs": 5985,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G64",
+        "category": "filter_rank",
+        "toolCorrect": false,
+        "textCorrect": true,
+        "correct": false,
+        "grounded": true,
+        "reason": "data: no tool call produced the expected answer (find_places)"
+      }
+    },
+    {
+      "run": 3,
+      "question": {
+        "id": "G64",
+        "metro": "nyc",
+        "category": "filter_rank",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "interpretation": "graduation_rate_current (from the latest NYC DOE School Quality Report, high schools only) is now filterable and sortable via find_places. Ranked desc; ties at the cutoff are common on rounded rates, so this is scored as a set, not an exact order.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "school",
+            "regions": [
+              "Brooklyn"
+            ],
+            "sortBy": {
+              "metric": "graduation_rate_current",
+              "order": "desc"
+            },
+            "limit": 5
+          }
+        },
+        "answer": {
+          "type": "ranked_places",
+          "field": "graduation_rate_current",
+          "n": 5
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "metro": "nyc",
+        "answer": "The Brooklyn schools with the highest graduation rates are the Young Women's Leadership School of Brooklyn (Bushwick, ZIP 11206) and All City Leadership Secondary School (Bushwick, ZIP 11237), both at 100%. Next are Bedford Academy High School (98%), Millennium Brooklyn High School (98%), Brooklyn Technical High School (98%), and Brooklyn College Academy (98%). Benjamin Banneker Academy (97%), Brooklyn Latin School (96%), Kingsborough Early College School (96%), and Medgar Evers College Preparatory School (95%) follow. I listed the top 10 of 110 Brooklyn schools with graduation data. These rates come from the 2018–19 School Report Card dataset, and the list includes some schools that are not strictly high schools.",
+        "interpretation": "Read \"high schools\" as Brooklyn schools in the data that have a graduation rate, ranked from highest to lowest, since the data has no separate high-school flag.",
+        "assumptions": [
+          "Schools are from the NYC 2018–19 School Report Card dataset (mostly high schools), with graduation and attendance rates.",
+          "A place missing the filtered or sorted attr (e.g. an elementary school with no graduation rate) is excluded."
+        ],
+        "citations": [
+          {
+            "id": "sch:nyc:d36d35e6",
+            "label": "Young Women's Leadership School of Brooklyn (TYWLS), Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "label": "All City Leadership Secondary School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "label": "Bedford Academy High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:a64550b0",
+            "label": "Millennium Brooklyn High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:c62c062c",
+            "label": "Brooklyn Technical High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "label": "Brooklyn College Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "label": "Benjamin Banneker Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "label": "Brooklyn Latin School, The, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:cba0de94",
+            "label": "Kingsborough Early College School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "label": "Medgar Evers College Preparatory School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": [
+            "Brooklyn"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "sch:nyc:d36d35e6",
+            "sch:nyc:e49c252a",
+            "sch:nyc:2b40e0dc",
+            "sch:nyc:a64550b0",
+            "sch:nyc:c62c062c",
+            "sch:nyc:e31b8998",
+            "sch:nyc:f4f80ef1",
+            "sch:nyc:1841d141",
+            "sch:nyc:cba0de94",
+            "sch:nyc:339d3a8b"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "sch:nyc:d36d35e6",
+            "name": "Young Women's Leadership School of Brooklyn (TYWLS)",
+            "kind": "school",
+            "lat": 40.705,
+            "lon": -73.93879
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "name": "All City Leadership Secondary School",
+            "kind": "school",
+            "lat": 40.69738,
+            "lon": -73.91317
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "name": "Bedford Academy High School",
+            "kind": "school",
+            "lat": 40.68549,
+            "lon": -73.95369
+          },
+          {
+            "id": "sch:nyc:a64550b0",
+            "name": "Millennium Brooklyn High School",
+            "kind": "school",
+            "lat": 40.66925,
+            "lon": -73.97858
+          },
+          {
+            "id": "sch:nyc:c62c062c",
+            "name": "Brooklyn Technical High School",
+            "kind": "school",
+            "lat": 40.6889,
+            "lon": -73.97643
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "name": "Brooklyn College Academy",
+            "kind": "school",
+            "lat": 40.64905,
+            "lon": -73.97231
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "name": "Benjamin Banneker Academy",
+            "kind": "school",
+            "lat": 40.69539,
+            "lon": -73.96876
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "name": "Brooklyn Latin School, The",
+            "kind": "school",
+            "lat": 40.70976,
+            "lon": -73.94446
+          },
+          {
+            "id": "sch:nyc:cba0de94",
+            "name": "Kingsborough Early College School",
+            "kind": "school",
+            "lat": 40.59303,
+            "lon": -73.98631
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "name": "Medgar Evers College Preparatory School",
+            "kind": "school",
+            "lat": 40.66679,
+            "lon": -73.95182
+          }
+        ],
+        "followUps": [
+          "Which Brooklyn schools near high-need ZIP codes have the best graduation rates?",
+          "Which Brooklyn schools offer bilingual or dual-language programs?",
+          "Which Brooklyn high-need ZIP codes have no library within a mile?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_01761e9FwCkQ4FM5X2ddeGtX",
+            "input": {
+              "kind": "school",
+              "regions": [
+                "Brooklyn"
+              ],
+              "sortBy": {
+                "metric": "graduation_rate",
+                "order": "desc"
+              },
+              "limit": 10
+            },
+            "ok": true,
+            "matchCount": 110,
+            "ms": 1
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 7459,
+          "outputTokens": 1304,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8128
+        },
+        "costUsd": 0.001479,
+        "latencyMs": 6406,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G64",
+        "category": "filter_rank",
+        "toolCorrect": false,
+        "textCorrect": true,
+        "correct": false,
+        "grounded": true,
+        "reason": "data: no tool call produced the expected answer (find_places)"
+      }
+    },
+    {
+      "run": 4,
+      "question": {
+        "id": "G64",
+        "metro": "nyc",
+        "category": "filter_rank",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "interpretation": "graduation_rate_current (from the latest NYC DOE School Quality Report, high schools only) is now filterable and sortable via find_places. Ranked desc; ties at the cutoff are common on rounded rates, so this is scored as a set, not an exact order.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "school",
+            "regions": [
+              "Brooklyn"
+            ],
+            "sortBy": {
+              "metric": "graduation_rate_current",
+              "order": "desc"
+            },
+            "limit": 5
+          }
+        },
+        "answer": {
+          "type": "ranked_places",
+          "field": "graduation_rate_current",
+          "n": 5
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "metro": "nyc",
+        "answer": "Of the 110 Brooklyn schools with a graduation rate on file, these 10 have the highest, listed in the order the data returned them:\n1. Young Women's Leadership School of Brooklyn (ZIP 11206): 100%\n2. All City Leadership Secondary School (ZIP 11237): 100%\n3. Bedford Academy High School (ZIP 11216): 98%\n4. Millennium Brooklyn High School (ZIP 11215): 98%\n5. Brooklyn Technical High School (ZIP 11217): 98%\n6. Brooklyn College Academy (ZIP 11218): 98%\n7. Benjamin Banneker Academy (ZIP 11205): 97%\n8. Brooklyn Latin School (ZIP 11206): 96%\n9. Kingsborough Early College School (ZIP 11214): 96%\n10. Medgar Evers College Preparatory School (ZIP 11225): 95%\nThese graduation rates come from the 2018–19 School Report Card data, so they are older than the rest of the Census-based figures on the map.",
+        "interpretation": "Read \"high schools\" as the Brooklyn school records in the data (mostly high schools), ranked by the graduation rate field, highest first; 10 of 110 shown.",
+        "assumptions": [
+          "Schools are from the NYC 2018–19 School Report Card dataset (mostly high schools), with graduation and attendance rates.",
+          "A place missing the filtered or sorted attr (e.g. an elementary school with no graduation rate) is excluded."
+        ],
+        "citations": [
+          {
+            "id": "sch:nyc:d36d35e6",
+            "label": "Young Women's Leadership School of Brooklyn (TYWLS), Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "label": "All City Leadership Secondary School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "label": "Bedford Academy High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:a64550b0",
+            "label": "Millennium Brooklyn High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:c62c062c",
+            "label": "Brooklyn Technical High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "label": "Brooklyn College Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "label": "Benjamin Banneker Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "label": "Brooklyn Latin School, The, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:cba0de94",
+            "label": "Kingsborough Early College School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "label": "Medgar Evers College Preparatory School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": [
+            "Brooklyn"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "sch:nyc:d36d35e6",
+            "sch:nyc:e49c252a",
+            "sch:nyc:2b40e0dc",
+            "sch:nyc:a64550b0",
+            "sch:nyc:c62c062c",
+            "sch:nyc:e31b8998",
+            "sch:nyc:f4f80ef1",
+            "sch:nyc:1841d141",
+            "sch:nyc:cba0de94",
+            "sch:nyc:339d3a8b"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "sch:nyc:d36d35e6",
+            "name": "Young Women's Leadership School of Brooklyn (TYWLS)",
+            "kind": "school",
+            "lat": 40.705,
+            "lon": -73.93879
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "name": "All City Leadership Secondary School",
+            "kind": "school",
+            "lat": 40.69738,
+            "lon": -73.91317
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "name": "Bedford Academy High School",
+            "kind": "school",
+            "lat": 40.68549,
+            "lon": -73.95369
+          },
+          {
+            "id": "sch:nyc:a64550b0",
+            "name": "Millennium Brooklyn High School",
+            "kind": "school",
+            "lat": 40.66925,
+            "lon": -73.97858
+          },
+          {
+            "id": "sch:nyc:c62c062c",
+            "name": "Brooklyn Technical High School",
+            "kind": "school",
+            "lat": 40.6889,
+            "lon": -73.97643
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "name": "Brooklyn College Academy",
+            "kind": "school",
+            "lat": 40.64905,
+            "lon": -73.97231
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "name": "Benjamin Banneker Academy",
+            "kind": "school",
+            "lat": 40.69539,
+            "lon": -73.96876
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "name": "Brooklyn Latin School, The",
+            "kind": "school",
+            "lat": 40.70976,
+            "lon": -73.94446
+          },
+          {
+            "id": "sch:nyc:cba0de94",
+            "name": "Kingsborough Early College School",
+            "kind": "school",
+            "lat": 40.59303,
+            "lon": -73.98631
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "name": "Medgar Evers College Preparatory School",
+            "kind": "school",
+            "lat": 40.66679,
+            "lon": -73.95182
+          }
+        ],
+        "followUps": [
+          "Which Brooklyn schools have the best attendance rates?",
+          "Which Brooklyn schools offer bilingual or dual-language programs?",
+          "Which Brooklyn ZIP codes have the highest educational need?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_01FteMdqvqQvj1NiMLZc8p2Y",
+            "input": {
+              "kind": "school",
+              "regions": [
+                "Brooklyn"
+              ],
+              "sortBy": {
+                "metric": "graduation_rate",
+                "order": "desc"
+              },
+              "limit": 10
+            },
+            "ok": true,
+            "matchCount": 110,
+            "ms": 1
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 7484,
+          "outputTokens": 1420,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8128
+        },
+        "costUsd": 0.00154,
+        "latencyMs": 7500,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G64",
+        "category": "filter_rank",
+        "toolCorrect": false,
+        "textCorrect": true,
+        "correct": false,
+        "grounded": true,
+        "reason": "data: no tool call produced the expected answer (find_places)"
+      }
+    },
+    {
+      "run": 5,
+      "question": {
+        "id": "G64",
+        "metro": "nyc",
+        "category": "filter_rank",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "interpretation": "graduation_rate_current (from the latest NYC DOE School Quality Report, high schools only) is now filterable and sortable via find_places. Ranked desc; ties at the cutoff are common on rounded rates, so this is scored as a set, not an exact order.",
+        "reference": {
+          "tool": "find_places",
+          "input": {
+            "kind": "school",
+            "regions": [
+              "Brooklyn"
+            ],
+            "sortBy": {
+              "metric": "graduation_rate_current",
+              "order": "desc"
+            },
+            "limit": 5
+          }
+        },
+        "answer": {
+          "type": "ranked_places",
+          "field": "graduation_rate_current",
+          "n": 5
+        }
+      },
+      "response": {
+        "status": "answered",
+        "question": "Which Brooklyn high schools have the best graduation rates?",
+        "metro": "nyc",
+        "answer": "The Brooklyn schools with the highest graduation rates are Young Women's Leadership School of Brooklyn (ZIP 11206) and All City Leadership Secondary School (ZIP 11237), both at 100%. Next come Bedford Academy High School (11216), Millennium Brooklyn High School (11215), Brooklyn Technical High School (11217), and Brooklyn College Academy (11218), each at 98%. Benjamin Banneker Academy (11205) is at 97%, and Brooklyn Latin School (11206) and Kingsborough Early College School (11214) are at 96%. Medgar Evers College Preparatory School (11225) rounds out the top 10 at 95%. I'm listing the top 10 of 110 Brooklyn schools with graduation data. These rates come from the older school report card dataset, not the current-year figures.",
+        "interpretation": "Read \"high schools\" as the Brooklyn school records in the dataset (mostly high schools), ranked by the graduation rate field from the older report card data.",
+        "assumptions": [
+          "Schools are from the NYC 2018–19 School Report Card dataset (mostly high schools), with graduation and attendance rates.",
+          "A place missing the filtered or sorted attr (e.g. an elementary school with no graduation rate) is excluded."
+        ],
+        "citations": [
+          {
+            "id": "sch:nyc:d36d35e6",
+            "label": "Young Women's Leadership School of Brooklyn (TYWLS), Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "label": "All City Leadership Secondary School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "label": "Bedford Academy High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:a64550b0",
+            "label": "Millennium Brooklyn High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:c62c062c",
+            "label": "Brooklyn Technical High School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "label": "Brooklyn College Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "label": "Benjamin Banneker Academy, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "label": "Brooklyn Latin School, The, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:cba0de94",
+            "label": "Kingsborough Early College School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "label": "Medgar Evers College Preparatory School, Brooklyn (school)",
+            "sourceId": "nyc-schools"
+          }
+        ],
+        "sources": [
+          {
+            "id": "nyc-schools",
+            "name": "NYC Open Data, 2018–2019 School-Level Detailed Report Card",
+            "url": "https://data.cityofnewyork.us/Education/2018-2019-School-Level-Detailed-Report-Card/vw9i-7mzq",
+            "usedFor": "School locations and performance (graduation, attendance, ELL programs)"
+          },
+          {
+            "id": "nyc-school-quality",
+            "name": "NYC Open Data, School Quality Reports Data",
+            "url": "https://data.cityofnewyork.us/Education/School-Quality-Reports-Data/dnpx-dfnc",
+            "usedFor": "Current (graduation_rate_current, attendance_rate_current) per-school performance, high schools only"
+          }
+        ],
+        "map": {
+          "highlightZips": [],
+          "needMode": "education",
+          "regions": [
+            "Brooklyn"
+          ],
+          "layers": {
+            "libraries": false,
+            "schools": true
+          },
+          "focusPlaceIds": [
+            "sch:nyc:d36d35e6",
+            "sch:nyc:e49c252a",
+            "sch:nyc:2b40e0dc",
+            "sch:nyc:a64550b0",
+            "sch:nyc:c62c062c",
+            "sch:nyc:e31b8998",
+            "sch:nyc:f4f80ef1",
+            "sch:nyc:1841d141",
+            "sch:nyc:cba0de94",
+            "sch:nyc:339d3a8b"
+          ]
+        },
+        "focusPlaces": [
+          {
+            "id": "sch:nyc:d36d35e6",
+            "name": "Young Women's Leadership School of Brooklyn (TYWLS)",
+            "kind": "school",
+            "lat": 40.705,
+            "lon": -73.93879
+          },
+          {
+            "id": "sch:nyc:e49c252a",
+            "name": "All City Leadership Secondary School",
+            "kind": "school",
+            "lat": 40.69738,
+            "lon": -73.91317
+          },
+          {
+            "id": "sch:nyc:2b40e0dc",
+            "name": "Bedford Academy High School",
+            "kind": "school",
+            "lat": 40.68549,
+            "lon": -73.95369
+          },
+          {
+            "id": "sch:nyc:a64550b0",
+            "name": "Millennium Brooklyn High School",
+            "kind": "school",
+            "lat": 40.66925,
+            "lon": -73.97858
+          },
+          {
+            "id": "sch:nyc:c62c062c",
+            "name": "Brooklyn Technical High School",
+            "kind": "school",
+            "lat": 40.6889,
+            "lon": -73.97643
+          },
+          {
+            "id": "sch:nyc:e31b8998",
+            "name": "Brooklyn College Academy",
+            "kind": "school",
+            "lat": 40.64905,
+            "lon": -73.97231
+          },
+          {
+            "id": "sch:nyc:f4f80ef1",
+            "name": "Benjamin Banneker Academy",
+            "kind": "school",
+            "lat": 40.69539,
+            "lon": -73.96876
+          },
+          {
+            "id": "sch:nyc:1841d141",
+            "name": "Brooklyn Latin School, The",
+            "kind": "school",
+            "lat": 40.70976,
+            "lon": -73.94446
+          },
+          {
+            "id": "sch:nyc:cba0de94",
+            "name": "Kingsborough Early College School",
+            "kind": "school",
+            "lat": 40.59303,
+            "lon": -73.98631
+          },
+          {
+            "id": "sch:nyc:339d3a8b",
+            "name": "Medgar Evers College Preparatory School",
+            "kind": "school",
+            "lat": 40.66679,
+            "lon": -73.95182
+          }
+        ],
+        "followUps": [
+          "Which Brooklyn schools have the best attendance rates?",
+          "Which Brooklyn ZIP codes are high need and have no library within a mile?",
+          "Which Brooklyn schools offer bilingual or dual-language programs?"
+        ],
+        "warnings": [],
+        "diagnostics": [],
+        "trace": [
+          {
+            "tool": "find_places",
+            "toolUseId": "toolu_01L5zQ5UK5ecjdSiykyVczqc",
+            "input": {
+              "kind": "school",
+              "regions": [
+                "Brooklyn"
+              ],
+              "sortBy": {
+                "metric": "graduation_rate",
+                "order": "desc"
+              },
+              "limit": 10
+            },
+            "ok": true,
+            "matchCount": 110,
+            "ms": 1
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "usage": {
+          "inputTokens": 7555,
+          "outputTokens": 1515,
+          "cacheWriteTokens": 0,
+          "cacheReadTokens": 8128
+        },
+        "costUsd": 0.001594,
+        "latencyMs": 6838,
+        "modelTurns": 2
+      },
+      "score": {
+        "id": "G64",
+        "category": "filter_rank",
+        "toolCorrect": false,
+        "textCorrect": true,
+        "correct": false,
+        "grounded": true,
+        "reason": "data: no tool call produced the expected answer (find_places)"
+      }
+    }
+  ]
+}
