@@ -142,6 +142,21 @@ async function main() {
   say(`| Server fixes: leaked markup repaired / answer sent back for a rewrite | ${pct(diag(/^Repaired leaked/), total)} / ${pct(diag(/^Asked the model to rewrite/), total)} |`);
   say(`| Latency p50 / p95 | ${(quantile(lat, 0.5) / 1000).toFixed(1)} s / ${(quantile(lat, 0.95) / 1000).toFixed(1)} s |`);
   say(`| Cost | $${cost.toFixed(4)} total · $${(cost / total).toFixed(4)} per question |`);
+  const metros = [...new Set(questions.map((q) => q.metro))];
+  if (metros.length > 1) {
+    say();
+    say(`## By metro`);
+    say();
+    say(`A combined score can hide a city that's actually behind, so each metro is also broken out on its own.`);
+    say();
+    say(`| Metro | Questions | Correct | Data | Text |`);
+    say(`|---|---|---|---|---|`);
+    for (const metro of metros) {
+      const rs = rows.filter((r) => r.question.metro === metro);
+      if (!rs.length) continue;
+      say(`| ${metro} | ${rs.length / runs} | ${pct(count((r) => r.score.correct, rs), rs.length)} | ${pct(count((r) => r.score.toolCorrect, rs), rs.length)} | ${pct(count((r) => r.score.textCorrect, rs), rs.length)} |`);
+    }
+  }
   say();
   say(`## By category`);
   say();

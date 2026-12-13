@@ -63,6 +63,66 @@
       "id": "H12",
       "of": "G31",
       "question": "palm beach high need zips with >30% adults w/o diploma"
+    },
+    {
+      "id": "H13",
+      "of": "G18",
+      "question": "whats the haitian pct for zip 11226"
+    },
+    {
+      "id": "H14",
+      "of": "G28",
+      "question": "I'm in 11236, where's my nearest library?"
+    },
+    {
+      "id": "H15",
+      "of": "G23",
+      "question": "top 5 queens zips, need wise"
+    },
+    {
+      "id": "H16",
+      "of": "G59",
+      "question": "does bk or queens have more libraries"
+    },
+    {
+      "id": "H17",
+      "of": "G40",
+      "question": "how dangerous is 11226 crime wise"
+    },
+    {
+      "id": "H18",
+      "of": "G43",
+      "question": "haitian share for zip 11249?"
+    },
+    {
+      "id": "H19",
+      "of": "G48",
+      "question": "how many high need zips in kings cty"
+    },
+    {
+      "id": "H20",
+      "of": "G63",
+      "question": "where in flatbush has the most haitians"
+    },
+    {
+      "id": "H21",
+      "of": "G64",
+      "question": "brooklyn schools w the best grad rates"
+    },
+    {
+      "id": "H22",
+      "of": "G65",
+      "question": "any afterschool programs in queens?"
+    },
+    {
+      "id": "H23",
+      "of": "G67",
+      "question": "which schools teach in kreyol"
+    },
+    {
+      "id": "H24",
+      "of": "G68",
+      "question": "how many queens public library branches r there"
     }
   ]
 }
