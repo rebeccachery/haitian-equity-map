@@ -1,8 +1,8 @@
 /**
  * Ask the map from the command line.
  *
- *   npm run ask -- "Which Miami ZIPs have high need and no library within a mile?"
- *   npm run ask -- --metro nyc --model claude-sonnet-5-5 "Top 3 Brooklyn ZIPs by Haitian ancestry"
+ *   npm run ask -- "Top 3 Brooklyn ZIPs by Haitian ancestry"          # defaults to NYC
+ *   npm run ask -- --metro miami --model claude-sonnet-5-5 "Which Miami ZIPs have high need and no library within a mile?"
  *   npm run ask -- --json "..."     # print the full response object
  *
  * Needs ANTHROPIC_API_KEY in .env.local.
@@ -26,7 +26,7 @@ async function main() {
     return value;
   };
   const json = args.includes("--json") ? (args.splice(args.indexOf("--json"), 1), true) : false;
-  const metro = parseMetroId(opt("metro") ?? "miami");
+  const metro = parseMetroId(opt("metro"));
   const modelArg = opt("model");
   const model = isModelId(modelArg) ? modelArg : DEFAULT_MODEL;
   const question = args.join(" ").trim();
