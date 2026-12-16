@@ -1,6 +1,6 @@
 # Ask-the-map evaluation: held-out rewordings
 
-Model **Claude Haiku 5.5** (`claude-haiku-5-5`) · 24 questions × 3 runs = 72 answers · 2026-12-10
+Model **Claude Haiku 5.5** (`claude-haiku-5-5`) · 24 questions × 3 runs = 72 answers · 2026-12-14
 Data snapshots: miami 2026-12-09, nyc 2026-12-09
 
 | Metric | Result |
@@ -8,11 +8,11 @@ Data snapshots: miami 2026-12-09, nyc 2026-12-09
 | **Correct** (right data and the written answer states it) | **100%** (72/72) |
 | Right data retrieved (tool level) | 100% |
 | Written answer states the result | 100% |
-| Grounded (no unverified ZIPs or dropped citations) | 99% |
+| Grounded (no unverified ZIPs or dropped citations) | 100% |
 | Unsupported geography claims (e.g. "western ZIPs") | 0% |
-| Server fixes: leaked markup repaired / answer sent back for a rewrite | 7% / 0% |
-| Latency p50 / p95 | 4.2 s / 6.4 s |
-| Cost | $0.0822 total · $0.0011 per question |
+| Server fixes: leaked markup repaired / answer sent back for a rewrite | 8% / 0% |
+| Latency p50 / p95 | 3.6 s / 6.2 s |
+| Cost | $0.0827 total · $0.0011 per question |
 
 ## By metro
 
@@ -47,7 +47,7 @@ Each answer that passed was corrupted the way an LLM plausibly goes wrong, then 
 
 | Corruption | Caught |
 |---|---|
-| Changed a key number | 27/27 (100%) |
+| Changed a key number | 24/27 (89%) |
 | Dropped a ZIP from a list | 21/21 (100%) |
 | Swapped two ranked ZIPs | 9/9 (100%) |
 | Named the wrong place | 6/6 (100%) |
@@ -58,9 +58,8 @@ Known blind spot: if an answer states the right figure and also a contradicting 
 
 ## Failures and flags
 
-- **H07** run 1 [compare] "count of high need zips per county please": ok (matched via summarize_regions; states every value); warnings: Dropped citations not found in tool results: zip:county-summary.
-  > Miami-Dade has 23 high-need ZIP codes, Palm Beach has 19, and Broward has 13, for 55 across the metro. "High need" means the top third of reliable ZIPs by the educational-need score, which combines the share of residents of Haitian ancestry, households without internet, and adults without a high sch
+None.
 
 Scoring: "data" re-runs each tool call the agent made (tools are deterministic) and compares with the answer key, which `eval/ground_truth.py` computes independently in Python. "Text" checks that the written answer states the expected figure, ZIPs (in order for rankings), place, or count; ambiguous questions must also state their interpretation; out-of-scope questions must be declined and name what's missing.
 
-Raw results: `eval/results/2026-12-10T21-36-02-177Z-claude-haiku-5-5-holdout.json`
+Raw results: `eval/results/2026-12-14T22-22-27-014Z-claude-haiku-5-5-holdout.json`
