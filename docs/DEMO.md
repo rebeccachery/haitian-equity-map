@@ -10,9 +10,9 @@ npm run verify        # tests, type check, basemap check, build
 npm run dev           # http://localhost:3000
 ```
 
-`.env.local` needs `ANTHROPIC_API_KEY`. Open `http://localhost:3000/map/miami`. The whole demo costs under one cent.
+`.env.local` needs `ANTHROPIC_API_KEY`. Open `http://localhost:3000/map/miami` (steps 1-5 are Miami; step 6 switches to New York City). The whole demo costs under one cent.
 
-Figures below are from the 13 Nov 2026 snapshot and are the same on every run. The wording of each answer varies slightly.
+Figures below are from the 9 Dec 2026 snapshot and are the same on every run. The wording of each answer varies slightly.
 
 ## 1. The question the project started with (1 min)
 
@@ -52,18 +52,26 @@ Figures below are from the 13 Nov 2026 snapshot and are the same on every run. T
 
 **You should see:** no ranking and no map highlight. The answer says graduation rates are not in the Miami data and offers the nearest thing it has: the share of adults without a high school diploma.
 
-**Say:** this is the behavior that matters most for a nonprofit. A tool that makes up a ranking here would be worse than no tool. Three of the 40 test questions check for exactly this.
+**Say:** this is the behavior that matters most for a nonprofit. A tool that makes up a ranking here would be worse than no tool. Three of the 68 test questions check for exactly this.
 
-## 6. The proof (1 min)
+## 6. A question only New York City's data can answer (1 min)
+
+**Click:** the metro switcher in the header, choose New York City, then type `Which schools offer a Haitian Creole bilingual program?`
+
+**You should see:** one school named, Clara Barton High School in Brooklyn, out of 424 NYC schools in the data.
+
+**Say:** Miami's data has no equivalent. NYC's snapshot also carries 3,253 after-school/tutoring/literacy program sites and current school graduation rates - try `Which Brooklyn high schools have the best graduation rates?` or `Are there any after-school tutoring programs in Queens?` to see those too. The graduation-rate and tutoring-program questions are exactly the kind step 5 just refused for Miami; NYC answers both directly.
+
+## 7. The proof (1 min)
 
 **Open:** [`eval/REPORT.md`](../eval/REPORT.md).
 
 **Say:**
 
-- 40 questions, each run 3 times: 120 of 120 correct. 12 reworded questions (casual, misspelled, indirect): 36 of 36.
+- 68 questions, both metros at parity, each run 3 times: 204 of 204 correct. 24 reworded questions (casual, misspelled, indirect): 72 of 72.
 - The answer key comes from a separate Python program that shares no code with the app.
-- The scorer was tested by corrupting real answers; it caught 44 of 45 changed numbers and every other corruption.
-- The first perfect score was misleading. Reading the answers by hand found invented geography and unrequested advice, which is why [`eval/HISTORY.md`](../eval/HISTORY.md) lists twelve runs.
+- The scorer was tested by corrupting real answers, 204 corruptions in all; it caught all but 4 (3 changed numbers, 1 wrong-place swap).
+- The first perfect score was misleading, twice: once for invented geography and unrequested advice, and again for a combined score across both metros that hid NYC trailing Miami at 96%. Reading answers by hand and breaking the score out by metro both earned their place in the report. [`eval/HISTORY.md`](../eval/HISTORY.md) has the run-by-run history.
 
 ## If someone asks
 
@@ -71,10 +79,10 @@ Figures below are from the 13 Nov 2026 snapshot and are the same on every run. T
 |---|---|
 | What does it cost to run? | About $0.001 a question on Claude Haiku 5.5. A thousand questions a month is about $1. |
 | Can it be wrong? | Yes. The questions were written by the builder, so real users will ask things the test set does not cover. The pilot plan in the write-up is how to find those. |
-| How current is the data? | Census ACS 2022 five-year estimates; libraries and schools as of the snapshot date shown in each answer's sources. `npm run snapshot` refreshes it. |
+| How current is the data? | Census ACS 2022 five-year estimates; libraries, schools, and (NYC) program sites as of the snapshot date shown in each answer's sources. `npm run snapshot` refreshes it. |
 | Does it remember the last question? | No. Each question is answered on its own. |
-| Why libraries? | They are the best public stand-in for a tutoring site. The data has no tutoring programs. |
-| What about New York? | It works at `/map/nyc`, with lighter test coverage (7 of 40 questions). |
+| Why libraries? | For Miami, they're the best public stand-in for a tutoring site, since Miami has no tutoring-program data. NYC has real program-site data (step 6). |
+| What about New York? | Full parity with Miami: same 68-question golden set, same 100% score, plus NYC-only data (program sites, bilingual programs, current school performance, neighborhood names) Miami doesn't have yet. |
 
 ## If something goes wrong
 
