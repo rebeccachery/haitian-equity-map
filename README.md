@@ -22,8 +22,8 @@ Type a question; get a short answer, the matching ZIPs highlighted on the map, a
 | ![Ask tab with suggested questions](docs/images/miami-ask-tab.png) | ![ZIP 33073 detail: need score, Haitian ancestry, Creole speakers, internet access and nearby resources](docs/images/miami-explore-zip.png) | ![Layers tab: Haitian population heat map with schools and libraries](docs/images/miami-layers.png) |
 
 - **How it works:** Claude Haiku 5.5 chooses a query tool; tested code computes every figure; the server checks each ZIP and citation in the answer against what the tools returned.
-- **Does it work:** 120 of 120 correct on a 40-question golden set run three times, and 36 of 36 on held-out rewordings. About $0.001 and 4 seconds per question.
-- **What that score missed:** a new kind of question tried after the final run was wrong 2 times in 5. It is fixed and written up, along with seven other things that broke.
+- **Does it work:** 204 of 204 correct on a 68-question golden set (both metros, run three times), and 72 of 72 on held-out rewordings. About $0.001 and 4 seconds per question.
+- **What that score missed:** a new kind of question tried after an early "final" run was wrong 2 times in 5, and a combined score across both metros once hid NYC trailing at 96%. Both are fixed and written up, along with twelve other things that broke.
 
 Read the [deployment brief](docs/WRITEUP.md) (framed for a literacy nonprofit), the [five-minute demo script](docs/DEMO.md), and the [evaluation history](eval/HISTORY.md).
 
@@ -209,16 +209,16 @@ npm run check:basemap   # fails if the style or a real tile over Miami/NYC doesn
 Needs `ANTHROPIC_API_KEY` in `.env.local`. Default model is Claude Haiku 5.5. The route allows 20 questions per minute per IP.
 
 ```bash
-npm run ask -- "Which Miami ZIPs have high need and no library within a mile?"
-npm run ask -- --metro nyc --model claude-sonnet-5-5 "Top 3 Brooklyn ZIPs by Haitian ancestry"
-npm run eval -- --runs 3 --report                 # 40 golden questions x 3 → eval/REPORT.md
-npm run eval -- --set holdout --runs 3 --report   # 12 held-out rewordings → eval/REPORT-holdout.md
+npm run ask -- "Top 3 Brooklyn ZIPs by Haitian ancestry"                       # defaults to NYC
+npm run ask -- --metro miami --model claude-sonnet-5-5 "Which Miami ZIPs have high need and no library within a mile?"
+npm run eval -- --runs 3 --report                 # 68 golden questions x 3 → eval/REPORT.md
+npm run eval -- --set holdout --runs 3 --report   # 24 held-out rewordings → eval/REPORT-holdout.md
 npm run eval -- --only G07,G14                    # a subset
 ```
 
 ## Evaluation
 
-Latest (Claude Haiku 5.5, 13 Nov 2026 data, run 16 Nov 2026): **120/120 golden answers correct (40 questions × 3 runs) and 36/36 held-out rewordings**, 100% grounded, about $0.001 and 4 s per question. See `eval/REPORT.md`, `eval/REPORT-holdout.md`, and `eval/HISTORY.md` for how it got there and what the score does not show.
+Latest (Claude Haiku 5.5, 9 Dec 2026 data, run 13 Dec 2026): **204/204 golden answers correct (68 questions × 3 runs, both metros) and 72/72 held-out rewordings**, 99% grounded, about $0.001 and 4 s per question. NYC and Miami are also broken out separately so one metro's score can't hide the other's. See `eval/REPORT.md`, `eval/REPORT-holdout.md`, and `eval/HISTORY.md` for how it got there and what the score does not show.
 
 The score covers questions like the ones in the set. A three-county comparison that was not in the set was wrong 2 times in 5 while the set scored 100% (run 12 in the history); expect real users to find more.
 
@@ -296,7 +296,7 @@ All routes accept an optional `?metro=nyc|miami` query parameter (defaults to `n
 
 ## Example Findings
 
-Figures are ACS 2022 5-year estimates summed over the ZIPs in each county or borough (13 Nov 2026 snapshot). A test (`tests/metroCopy.test.ts`) ties the landing-page headline to these totals.
+Figures are ACS 2022 5-year estimates summed over the ZIPs in each county or borough (9 Dec 2026 snapshot). A test (`tests/metroCopy.test.ts`) ties the landing-page headline to these totals.
 
 ### Miami Metro (336,114 residents of Haitian ancestry)
 
@@ -323,8 +323,9 @@ Figures are ACS 2022 5-year estimates summed over the ZIPs in each county or bor
 - **Brooklyn** has about 60% of the city's residents of Haitian ancestry; **Queens** has most of the rest.
 - **The Bronx** has few residents of Haitian ancestry but the weakest education indicators: in its median ZIP, 27% of adults have no high school diploma and 13% of households have no internet.
 - Every high-need NYC ZIP has a library within a mile, so library distance does not separate neighborhoods there the way it does in South Florida.
+- Of 424 NYC schools, only **Clara Barton High School** (Brooklyn) offers a Haitian Creole bilingual program on the current DOE list - the one place this map's own focus (Haitian Creole speakers) and NYC's bilingual-education data overlap directly.
 
-"High need" is the top third of ZIPs in each metro on the composite score. Libraries are a stand-in for tutoring sites; the data has no tutoring programs.
+"High need" is the top third of ZIPs in each metro on the composite score. Libraries are a stand-in for tutoring sites in Miami, which has no tutoring-program data; NYC has 3,253 after-school, tutoring, and literacy program sites (DYCD) layered in alongside libraries.
 
 ## Future Improvements
 
@@ -334,9 +335,9 @@ Figures are ACS 2022 5-year estimates summed over the ZIPs in each county or bor
 - Serve the map layer from the same frozen snapshot the agent reads, so the two cannot drift
 - A phone layout (the sidebar currently covers the map on small screens)
 - Add deep links (`?zip=`, `?mode=`, `?region=`) for shareable map states
-- Incorporate school performance data for Miami metro counties
-- Add tract- or neighborhood-level demographic resolution
-- Incorporate more direct tutoring and after-school program datasets
+- Incorporate school performance and tutoring/after-school program data for Miami metro counties, matching NYC's current graduation/attendance rates and DYCD program sites
+- Add tract-level demographic resolution (NYC ZIPs now carry a neighborhood name via 2020 NTAs, but that's a label, not finer-grained demographic figures)
+- ESL/bilingual program data for Miami; widen NYC's bilingual join past the stale 2018-19 school roster it's keyed to (54 of 424 schools matched)
 - Support exportable reports or snapshots for advocacy use
 - Add additional metros via `lib/metroRegistry.ts`
 
