@@ -1,5 +1,5 @@
 {
-  "name": "nyc-map",
+  "name": "haitian-equity-map",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -24,7 +24,7 @@
     "@turf/turf": "^7.4.0",
     "gtfs-realtime-bindings": "^1.1.1",
     "maplibre-gl": "^5.24.0",
-    "next": "16.2.6",
+    "next": "^16.5.3",
     "plotly.js-dist-min": "^2.35.3",
     "react": "19.2.4",
     "react-dom": "19.2.4",
