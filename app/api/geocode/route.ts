@@ -33,7 +33,7 @@ export async function GET(req: Request) {
   // Nominatim requires a real User-Agent identifying the application.
   const res = await fetch(url.toString(), {
     headers: {
-      "User-Agent": "nyc-map-dev (local)",
+      "User-Agent": "haitian-equity-map-dev (local)",
       Accept: "application/json",
     },
     cache: "no-store",
